@@ -42,9 +42,9 @@ export const CHATS = {
   nora: { n: 'Lic. Nora Huamán', sub: 'Sindicato de enfermería', who: 'sindicato' },
   carmen: { n: 'Dra. Carmen Rossi', sub: 'Presidenta del directorio', who: 'directorio' },
   jorge: { n: 'Jorge Lazo', sub: 'Jefe de Compensaciones', who: 'equipo' },
-  silvia: { n: 'Silvia Quispe', sub: 'Jefa de Relaciones Laborales', c: '#8A5A2B' },
-  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F' },
-  kiara: { n: 'Kiara Saavedra', sub: 'Enfermera · Clínica Miraflores', c: '#B83B5E' },
+  silvia: { n: 'Silvia Quispe', sub: 'Jefa de Relaciones Laborales', c: '#8A5A2B', who: 'silvia' },
+  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F', who: 'fernando' },
+  kiara: { n: 'Kiara Saavedra', sub: 'Enfermera · Clínica Miraflores', c: '#B83B5E', who: 'kiara' },
 };
 
 export const WSP = [

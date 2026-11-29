@@ -44,8 +44,8 @@ export const CHATS = {
   ernesto: { n: 'Ernesto Valdivia', sub: 'Jefe de Gestión Humana', who: 'ernesto' },
   rocio: { n: 'Rocío Bedoya', sub: 'Jefa de créditos · ex Characato', who: 'jefa' },
   kevin: { n: 'Kevin Apaza', sub: 'Analista de créditos · ex Characato', who: 'analista' },
-  gabriel: { n: 'Gabriel Cornejo', sub: 'Jefe de créditos · ex Misti', c: '#C05621' },
-  hilda: { n: 'Hilda Mamani', sub: 'Cajera · Agencia Characato', c: '#8A4FBF' },
+  gabriel: { n: 'Gabriel Cornejo', sub: 'Jefe de créditos · ex Misti', c: '#C05621', who: 'gabriel' },
+  hilda: { n: 'Hilda Mamani', sub: 'Cajera · Agencia Characato', c: '#8A4FBF', who: 'hilda' },
 };
 
 export const WSP = [
@@ -198,7 +198,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'p5', t: '14:30', ch: 'presencial', who: null, titulo: 'Los requisitos de Gabriel', banner: 'assets/foto2/revisan.webp', lugar: 'Tu escritorio', show: ['etica', 'calidad', 'confianza'],
+    id: 'p5', t: '14:30', ch: 'presencial', who: 'gabriel', titulo: 'Los requisitos de Gabriel', banner: 'assets/foto2/revisan.webp', lugar: 'Tu escritorio', show: ['etica', 'calidad', 'confianza'],
     body: (n, F) => `<p>Gabriel se sienta en el borde de tu escritorio con su laptop. ${F.has('estructura_primero') ? '«Ya sé que van a ver dos coordinaciones. Igual la jefatura tiene que ser moderna.»' : '«Ya casi todo está claro, ¿no?»'}</p><p>«Para la jefatura de créditos, mira lo que pide la banca hoy: <mark class="clave">MBA y cinco años en banca digital</mark>. Si no, nos quedamos atrás.» Gabriel tiene un MBA. Rocío, no.</p>`,
     type: 'choice', dilema: true,
     choices: [

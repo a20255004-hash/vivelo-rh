@@ -42,7 +42,7 @@ export const CHATS = {
   fiorella: { n: 'Fiorella Chávez', sub: 'Jefa de Experiencia del Colaborador', who: 'fiorella' },
   marco: { n: 'Marco Delgado', sub: 'Gerente de Marketing', who: 'gerente' },
   jhoselyn: { n: 'Jhoselyn Ccori', sub: 'Cajera · agencia Comas', who: 'cajera' },
-  renzo: { n: 'Renzo Salas', sub: 'Relaciones Laborales', c: '#4A5568' },
+  renzo: { n: 'Renzo Salas', sub: 'Relaciones Laborales', c: '#4A5568', who: 'renzo' },
   difusion: { n: 'Andino Contigo · Agencias', sub: 'Canal de difusión · 46 supervisores', c: '#2F6B3F' },
 };
 
@@ -216,7 +216,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'd6', t: '17:00', ch: 'whatsapp', who: null, titulo: 'El mensaje para toda la red', banner: 'assets/foto2/callcenter.webp', show: ['calidad', 'personas', 'confianza'],
+    id: 'd6', t: '17:00', ch: 'whatsapp', who: 'renzo', titulo: 'El mensaje para toda la red', banner: 'assets/foto2/callcenter.webp', show: ['calidad', 'personas', 'confianza'],
     body: (n, F) => `<p>Las 64 reuniones terminaron. ${F.has('orden_bien') ? 'Renzo te escribe: «Nadie se enteró antes. Hubo lágrimas, pero también preguntas buenas».' : 'Renzo te escribe: «Algunos ya sabían. Fue más difícil».'}</p><p>Ahora toca el canal de las 46 agencias. Recuerda tu promesa: <mark class="clave">corto, útil y a tiempo</mark>.</p>`,
     type: 'compose', enviaA: 'difusion', para: 'Para: Andino Contigo · Agencias (46 supervisores)', boton: 'Enviar a las 5:00',
     prompt: 'Arma el mensaje eligiendo una frase de cada parte.',

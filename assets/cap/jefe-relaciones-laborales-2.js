@@ -47,8 +47,8 @@ export const CHATS = {
   gerencia: { n: 'Ing. Ricardo Paredes', sub: 'Gerente general', who: 'gerencia' },
   sindicato: { n: 'Teodoro Cutipa', sub: 'Secretario general · sindicato mayoritario', who: 'sindicato' },
   abogado: { n: 'Dra. Silvia Medina', sub: 'Abogada laboralista', who: 'abogado' },
-  wilber: { n: 'Ing. Wilber Chambi', sub: 'Superintendente de Fundición', c: '#8A3B12' },
-  oscar: { n: 'Óscar Valdivia', sub: 'Controller · Finanzas', c: '#2F6B3F' },
+  wilber: { n: 'Ing. Wilber Chambi', sub: 'Superintendente de Fundición', c: '#8A3B12', who: 'wilber' },
+  oscar: { n: 'Óscar Valdivia', sub: 'Controller · Finanzas', c: '#2F6B3F', who: 'oscar' },
   supervisores: { n: 'Supervisores Fundición', sub: '14 miembros', c: '#6B5B2E' },
 };
 
@@ -101,7 +101,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'b2', t: '12:20', ch: 'documento', who: null, titulo: 'Los números de Óscar', banner: 'assets/esc/planilla.webp', lugar: 'Oficina de Relaciones Laborales', show: ['calidad', 'confianza', 'tiempo'],
+    id: 'b2', t: '12:20', ch: 'documento', who: 'oscar', titulo: 'Los números de Óscar', banner: 'assets/esc/planilla.webp', lugar: 'Oficina de Relaciones Laborales', show: ['calidad', 'confianza', 'tiempo'],
     body: () => `<p>Óscar Valdivia, el controller, te manda su Excel con una pestaña que se llama «NO REENVIAR». Un día de horno parado: unos S/ 4.2 millones de margen perdido. Cada sol diario de aumento para los 690 afiliados: unos S/ 248 mil al año, antes de beneficios y aportes.</p><p>El pliego pide S/ 12 diarios; la empresa ofrece S/ 3. Tienes que escribir <mark class="clave">la frase que abrirá tu informe al gerente</mark>.</p>`,
     type: 'choice', cotidiano: true,
     choices: [
@@ -259,7 +259,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'b7', t: '18:50', ch: 'presencial', who: null, titulo: 'El papá de Jhon', banner: 'assets/foto/oficina-abierta.webp', lugar: 'Oficina de Relaciones Laborales', show: ['personas', 'etica', 'confianza'],
+    id: 'b7', t: '18:50', ch: 'presencial', who: 'jhon', titulo: 'El papá de Jhon', banner: 'assets/foto/oficina-abierta.webp', lugar: 'Oficina de Relaciones Laborales', show: ['personas', 'etica', 'confianza'],
     body: () => `<p>Jhon apaga su monitor y no se va. «Jefa, tengo que contarle algo. Mi papá es operador de convertidores. Está afiliado y votó por la huelga.» Mira el piso. «El gerente me vio en el comedor con él y le preguntó a Silvia si soy de confianza.»</p><p>Jhon es el que mejor conoce las actas. <mark class="clave">¿Qué haces con él?</mark></p>`,
     type: 'choice',
     choices: [

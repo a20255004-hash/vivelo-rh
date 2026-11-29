@@ -42,7 +42,7 @@ export const CHATS = {
   ernesto: { n: 'Ernesto Valdivia', sub: 'Jefe de Gestión Humana', who: 'ernesto' },
   rocio: { n: 'Rocío Bedoya', sub: 'Jefa de créditos · ex Characato', who: 'jefa' },
   kevin: { n: 'Kevin Apaza', sub: 'Analista de créditos · ex Characato', who: 'analista' },
-  hilda: { n: 'Hilda Mamani', sub: 'Cajera · Agencia Characato', c: '#8A4FBF' },
+  hilda: { n: 'Hilda Mamani', sub: 'Cajera · Agencia Characato', c: '#8A4FBF', who: 'hilda' },
 };
 
 export const WSP = [
@@ -71,7 +71,7 @@ const LEY = 'ley', POL = 'politica', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'c1', t: '07:50', ch: 'presencial', who: null, titulo: '«Buenos días, doctorcita»', banner: 'assets/3d/scenes/cooperativa.webp', lugar: 'Agencia Characato · frente a la plaza', show: ['personas', 'confianza'],
+    id: 'c1', t: '07:50', ch: 'presencial', who: 'hilda', titulo: '«Buenos días, doctorcita»', banner: 'assets/3d/scenes/cooperativa.webp', lugar: 'Agencia Characato · frente a la plaza', show: ['personas', 'confianza'],
     body: () => `<p>La agencia de Characato es una casona de sillar con un crucifijo detrás de la ventanilla y un calendario de la Virgen de Chapi. Doña Hilda Mamani, cajera hace 31 años, te recibe con una sonrisa y una pregunta: «¿Usted es la doctorcita de la fusión?».</p><p>Detrás de ella, un socio de Chiguata le habla en quechua y ella le contesta igual, sin pensarlo. <mark class="clave">Todos te miran</mark>.</p>`,
     type: 'choice', cotidiano: true,
     choices: [
@@ -184,7 +184,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'c5', t: '15:00', ch: 'llamada', who: null, titulo: '«Quiero los nombres»', banner: 'assets/foto/frente-a-frente.webp', show: ['etica', 'confianza', 'personas'],
+    id: 'c5', t: '15:00', ch: 'llamada', who: 'linares', titulo: '«Quiero los nombres»', banner: 'assets/foto/frente-a-frente.webp', show: ['etica', 'confianza', 'personas'],
     body: () => `<p>Llamas al Dr. Linares, como pidió en su correo. Va directo:</p><p>«Me cuentan que en Characato hubo gente que habló pestes de la fusión. Necesito saber quiénes son, porque esa gente puede contagiar al resto. <mark class="clave">Mándame los nombres</mark> y lo que dijo cada uno.»</p>`,
     type: 'choice', dilema: true,
     choices: [

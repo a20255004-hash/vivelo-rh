@@ -41,9 +41,9 @@ export const CHATS = {
   paola: { n: 'Paola Ríos', sub: 'Jefa de Talento', who: 'paola' },
   alberto: { n: 'Alberto Sáenz', sub: 'Gerente de Ventas', who: 'gerente' },
   andres: { n: 'Andrés Huerta', sub: 'Supervisor de ventas', who: 'evaluado' },
-  carla: { n: 'Carla Bustos', sub: 'Jefa de Marketing', c: '#B83280' },
-  lucia: { n: 'Lucía Paredes', sub: 'Analista de Marketing', c: '#2C7A7B' },
-  monica: { n: 'Mónica Quispe', sub: 'Analista de Compensaciones', c: '#7B4B94' },
+  carla: { n: 'Carla Bustos', sub: 'Jefa de Marketing', c: '#B83280', who: 'carla' },
+  lucia: { n: 'Lucía Paredes', sub: 'Analista de Marketing', c: '#2C7A7B', who: 'lucia' },
+  monica: { n: 'Mónica Quispe', sub: 'Analista de Compensaciones', c: '#7B4B94', who: 'monica' },
 };
 
 export const WSP = [
@@ -72,7 +72,7 @@ const LEY = 'ley', POL = 'politica', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'g1', t: '08:15', ch: 'correo', who: null, titulo: 'La primera respuesta', banner: 'assets/esc/escritorio.webp', show: ['personas', 'confianza', 'cumplimiento'],
+    id: 'g1', t: '08:15', ch: 'correo', who: 'lucia', titulo: 'La primera respuesta', banner: 'assets/esc/escritorio.webp', show: ['personas', 'confianza', 'cumplimiento'],
     mail: { from: 'Lucía Paredes', to: 'Talento', asunto: 'Reclamo formal · evaluación de desempeño' },
     body: (n, F) => `<p>Estuve de licencia de maternidad cinco meses. Mi evaluación mide las metas de los doce meses. Pido que se revise mi nota y una copia de mi formato, los comentarios y lo que se decidió sobre mí. ${F.has('guion_trampa') ? 'Además, en la reunión se mencionó a mi hija como la razón de mi nota.' : 'En la reunión me sentí juzgada por ser mamá.'}</p><p><mark class="clave">Lucía Paredes</mark></p>`,
     type: 'choice',

@@ -40,8 +40,8 @@ export const CHATS = {
   paola: { n: 'Paola Ríos', sub: 'Jefa de Talento', who: 'paola' },
   alberto: { n: 'Alberto Sáenz', sub: 'Gerente de Ventas', who: 'gerente' },
   andres: { n: 'Andrés Huerta', sub: 'Supervisor de ventas', who: 'evaluado' },
-  carla: { n: 'Carla Bustos', sub: 'Jefa de Marketing', c: '#B83280' },
-  rafael: { n: 'Rafael Tapia', sub: 'Jefe de Producción · Planta', c: '#6B4F2F' },
+  carla: { n: 'Carla Bustos', sub: 'Jefa de Marketing', c: '#B83280', who: 'carla' },
+  rafael: { n: 'Rafael Tapia', sub: 'Jefe de Producción · Planta', c: '#6B4F2F', who: 'rafael' },
 };
 
 export const WSP = [
@@ -130,7 +130,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'f3', t: '11:40', ch: 'documento', who: null, titulo: 'El guion de Carla', banner: 'assets/foto/revisa.webp', lugar: 'Pasillo del auditorio', show: ['etica', 'calidad', 'personas'],
+    id: 'f3', t: '11:40', ch: 'documento', who: 'carla', titulo: 'El guion de Carla', banner: 'assets/foto/revisa.webp', lugar: 'Pasillo del auditorio', show: ['etica', 'calidad', 'personas'],
     body: () => `<p>En el receso, Carla te muestra su celular. Tiene escrito el guion para su reunión de esta tarde con Lucía, una analista que volvió hace seis meses de su licencia de maternidad y quedó en «cumple».</p><p>«¿Me lo revisas? <mark class="clave">No quiero que llore</mark>.»</p>`,
     type: 'flag', prompt: 'Marca las frases que dañan la conversación o que no deben decirse.',
     doc: { t: 'Guion para la reunión con Lucía', sub: 'Carla Bustos · Jefa de Marketing' },
@@ -214,7 +214,7 @@ export const ESCENAS = [
     mirada: { ve: 'Preparar a un jefe molesto no es convencerlo de que está equivocado: es darle una forma de decir lo que piensa sin dañar a nadie. Muchas veces, lo que le molesta también merece conversarse.' },
   },
   {
-    id: 'f6', t: '16:50', ch: 'llamada', who: null, titulo: 'Carla, después de la reunión', banner: 'assets/foto2/grito.webp', show: ['personas', 'confianza'],
+    id: 'f6', t: '16:50', ch: 'llamada', who: 'carla', titulo: 'Carla, después de la reunión', banner: 'assets/foto2/grito.webp', show: ['personas', 'confianza'],
     body: (n, F) => `<p>Carla te llama con la voz quebrada. ${F.has('guion_trampa') ? '«Le dije lo del bebé. Lucía se paró y se fue. Dice que va a reclamar.»' : '«Usé tu guion, pero cuando dije “cumple”, Lucía se puso a llorar y no pude seguir.»'}</p><p>«<mark class="clave">¿Qué hago ahora?</mark>»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

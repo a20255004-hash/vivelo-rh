@@ -39,7 +39,7 @@ export const CHATS = {
   julio: { n: 'Ing. Julio Zapata', sub: 'Gerente de Operaciones', who: 'julio-sst' },
   carlos: { n: 'Carlos Ruiz', sub: 'Jefe de producción', who: 'produccion' },
   flor: { n: 'Flor Chunga', sub: 'Representante en el comité', who: 'delegada' },
-  teresa: { n: 'Teresa Panta', sub: 'Eviscerado · miembro del comité', c: '#A0522D' },
+  teresa: { n: 'Teresa Panta', sub: 'Eviscerado · miembro del comité', c: '#A0522D', who: 'teresa' },
   comite: { n: 'Comité SST Mar de Piura', sub: '8 integrantes', c: '#F2A900' },
 };
 

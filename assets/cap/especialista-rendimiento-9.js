@@ -39,7 +39,7 @@ export const CHATS = {
   paola: { n: 'Paola Ríos', sub: 'Jefa de Talento', who: 'paola' },
   alberto: { n: 'Alberto Sáenz', sub: 'Gerente de Ventas', who: 'gerente' },
   andres: { n: 'Andrés Huerta', sub: 'Supervisor de ventas', who: 'evaluado' },
-  lucia: { n: 'Lucía Paredes', sub: 'Analista de Marketing', c: '#2C7A7B' },
+  lucia: { n: 'Lucía Paredes', sub: 'Analista de Marketing', c: '#2C7A7B', who: 'lucia' },
   gerentes: { n: 'Comité de calibración', sub: '7 gerentes, Paola y tú', c: '#1F5C99' },
 };
 
@@ -125,7 +125,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'i3', t: '10:00', ch: 'presencial', who: null, titulo: 'La reunión con Lucía', banner: 'assets/foto2/mesa-mujeres.webp', lugar: 'Sala pequeña junto al comedor', show: ['personas', 'confianza'],
+    id: 'i3', t: '10:00', ch: 'presencial', who: 'lucia', titulo: 'La reunión con Lucía', banner: 'assets/foto2/mesa-mujeres.webp', lugar: 'Sala pequeña junto al comedor', show: ['personas', 'confianza'],
     body: (n, F) => `<p>Lucía llega con una foto de su hija en el fondo de pantalla del celular. Carla se sienta frente a ella, nerviosa. ${F.has('criterio_todas') ? 'Sabes que trece madres más tendrán su nota corregida.' : 'Sabes que la corrección fue solo para ella.'}</p><p>Le explicas el resultado. Lucía escucha y pregunta: «<mark class="clave">¿Y esto va a volver a pasar el próximo año?</mark>»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

@@ -37,9 +37,9 @@ export const CHATS = {
   diego: { n: 'Diego Paz', sub: 'Jefe de Analítica de Personas', who: 'diego-pa' },
   monica: { n: 'Mónica Larrea', sub: 'Gerenta de Tiendas', who: 'gerente' },
   pedro: { n: 'Pedro Caycho', sub: 'Analista de TI', who: 'ti' },
-  lucia: { n: 'Lucía Ccori', sub: 'HRBP de tiendas Lima Este', c: '#6B3FA0' },
-  yesenia: { n: 'Yesenia Huamán', sub: 'Exvendedora · tienda Santa Anita', c: '#C0572B' },
-  renzo: { n: 'Renzo Villanueva', sub: 'Supervisor de ventas · Santa Anita', c: '#B5651D' },
+  lucia: { n: 'Lucía Ccori', sub: 'HRBP de tiendas Lima Este', c: '#6B3FA0', who: 'lucia' },
+  yesenia: { n: 'Yesenia Huamán', sub: 'Exvendedora · tienda Santa Anita', c: '#C0572B', who: 'yesenia' },
+  renzo: { n: 'Renzo Villanueva', sub: 'Supervisor de ventas · Santa Anita', c: '#B5651D', who: 'renzo' },
 };
 
 export const WSP = [

@@ -50,8 +50,8 @@ export const CHATS = {
   gerencia: { n: 'Ing. Ricardo Paredes', sub: 'Gerente general', who: 'gerencia' },
   sindicato: { n: 'Teodoro Cutipa', sub: 'Secretario general · sindicato mayoritario', who: 'sindicato' },
   abogado: { n: 'Dra. Silvia Medina', sub: 'Abogada laboralista', who: 'abogado' },
-  wilber: { n: 'Ing. Wilber Chambi', sub: 'Superintendente de Fundición', c: '#8A3B12' },
-  yolanda: { n: 'Yolanda Ccama', sub: 'Contrata de limpieza', c: '#2E6F8E' },
+  wilber: { n: 'Ing. Wilber Chambi', sub: 'Superintendente de Fundición', c: '#8A3B12', who: 'wilber' },
+  yolanda: { n: 'Yolanda Ccama', sub: 'Contrata de limpieza', c: '#2E6F8E', who: 'yolanda' },
 };
 
 export const WSP = [

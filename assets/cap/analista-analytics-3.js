@@ -38,8 +38,8 @@ export const CHATS = {
   equipo: { n: 'People Analytics', sub: 'Diego y tú', c: '#1F5F8B' },
   diego: { n: 'Diego Paz', sub: 'Jefe de Analítica de Personas', who: 'diego-pa' },
   monica: { n: 'Mónica Larrea', sub: 'Gerenta de Tiendas', who: 'gerente' },
-  lucia: { n: 'Lucía Ccori', sub: 'HRBP de tiendas Lima Este', c: '#6B3FA0' },
-  yesenia: { n: 'Yesenia Huamán', sub: 'Exvendedora · tienda Santa Anita', c: '#C0572B' },
+  lucia: { n: 'Lucía Ccori', sub: 'HRBP de tiendas Lima Este', c: '#6B3FA0', who: 'lucia' },
+  yesenia: { n: 'Yesenia Huamán', sub: 'Exvendedora · tienda Santa Anita', c: '#C0572B', who: 'yesenia' },
 };
 
 export const WSP = [
@@ -156,7 +156,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'c4', t: '13:20', ch: 'presencial', who: null, titulo: 'Almuerzo con Lucía', banner: 'assets/foto/cafe.webp', lugar: 'Comedor del piso 1', show: ['confianza', 'calidad'],
+    id: 'c4', t: '13:20', ch: 'presencial', who: 'lucia', titulo: 'Almuerzo con Lucía', banner: 'assets/foto/cafe.webp', lugar: 'Comedor del piso 1', show: ['confianza', 'calidad'],
     body: (n, F) => `<p>Lucía llega de la tienda de Ate con la casaca naranja de HogarPlus todavía puesta. Es de Cusco, lleva seis años en tiendas y conoce a cada supervisor por su nombre. ${F.has('encuesta_rota') ? 'Está seria: lo de la encuesta le dolió.' : 'Te recibe con un ají de gallina y una sonrisa.'}</p><p>«Pregúntame. <mark class="clave">Lo que no está en tus Excel</mark>, yo lo veo todos los días.»</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas.',
     opts: [

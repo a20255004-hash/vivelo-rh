@@ -40,7 +40,7 @@ export const CHATS = {
   equipo: { n: 'Gestión Humana LDA', sub: 'Nely, Yesenia y tú', c: '#2F6B3F' },
   mariela: { n: 'Mariela Quispe', sub: 'Gerenta de Administración', who: 'mariela' },
   nely: { n: 'Nely Mamani', sub: 'Asistente de RR.HH. · Juliaca', who: 'asistente' },
-  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A' },
+  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A', who: 'yesenia' },
   freddy: { n: 'Ing. Freddy Choque', sub: 'Jefe de la planta de Ayaviri', who: 'jefe' },
   supervisores: { n: 'Supervisores Juliaca', sub: '9 participantes', c: '#1F5E8C' },
 };
@@ -179,7 +179,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'b4', t: '11:40', ch: 'llamada', who: null, titulo: '«¿Ahora me van a revisar?»', banner: 'assets/esc/dudas.webp', show: ['personas', 'confianza'],
+    id: 'b4', t: '11:40', ch: 'llamada', who: 'yesenia', titulo: '«¿Ahora me van a revisar?»', banner: 'assets/esc/dudas.webp', show: ['personas', 'confianza'],
     body: (n, F) => `<p>Llamas a Yesenia para contarle la matriz. ${F.has('yesenia_respeto') ? 'Desde ayer te manda fotos del cuaderno, pero hoy suena distinta.' : 'Desde ayer contesta con monosílabos.'}</p><p>«Me dicen que ahora la señorita Nely va a ver todo. <mark class="clave">¿Ahora la chiquita de Juliaca me va a revisar a mí?</mark>»</p>`,
     type: 'choice', dilema: true,
     choices: [

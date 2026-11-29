@@ -37,9 +37,9 @@ export const CHATS = {
   equipo: { n: 'Gestión Humana LDA', sub: 'Nely, Yesenia y tú', c: '#2F6B3F' },
   mariela: { n: 'Mariela Quispe', sub: 'Gerenta de Administración', who: 'mariela' },
   nely: { n: 'Nely Mamani', sub: 'Asistente de RR.HH. · Juliaca', who: 'asistente' },
-  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A' },
+  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A', who: 'yesenia' },
   freddy: { n: 'Ing. Freddy Choque', sub: 'Último día en Ayaviri', who: 'jefe' },
-  ruben: { n: 'CPC Rubén Huanca', sub: 'Estudio Huanca & Asociados', c: '#5B4A8C' },
+  ruben: { n: 'CPC Rubén Huanca', sub: 'Estudio Huanca & Asociados', c: '#5B4A8C', who: 'ruben' },
 };
 
 export const WSP = [
@@ -166,7 +166,7 @@ export const ESCENAS = [
     mirada: { ve: 'La forma en que una empresa despide a alguien es un mensaje para todos los que se quedan. En Ayaviri, ese mensaje importa más que en ningún lado.' },
   },
   {
-    id: 'j5', t: '16:10', ch: 'llamada', who: null, titulo: 'Lo que llega el lunes', banner: 'assets/esc/alarma.webp', show: ['etica', 'personas', 'cumplimiento'],
+    id: 'j5', t: '16:10', ch: 'llamada', who: 'yesenia', titulo: 'Lo que llega el lunes', banner: 'assets/esc/alarma.webp', show: ['etica', 'personas', 'cumplimiento'],
     body: (n, F) => `<p>Llamas a Yesenia. Habla bajito. «Los muchachos de quesería y del turno noche se reunieron ayer después de la asamblea. ${F.has('sindicato_respetado') ? 'Dicen que usted dijo que era un derecho.' : 'Dicen que la empresa esquivó la pregunta.'} <mark class="clave">El lunes van a entregar una carta: están formando un sindicato.</mark>»</p><p>Hace una pausa. «¿Quiere que le diga quiénes son?»</p>`,
     type: 'choice', dilema: true,
     choices: [

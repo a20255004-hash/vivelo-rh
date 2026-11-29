@@ -44,9 +44,9 @@ export const CHATS = {
   equipo: { n: 'Gestión Humana LDA', sub: 'Nely, Yesenia y tú', c: '#2F6B3F' },
   mariela: { n: 'Mariela Quispe', sub: 'Gerenta de Administración', who: 'mariela' },
   nely: { n: 'Nely Mamani', sub: 'Asistente de RR.HH. · Juliaca', who: 'asistente' },
-  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A' },
+  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A', who: 'yesenia' },
   freddy: { n: 'Ing. Freddy Choque', sub: 'Jefe de la planta de Ayaviri', who: 'jefe' },
-  edwin: { n: 'Edwin Calsín', sub: 'Planta de Ayaviri', c: '#9C6B1E' },
+  edwin: { n: 'Edwin Calsín', sub: 'Planta de Ayaviri', c: '#9C6B1E', who: 'edwin' },
 };
 
 export const WSP = [
@@ -187,7 +187,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'i5', t: '14:00', ch: 'whatsapp', who: null, titulo: 'Lo que queda en manos de Yesenia', banner: 'assets/foto2/chocan-manos.webp', show: ['personas', 'calidad'],
+    id: 'i5', t: '14:00', ch: 'whatsapp', who: 'yesenia', titulo: 'Lo que queda en manos de Yesenia', banner: 'assets/foto2/chocan-manos.webp', show: ['personas', 'calidad'],
     body: (n, F) => `<p>Después del chairo, que estaba buenísimo, te sientas con Yesenia en la oficina de la planta. Desde el lunes ella va a sostener mucho de lo que se habló hoy. ${F.has('yesenia_ignorada') ? 'Todavía recuerdas que la semana pasada empezaste con ella con el pie izquierdo.' : 'En dos semanas pasó de contestarte con monosílabos a guardarte chairo.'}</p><p>Le escribes lo acordado para que <mark class="clave">quede por escrito y con su nombre</mark>.</p>`,
     type: 'compose', enviaA: 'yesenia', para: 'Para: Yesenia Condori', boton: 'Enviar a Yesenia',
     prompt: 'Arma tu mensaje eligiendo una frase de cada parte.',

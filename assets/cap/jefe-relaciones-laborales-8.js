@@ -50,8 +50,8 @@ export const CHATS = {
   gerencia: { n: 'Ing. Ricardo Paredes', sub: 'Gerente general', who: 'gerencia' },
   sindicato: { n: 'Teodoro Cutipa', sub: 'Secretario general · sindicato mayoritario', who: 'sindicato' },
   abogado: { n: 'Dra. Silvia Medina', sub: 'Abogada laboralista', who: 'abogado' },
-  oscar: { n: 'Óscar Valdivia', sub: 'Controller · Finanzas', c: '#2F6B3F' },
-  marleny: { n: 'Marleny Quispe', sub: 'Secretaria general · sindicato de mantenimiento', c: '#5B3E8C' },
+  oscar: { n: 'Óscar Valdivia', sub: 'Controller · Finanzas', c: '#2F6B3F', who: 'oscar' },
+  marleny: { n: 'Marleny Quispe', sub: 'Secretaria general · sindicato de mantenimiento', c: '#5B3E8C', who: 'marleny' },
 };
 
 export const WSP = [
@@ -150,7 +150,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'h3', t: '12:00', ch: 'presencial', who: null, titulo: 'A solas con la conciliadora', banner: 'assets/foto/mentora.webp', lugar: 'Oficina de la conciliadora', show: ['calidad', 'confianza', 'personas'],
+    id: 'h3', t: '12:00', ch: 'presencial', who: 'apaza', titulo: 'A solas con la conciliadora', banner: 'assets/foto/mentora.webp', lugar: 'Oficina de la conciliadora', show: ['calidad', 'confianza', 'personas'],
     body: () => `<p>La conciliadora se reúne con cada parte por separado. En su oficina hay un ventilador, un mapa de Moquegua y una foto de sus nietos en Torata. Te sirve un vaso de agua.</p><p>«Tiene dos preguntas antes de que llame al gerente», dice. <mark class="clave">Úsalas bien</mark>.</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para la conciliadora.',
     opts: [

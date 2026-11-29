@@ -40,9 +40,9 @@ export const CHATS = {
   equipo: { n: 'People Analytics', sub: 'Diego y tú', c: '#1F5F8B' },
   diego: { n: 'Diego Paz', sub: 'Jefe de Analítica de Personas', who: 'diego-pa' },
   monica: { n: 'Mónica Larrea', sub: 'Gerenta de Tiendas', who: 'gerente' },
-  lucia: { n: 'Lucía Ccori', sub: 'HRBP de tiendas Lima Este', c: '#6B3FA0' },
-  rocio: { n: 'Rocío Quispe', sub: 'Analista de Planillas', c: '#8A5A2B' },
-  yesenia: { n: 'Yesenia Huamán', sub: 'Exvendedora · tienda Santa Anita', c: '#C0572B' },
+  lucia: { n: 'Lucía Ccori', sub: 'HRBP de tiendas Lima Este', c: '#6B3FA0', who: 'lucia' },
+  rocio: { n: 'Rocío Quispe', sub: 'Analista de Planillas', c: '#8A5A2B', who: 'rocio' },
+  yesenia: { n: 'Yesenia Huamán', sub: 'Exvendedora · tienda Santa Anita', c: '#C0572B', who: 'yesenia' },
 };
 
 export const WSP = [
@@ -183,7 +183,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'd5', t: '15:10', ch: 'llamada', who: null, titulo: 'Lucía quiere ir hoy', banner: 'assets/foto2/caminan.webp', show: ['etica', 'personas', 'confianza'],
+    id: 'd5', t: '15:10', ch: 'llamada', who: 'lucia', titulo: 'Lucía quiere ir hoy', banner: 'assets/foto2/caminan.webp', show: ['etica', 'personas', 'confianza'],
     body: () => `<p>Lucía te llama desde un taxi en la Carretera Central. Vio de reojo tu gráfico en la mañana.</p><p>«Es Renzo, ¿no? Dime nomás y <mark class="clave">voy hoy mismo a Santa Anita</mark> a hablar con él. Ya renunciaron dos más.»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

@@ -40,8 +40,8 @@ export const CHATS = {
   diego: { n: 'Diego Paz', sub: 'Jefe de Analítica de Personas', who: 'diego-pa' },
   monica: { n: 'Mónica Larrea', sub: 'Gerenta de Tiendas', who: 'gerente' },
   pedro: { n: 'Pedro Caycho', sub: 'Analista de TI', who: 'ti' },
-  lucia: { n: 'Lucía Ccori', sub: 'HRBP de tiendas Lima Este', c: '#6B3FA0' },
-  rocio: { n: 'Rocío Quispe', sub: 'Analista de Planillas', c: '#8A5A2B' },
+  lucia: { n: 'Lucía Ccori', sub: 'HRBP de tiendas Lima Este', c: '#6B3FA0', who: 'lucia' },
+  rocio: { n: 'Rocío Quispe', sub: 'Analista de Planillas', c: '#8A5A2B', who: 'rocio' },
 };
 
 export const WSP = [
@@ -244,7 +244,7 @@ export const ESCENAS = [
     mirada: { ve: 'Las personas que aparecen en los datos merecen ser escuchadas antes de que su caso se presente. Además, son quienes mejor pueden explicar lo que el número no dice. Cómo planteas la conversación decide si te dan información o excusas.' },
   },
   {
-    id: 'f7', t: '17:30', ch: 'presencial', who: null, titulo: 'La prueba del minuto', banner: 'assets/foto2/mesa-mujeres.webp', lugar: 'Escritorio de Rocío', show: ['calidad', 'confianza'],
+    id: 'f7', t: '17:30', ch: 'presencial', who: 'rocio', titulo: 'La prueba del minuto', banner: 'assets/foto2/mesa-mujeres.webp', lugar: 'Escritorio de Rocío', show: ['calidad', 'confianza'],
     body: () => `<p>Mónica ya vio el tablero a las cinco y dijo «ya, el miércoles lo vemos». Antes de irte, Diego te propone algo: <mark class="clave">mostrárselo un minuto a alguien que nunca lo vio</mark>, y preguntarle qué entendió.</p>`,
     type: 'choice', cotidiano: true,
     choices: [

@@ -38,7 +38,7 @@ export const CHATS = {
   fiorella: { n: 'Fiorella Chávez', sub: 'Jefa de Experiencia del Colaborador', who: 'fiorella' },
   marco: { n: 'Marco Delgado', sub: 'Gerente de Marketing', who: 'gerente' },
   jhoselyn: { n: 'Jhoselyn Ccori', sub: 'Cajera · agencia Comas', who: 'cajera' },
-  seleccion: { n: 'Lucía Paz', sub: 'Analista de Selección', c: '#2B6CB0' },
+  seleccion: { n: 'Lucía Paz', sub: 'Analista de Selección', c: '#2B6CB0', who: 'lucia' },
   interesados: { n: 'Interesados · Feria', sub: 'Lista de difusión · estudiantes que aceptaron', c: '#C05621' },
 };
 
@@ -97,7 +97,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'h2', t: '08:30', ch: 'documento', who: null, titulo: 'El formulario del QR', banner: 'assets/foto/revisa.webp', show: ['cumplimiento', 'etica'],
+    id: 'h2', t: '08:30', ch: 'documento', who: 'lucia', titulo: 'El formulario del QR', banner: 'assets/foto/revisa.webp', show: ['cumplimiento', 'etica'],
     body: () => `<p>Lucía te pasa el formulario de registro que se abrirá con el código QR. Faltan veinte minutos para imprimirlo.</p><p>Es el mismo del año pasado. <mark class="clave">Algunos campos no deberían estar</mark>.</p>`,
     type: 'flag', prompt: 'Marca los campos o textos que son un riesgo o una mala práctica.',
     doc: { t: 'Registro de interesados · Banco Andino', sub: 'Formulario para el QR de la feria' },

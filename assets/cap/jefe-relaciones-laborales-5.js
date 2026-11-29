@@ -50,8 +50,8 @@ export const CHATS = {
   gerencia: { n: 'Ing. Ricardo Paredes', sub: 'Gerente general', who: 'gerencia' },
   sindicato: { n: 'Teodoro Cutipa', sub: 'Secretario general · sindicato mayoritario', who: 'sindicato' },
   abogado: { n: 'Dra. Silvia Medina', sub: 'Abogada laboralista', who: 'abogado' },
-  wilber: { n: 'Ing. Wilber Chambi', sub: 'Superintendente de Fundición', c: '#8A3B12' },
-  marleny: { n: 'Marleny Quispe', sub: 'Secretaria general · sindicato de mantenimiento', c: '#5B3E8C' },
+  wilber: { n: 'Ing. Wilber Chambi', sub: 'Superintendente de Fundición', c: '#8A3B12', who: 'wilber' },
+  marleny: { n: 'Marleny Quispe', sub: 'Secretaria general · sindicato de mantenimiento', c: '#5B3E8C', who: 'marleny' },
 };
 
 export const WSP = [
@@ -81,7 +81,7 @@ const LEY = 'ley', POL = 'politica', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'e1', t: '07:40', ch: 'documento', who: null, titulo: 'La lista de Wilber', banner: 'assets/3d/scenes/planta.webp', lugar: 'Sala de control de la fundición', show: ['cumplimiento', 'calidad', 'etica'],
+    id: 'e1', t: '07:40', ch: 'documento', who: 'wilber', titulo: 'La lista de Wilber', banner: 'assets/3d/scenes/planta.webp', lugar: 'Sala de control de la fundición', show: ['cumplimiento', 'calidad', 'etica'],
     body: (n, F) => `<p>Wilber Chambi, 48 años, ingeniero metalurgista de Juliaca, conoce el horno como si fuera un pariente. ${F.has('wilber_aliado') ? 'Te agradece otra vez que lo hayas escuchado el lunes.' : 'Te mira con algo de desconfianza: el lunes nadie de RR.HH. lo llamó.'} Su lista dice «46 personas por turno».</p><p>«Con esto duermo tranquilo», dice. <mark class="clave">Revisa qué es indispensable y qué no</mark>.</p>`,
     type: 'flag', prompt: 'Marca lo que no debería estar en una lista de servicios mínimos.',
     doc: { t: 'Puestos que no pueden parar durante la huelga', sub: 'Borrador de Operaciones · Ing. Wilber Chambi' },

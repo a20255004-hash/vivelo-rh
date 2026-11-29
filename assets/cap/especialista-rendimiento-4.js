@@ -43,7 +43,7 @@ export const CHATS = {
   paola: { n: 'Paola Ríos', sub: 'Jefa de Talento', who: 'paola' },
   alberto: { n: 'Alberto Sáenz', sub: 'Gerente de Ventas', who: 'gerente' },
   andres: { n: 'Andrés Huerta', sub: 'Supervisor de ventas', who: 'evaluado' },
-  monica: { n: 'Mónica Quispe', sub: 'Analista de Compensaciones', c: '#7B4B94' },
+  monica: { n: 'Mónica Quispe', sub: 'Analista de Compensaciones', c: '#7B4B94', who: 'monica' },
 };
 
 export const WSP = [

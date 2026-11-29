@@ -51,8 +51,8 @@ export const CHATS = {
   gerencia: { n: 'Ing. Ricardo Paredes', sub: 'Gerente general', who: 'gerencia' },
   sindicato: { n: 'Teodoro Cutipa', sub: 'Secretario general · sindicato mayoritario', who: 'sindicato' },
   abogado: { n: 'Dra. Silvia Medina', sub: 'Abogada laboralista', who: 'abogado' },
-  wilber: { n: 'Ing. Wilber Chambi', sub: 'Superintendente de Fundición', c: '#8A3B12' },
-  marleny: { n: 'Marleny Quispe', sub: 'Secretaria general · sindicato de mantenimiento', c: '#5B3E8C' },
+  wilber: { n: 'Ing. Wilber Chambi', sub: 'Superintendente de Fundición', c: '#8A3B12', who: 'wilber' },
+  marleny: { n: 'Marleny Quispe', sub: 'Secretaria general · sindicato de mantenimiento', c: '#5B3E8C', who: 'marleny' },
   personal: { n: 'Comunicado a todo el personal', sub: 'Murales, correo y supervisores', c: '#7A1F2B' },
 };
 
@@ -168,7 +168,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'i4', t: '12:40', ch: 'presencial', who: 'sindicato', titulo: 'Kevin, del turno C', banner: 'assets/foto2/tension.webp', lugar: 'Sala de capacitación', show: ['confianza', 'cumplimiento', 'personas'],
+    id: 'i4', t: '12:40', ch: 'presencial', who: 'kevin', titulo: 'Kevin, del turno C', banner: 'assets/foto2/tension.webp', lugar: 'Sala de capacitación', show: ['confianza', 'cumplimiento', 'personas'],
     body: (n, F) => `<p>Cuando todo parece listo, Kevin Mamani, 26 años, del turno C, se pone de pie. ${F.has('cutipa_expuesto') ? 'Desde el audio, el turno C no le cree a nadie.' : ''} «Tres días sin sueldo. Mi hija tiene que pagar la matrícula. <mark class="clave">Si no nos pagan los días, el turno C no vota a favor</mark>.»</p><p>Cutipa te mira. La junta te mira. El gerente, por WhatsApp, también.</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -270,7 +270,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'i7', t: '18:30', ch: 'documento', who: null, titulo: 'La primera charla', banner: 'assets/3d/scenes/planta.webp', lugar: 'Sala de control de la fundición', show: ['personas', 'calidad', 'tiempo'],
+    id: 'i7', t: '18:30', ch: 'documento', who: 'wilber', titulo: 'La primera charla', banner: 'assets/3d/scenes/planta.webp', lugar: 'Sala de control de la fundición', show: ['personas', 'calidad', 'tiempo'],
     body: () => `<p>Wilber te pide ayuda con la charla de seguridad de mañana a las seis, la primera después de la huelga. Va a hablar frente a gente que estuvo tres días en el piquete.</p><p><mark class="clave">Ordena la charla</mark>.</p>`,
     type: 'secuencia', prompt: 'Ordena los momentos de la charla de retorno. Usa las flechas.', boton: 'Entregar a Wilber',
     items: [

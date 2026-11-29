@@ -41,7 +41,7 @@ export const CHATS = {
   fiorella: { n: 'Fiorella Chávez', sub: 'Jefa de Experiencia del Colaborador', who: 'fiorella' },
   marco: { n: 'Marco Delgado', sub: 'Gerente de Marketing', who: 'gerente' },
   jhoselyn: { n: 'Jhoselyn Ccori', sub: 'Cajera · agencia Comas', who: 'cajera' },
-  renzo: { n: 'Renzo Salas', sub: 'Relaciones Laborales', c: '#4A5568' },
+  renzo: { n: 'Renzo Salas', sub: 'Relaciones Laborales', c: '#4A5568', who: 'renzo' },
 };
 
 export const WSP = [

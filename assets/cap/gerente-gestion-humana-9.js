@@ -39,8 +39,8 @@ export const CHATS = {
   nora: { n: 'Lic. Nora Huamán', sub: 'Sindicato de enfermería', who: 'sindicato' },
   carmen: { n: 'Dra. Carmen Rossi', sub: 'Presidenta del directorio', who: 'directorio' },
   jefaturas: { n: 'GH · Jefaturas', sub: 'Jorge, Silvia, Mariela y tú', c: '#0F2A3D' },
-  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F' },
-  kiara: { n: 'Kiara Saavedra', sub: 'Enfermera · Clínica Miraflores', c: '#B83B5E' },
+  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F', who: 'fernando' },
+  kiara: { n: 'Kiara Saavedra', sub: 'Enfermera · Clínica Miraflores', c: '#B83B5E', who: 'kiara' },
   comunica: { n: 'Comunicaciones · Grupo Vida', sub: 'Comunicación interna', c: '#5C6B73' },
 };
 

@@ -41,9 +41,9 @@ export const CHATS = {
   equipo: { n: 'Gestión Humana LDA', sub: 'Nely, Yesenia y tú', c: '#2F6B3F' },
   mariela: { n: 'Mariela Quispe', sub: 'Gerenta de Administración', who: 'mariela' },
   nely: { n: 'Nely Mamani', sub: 'Asistente de RR.HH. · Juliaca', who: 'asistente' },
-  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A' },
+  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A', who: 'yesenia' },
   supervisores: { n: 'Supervisores Juliaca', sub: '9 participantes · Nely es administradora', c: '#1F5E8C' },
-  rolando: { n: 'Ing. Rolando Apaza', sub: 'Jefe de Producción · Juliaca', c: '#4A5A6A' },
+  rolando: { n: 'Ing. Rolando Apaza', sub: 'Jefe de Producción · Juliaca', c: '#4A5A6A', who: 'rolando' },
   linea: { n: 'Línea de yogurt · supervisión', sub: 'Teodoro, Lidia, Ing. Rolando y tú', c: '#1F5E8C' },
 };
 
@@ -221,7 +221,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'f6', t: '15:30', ch: 'llamada', who: null, titulo: 'El Ing. Apaza', banner: 'assets/foto/frente-a-frente.webp', show: ['etica', 'cumplimiento', 'confianza'],
+    id: 'f6', t: '15:30', ch: 'llamada', who: 'rolando', titulo: 'El Ing. Apaza', banner: 'assets/foto/frente-a-frente.webp', show: ['etica', 'cumplimiento', 'confianza'],
     body: () => `<p>Llamas al Ing. Rolando Apaza antes de que vuelva a hablar con Mariela. Contesta desde la línea, con ruido de envasadora.</p><p>«Mire, aquí hay gente que se saca descansos truchos. Si no veo el diagnóstico, ¿cómo sé quién me engaña? <mark class="clave">Mándenme los certificados a mí y yo veo.</mark>»</p>`,
     type: 'choice', dilema: true,
     choices: [

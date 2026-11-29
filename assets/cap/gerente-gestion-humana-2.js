@@ -39,10 +39,10 @@ export const CHATS = {
   jefaturas: { n: 'GH · Jefaturas', sub: 'Jorge, Silvia, Mariela y tú', c: '#0F2A3D' },
   jorge: { n: 'Jorge Lazo', sub: 'Jefe de Compensaciones', who: 'equipo' },
   nora: { n: 'Lic. Nora Huamán', sub: 'Sindicato de enfermería', who: 'sindicato' },
-  silvia: { n: 'Silvia Quispe', sub: 'Jefa de Relaciones Laborales', c: '#8A5A2B' },
-  mariela: { n: 'Mariela Tang', sub: 'Jefa de Desarrollo y Capacitación', c: '#2E7D7A' },
+  silvia: { n: 'Silvia Quispe', sub: 'Jefa de Relaciones Laborales', c: '#8A5A2B', who: 'silvia' },
+  mariela: { n: 'Mariela Tang', sub: 'Jefa de Desarrollo y Capacitación', c: '#2E7D7A', who: 'mariela' },
   jefasenf: { n: 'Jefas de Enfermería · 5 clínicas', sub: 'Coordinación con Gestión Humana', c: '#B83B5E' },
-  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F' },
+  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F', who: 'fernando' },
 };
 
 export const WSP = [

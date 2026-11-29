@@ -48,7 +48,7 @@ export const CHATS = {
   sindicato: { n: 'Teodoro Cutipa', sub: 'Secretario general · sindicato mayoritario', who: 'sindicato' },
   abogado: { n: 'Dra. Silvia Medina', sub: 'Abogada laboralista', who: 'abogado' },
   personal: { n: 'Comunicado a todo el personal', sub: 'Murales, correo y supervisores', c: '#7A1F2B' },
-  marleny: { n: 'Marleny Quispe', sub: 'Secretaria general · sindicato de mantenimiento', c: '#5B3E8C' },
+  marleny: { n: 'Marleny Quispe', sub: 'Secretaria general · sindicato de mantenimiento', c: '#5B3E8C', who: 'marleny' },
 };
 
 export const WSP = [

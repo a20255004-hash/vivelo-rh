@@ -40,8 +40,8 @@ export const CHATS = {
   julio: { n: 'Ing. Julio Zapata', sub: 'Gerente de Operaciones', who: 'julio-sst' },
   carlos: { n: 'Carlos Ruiz', sub: 'Jefe de producción', who: 'produccion' },
   flor: { n: 'Flor Chunga', sub: 'Representante en el comité', who: 'delegada' },
-  segundo: { n: 'Segundo Sosa', sub: 'Mecánico · miembro del comité', c: '#6B4FA0' },
-  yesenia: { n: 'Yesenia Távara', sub: 'Asistente de SST', c: '#2E7D6B' },
+  segundo: { n: 'Segundo Sosa', sub: 'Mecánico · miembro del comité', c: '#6B4FA0', who: 'segundo' },
+  yesenia: { n: 'Yesenia Távara', sub: 'Asistente de SST', c: '#2E7D6B', who: 'yesenia' },
 };
 
 export const WSP = [
@@ -176,7 +176,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'e5', t: '14:20', ch: 'documento', who: null, titulo: 'Devolver la máquina', banner: 'assets/foto/supervisa.webp', lugar: 'Línea de anillas', show: ['cumplimiento', 'calidad'],
+    id: 'e5', t: '14:20', ch: 'documento', who: 'segundo', titulo: 'Devolver la máquina', banner: 'assets/foto/supervisa.webp', lugar: 'Línea de anillas', show: ['cumplimiento', 'calidad'],
     body: (n, F) => `<p>Segundo sale de debajo de la cortadora con la cara manchada de grasa y el sensor sellado de la línea vieja ya instalado. ${F.has('limpieza_parada') ? 'En la cortadora cuelgan los candados que compraste el lunes, ahora con etiquetas con nombre.' : 'Mantenimiento usa el único candado que tiene.'}</p><p>Carlos quiere arrancar ya. <mark class="clave">Antes, la máquina se devuelve en orden</mark>.</p>`,
     type: 'secuencia', prompt: 'Ordena cómo se devuelve la cortadora a producción.', boton: 'Liberar la cortadora',
     items: [

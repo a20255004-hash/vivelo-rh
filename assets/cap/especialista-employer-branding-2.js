@@ -36,7 +36,7 @@ export const CHATS = {
   fiorella: { n: 'Fiorella Chávez', sub: 'Jefa de Experiencia del Colaborador', who: 'fiorella' },
   marco: { n: 'Marco Delgado', sub: 'Gerente de Marketing', who: 'gerente' },
   difusion: { n: 'Andino Contigo · Agencias', sub: 'Canal de difusión · 46 supervisores', c: '#2F6B3F' },
-  abel: { n: 'Abel Huamán', sub: 'Supervisor de la agencia Comas', c: '#2F6B3F' },
+  abel: { n: 'Abel Huamán', sub: 'Supervisor de la agencia Comas', c: '#2F6B3F', who: 'abel' },
 };
 
 export const WSP = [
@@ -92,7 +92,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'b2', t: '10:00', ch: 'presencial', who: null, titulo: 'El boletín nuevo', banner: 'assets/foto2/tablet-equipo.webp', lugar: 'Sala de Experiencia del Colaborador', show: ['calidad', 'personas'],
+    id: 'b2', t: '10:00', ch: 'presencial', who: 'kiara', titulo: 'El boletín nuevo', banner: 'assets/foto2/tablet-equipo.webp', lugar: 'Sala de Experiencia del Colaborador', show: ['calidad', 'personas'],
     body: () => `<p>Kiara se sienta a tu lado con su tablet y un chifle de la máquina. «Tenemos hasta las 3 para rehacerlo. ¿Qué cambiamos?»</p><p>Deciden armarlo por piezas: <mark class="clave">formato, contenido y canal</mark>.</p>`,
     type: 'builder', prompt: 'Elige las piezas de cada bloque del nuevo boletín.', boton: 'Mandar a Kiara',
     bloques: [
@@ -166,7 +166,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'b4', t: '13:30', ch: 'correo', who: null, titulo: 'El editorial del Gerente General', banner: 'assets/foto/reunion-jefa.webp', show: ['etica', 'confianza', 'calidad'],
+    id: 'b4', t: '13:30', ch: 'correo', who: 'gabriela', titulo: 'El editorial del Gerente General', banner: 'assets/foto/reunion-jefa.webp', show: ['etica', 'confianza', 'calidad'],
     mail: { from: 'Gabriela Soto · Gerencia General', to: 'Comunicación Interna', asunto: 'Editorial del Gerente General' },
     body: (n, F) => `<p>El editorial del Sr. Bellido tiene 1,100 palabras y abre con «Somos un gran lugar para trabajar». Pide ir primero, con ese titular.</p><p>${F.has('diag_honesto') ? 'Ayer le escribiste a Fiorella que en 31 agencias la gente sale 50 minutos tarde.' : 'Tienes en la cabeza las 214 reseñas.'} <mark class="clave">Ese titular, en Comas, se va a leer con ironía</mark>.</p>`,
     type: 'choice', dilema: true,

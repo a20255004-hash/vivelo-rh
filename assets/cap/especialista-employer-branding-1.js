@@ -39,7 +39,7 @@ export const CHATS = {
   equipo: { n: 'Experiencia del Colaborador', sub: 'Fiorella, Kiara y tú', c: '#B7791F' },
   fiorella: { n: 'Fiorella Chávez', sub: 'Jefa de Experiencia del Colaborador', who: 'fiorella' },
   marco: { n: 'Marco Delgado', sub: 'Gerente de Marketing', who: 'gerente' },
-  abel: { n: 'Abel Huamán', sub: 'Supervisor de la agencia Comas', c: '#2F6B3F' },
+  abel: { n: 'Abel Huamán', sub: 'Supervisor de la agencia Comas', c: '#2F6B3F', who: 'abel' },
 };
 
 export const WSP = [

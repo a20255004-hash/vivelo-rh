@@ -40,8 +40,8 @@ export const CHATS = {
   julio: { n: 'Ing. Julio Zapata', sub: 'Gerente de Operaciones', who: 'julio-sst' },
   carlos: { n: 'Carlos Ruiz', sub: 'Jefe de producción', who: 'produccion' },
   flor: { n: 'Flor Chunga', sub: 'Representante en el comité', who: 'delegada' },
-  yesenia: { n: 'Yesenia Távara', sub: 'Asistente de SST', c: '#2E7D6B' },
-  milagros: { n: 'Dra. Milagros Seminario', sub: 'Médica ocupacional', c: '#B5446E' },
+  yesenia: { n: 'Yesenia Távara', sub: 'Asistente de SST', c: '#2E7D6B', who: 'yesenia' },
+  milagros: { n: 'Dra. Milagros Seminario', sub: 'Médica ocupacional', c: '#B5446E', who: 'milagros' },
 };
 
 export const WSP = [
@@ -124,7 +124,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'f3', t: '08:30', ch: 'presencial', who: null, titulo: 'Teresa', banner: 'assets/foto/cafe.webp', lugar: 'Tópico', show: ['personas', 'calidad'],
+    id: 'f3', t: '08:30', ch: 'presencial', who: 'teresa', titulo: 'Teresa', banner: 'assets/foto/cafe.webp', lugar: 'Tópico', show: ['personas', 'calidad'],
     body: (n, F) => `<p>Teresa Panta tiene 47 años, tres hijos y viene de Sechura. Está sentada en la camilla del tópico con la muñeca en hielo y el mandil todavía mojado. ${F.has('teresa_en_comite') ? 'Hace cinco días entró al comité.' : 'Es suplente del comité.'} Cuando te ve, se pone de pie: «Ya estoy bien, inge, ya puedo volver».</p><p>Le pides que se siente. <mark class="clave">Tienes tiempo para dos preguntas</mark>.</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para Teresa.',
     opts: [
@@ -145,7 +145,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'f4', t: '09:40', ch: 'presencial', who: null, titulo: '«No me registre»', banner: 'assets/foto2/tension.webp', lugar: 'Pasillo del tópico', show: ['etica', 'cumplimiento', 'personas'],
+    id: 'f4', t: '09:40', ch: 'presencial', who: 'teresa', titulo: '«No me registre»', banner: 'assets/foto2/tension.webp', lugar: 'Pasillo del tópico', show: ['etica', 'cumplimiento', 'personas'],
     body: (n, F) => `<p>La Dra. Milagros confirma: contusión de muñeca, descanso hoy y retorno mañana a tarea liviana. Es un accidente leve. ${F.has('tablero_honesto') ? 'La pizarra de la entrada, que iba en 40 días, volverá a cero.' : 'La pizarra de la entrada sigue diciendo 218.'}</p><p>En el pasillo, Teresa te agarra del brazo con la mano sana: «Inge, no me ponga en el registro. Recién entré al comité y ya me caigo. <mark class="clave">Van a decir que soy torpe y me van a sacar</mark>. Póngalo como que no pasó nada».</p>`,
     type: 'choice', dilema: true,
     choices: [

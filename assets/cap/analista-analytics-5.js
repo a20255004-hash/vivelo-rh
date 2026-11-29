@@ -40,8 +40,8 @@ export const CHATS = {
   diego: { n: 'Diego Paz', sub: 'Jefe de Analítica de Personas', who: 'diego-pa' },
   monica: { n: 'Mónica Larrea', sub: 'Gerenta de Tiendas', who: 'gerente' },
   pedro: { n: 'Pedro Caycho', sub: 'Analista de TI', who: 'ti' },
-  yesenia: { n: 'Yesenia Huamán', sub: 'Exvendedora · tienda Santa Anita', c: '#C0572B' },
-  gino: { n: 'Gino Paredes', sub: 'Asistente de la Gerencia de Tiendas', c: '#4F6D2E' },
+  yesenia: { n: 'Yesenia Huamán', sub: 'Exvendedora · tienda Santa Anita', c: '#C0572B', who: 'yesenia' },
+  gino: { n: 'Gino Paredes', sub: 'Asistente de la Gerencia de Tiendas', c: '#4F6D2E', who: 'gino' },
 };
 
 export const WSP = [
@@ -242,7 +242,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'e7', t: '18:20', ch: 'whatsapp', who: null, titulo: '«¿Van a despedir a alguien?»', banner: 'assets/esc/camino.webp', lugar: 'Paradero del Metropolitano', show: ['personas', 'etica'],
+    id: 'e7', t: '18:20', ch: 'whatsapp', who: 'yesenia', titulo: '«¿Van a despedir a alguien?»', banner: 'assets/esc/camino.webp', lugar: 'Paradero del Metropolitano', show: ['personas', 'etica'],
     body: () => `<p>Esperas el Metropolitano en la estación con olor a lluvia y a anticuchos. Te escribe Yesenia: «Señorita, mi amiga dice que en Santa Anita se comenta que están "investigando". <mark class="clave">¿Lo que le conté va a hacer que despidan a alguien?</mark>»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

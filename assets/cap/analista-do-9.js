@@ -43,7 +43,7 @@ export const CHATS = {
   ernesto: { n: 'Ernesto Valdivia', sub: 'Jefe de Gestión Humana', who: 'ernesto' },
   rocio: { n: 'Rocío Bedoya', sub: 'Coordinadora de créditos rurales · propuesta', who: 'jefa' },
   kevin: { n: 'Kevin Apaza', sub: 'Analista de créditos · ex Characato', who: 'analista' },
-  hilda: { n: 'Hilda Mamani', sub: 'Cajera · Agencia Characato', c: '#8A4FBF' },
+  hilda: { n: 'Hilda Mamani', sub: 'Cajera · Agencia Characato', c: '#8A4FBF', who: 'hilda' },
 };
 
 export const WSP = [

@@ -43,8 +43,8 @@ export const CHATS = {
   gerencia: { n: 'Ing. Ricardo Paredes', sub: 'Gerente general', who: 'gerencia' },
   sindicato: { n: 'Teodoro Cutipa', sub: 'Secretario general · sindicato mayoritario', who: 'sindicato' },
   abogado: { n: 'Dra. Silvia Medina', sub: 'Abogada laboralista', who: 'abogado' },
-  wilber: { n: 'Ing. Wilber Chambi', sub: 'Superintendente de Fundición', c: '#8A3B12' },
-  marleny: { n: 'Marleny Quispe', sub: 'Secretaria general · sindicato de mantenimiento', c: '#5B3E8C' },
+  wilber: { n: 'Ing. Wilber Chambi', sub: 'Superintendente de Fundición', c: '#8A3B12', who: 'wilber' },
+  marleny: { n: 'Marleny Quispe', sub: 'Secretaria general · sindicato de mantenimiento', c: '#5B3E8C', who: 'marleny' },
 };
 
 export const WSP = [
@@ -103,7 +103,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'c2', t: '09:35', ch: 'presencial', who: null, titulo: 'El taller de Marleny', banner: 'assets/foto/taller.webp', lugar: 'Taller de mantenimiento eléctrico', show: ['confianza', 'etica', 'personas'],
+    id: 'c2', t: '09:35', ch: 'presencial', who: 'marleny', titulo: 'El taller de Marleny', banner: 'assets/foto/taller.webp', lugar: 'Taller de mantenimiento eléctrico', show: ['confianza', 'etica', 'personas'],
     body: () => `<p>Marleny Quispe, 44 años, electricista, nacida en Juli y criada en Ilo, te recibe entre tableros abiertos. Le habla en aimara por teléfono a su mamá y luego a ti en castellano, sin rodeos.</p><p>«Nosotros no vamos a parar. Pero no somos tontos: <mark class="clave">lo que le den a Cutipa lo queremos nosotros, y por escrito, hoy</mark>. Si no, en marzo nos ven en la puerta.»</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -237,7 +237,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'c6', t: '17:30', ch: 'presencial', who: null, titulo: 'Yolanda, sin cita', banner: 'assets/foto/cafe.webp', lugar: 'Puerta de la oficina', show: ['personas', 'etica', 'cumplimiento'],
+    id: 'c6', t: '17:30', ch: 'presencial', who: 'yolanda', titulo: 'Yolanda, sin cita', banner: 'assets/foto/cafe.webp', lugar: 'Puerta de la oficina', show: ['personas', 'etica', 'cumplimiento'],
     body: () => `<p>Ya guardabas la laptop cuando alguien toca la puerta. Yolanda Ccama, 31 años, de la contrata de limpieza, con el uniforme celeste y una bolsa de pan para su hijo. Viene de Pampa Inalámbrica en combi todos los días.</p><p>«Señorita, ¿yo también tengo que hacer huelga? Mi supervisora dice que si paro me botan, y los del sindicato dicen que si no paro soy rompehuelga.» <mark class="clave">No es de ningún sindicato</mark>.</p>`,
     type: 'choice', cotidiano: true,
     choices: [

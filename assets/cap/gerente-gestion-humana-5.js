@@ -44,9 +44,9 @@ export const CHATS = {
   carmen: { n: 'Dra. Carmen Rossi', sub: 'Presidenta del directorio', who: 'directorio' },
   nora: { n: 'Lic. Nora Huamán', sub: 'Sindicato de enfermería', who: 'sindicato' },
   jorge: { n: 'Jorge Lazo', sub: 'Jefe de Compensaciones', who: 'equipo' },
-  mariela: { n: 'Mariela Tang', sub: 'Jefa de Desarrollo y Capacitación', c: '#2E7D7A' },
-  rodrigo: { n: 'Rodrigo Benavides', sub: 'Gerente de Finanzas', c: '#C05621' },
-  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F' },
+  mariela: { n: 'Mariela Tang', sub: 'Jefa de Desarrollo y Capacitación', c: '#2E7D7A', who: 'mariela' },
+  rodrigo: { n: 'Rodrigo Benavides', sub: 'Gerente de Finanzas', c: '#C05621', who: 'rodrigo' },
+  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F', who: 'fernando' },
   jefaturas: { n: 'GH · Jefaturas', sub: 'Jorge, Silvia, Mariela y tú', c: '#0F2A3D' },
 };
 
@@ -139,7 +139,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'e3', t: '11:10', ch: 'presencial', who: null, titulo: 'El dato de Mariela', banner: 'assets/foto/mentora.webp', lugar: 'Tu oficina · piso 7', show: ['calidad', 'personas', 'etica'],
+    id: 'e3', t: '11:10', ch: 'presencial', who: 'mariela', titulo: 'El dato de Mariela', banner: 'assets/foto/mentora.webp', lugar: 'Tu oficina · piso 7', show: ['calidad', 'personas', 'etica'],
     body: () => `<p>Mariela entra con su laptop abrazada como un escudo. Su dato es bueno: de las 96 que pasaron la inducción, se fueron 18 antes del año; de las 51 que no, 26.</p><p>«Si lo presento como "la inducción reduce la rotación a la mitad", Rodrigo no la toca. <mark class="clave">¿Lo pongo así?</mark>»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

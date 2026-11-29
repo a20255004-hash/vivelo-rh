@@ -44,9 +44,9 @@ export const CHATS = {
   equipo: { n: 'Gestión Humana LDA', sub: 'Nely, Yesenia y tú', c: '#2F6B3F' },
   mariela: { n: 'Mariela Quispe', sub: 'Gerenta de Administración', who: 'mariela' },
   nely: { n: 'Nely Mamani', sub: 'Asistente de RR.HH. · Juliaca', who: 'asistente' },
-  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A' },
+  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A', who: 'yesenia' },
   freddy: { n: 'Ing. Freddy Choque', sub: 'Jefe de la planta de Ayaviri', who: 'jefe' },
-  ruben: { n: 'CPC Rubén Huanca', sub: 'Estudio Huanca & Asociados', c: '#5B4A8C' },
+  ruben: { n: 'CPC Rubén Huanca', sub: 'Estudio Huanca & Asociados', c: '#5B4A8C', who: 'ruben' },
 };
 
 export const WSP = [
@@ -103,7 +103,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'c2', t: '09:30', ch: 'llamada', who: null, titulo: 'El CPC Huanca', banner: 'assets/foto/llamada.webp', show: ['confianza', 'cumplimiento', 'tiempo'],
+    id: 'c2', t: '09:30', ch: 'llamada', who: 'ruben', titulo: 'El CPC Huanca', banner: 'assets/foto/llamada.webp', show: ['confianza', 'cumplimiento', 'tiempo'],
     body: () => `<p>Llamas al estudio. El CPC Rubén Huanca atiende entre otras dos llamadas: lleva la planilla de doce empresas de Juliaca y Puno.</p><p>«El nocturno lo actualizamos en diciembre, como hacemos siempre. Y con todo respeto: <mark class="clave">si el tareo llegara a tiempo, la planilla también llegaría a tiempo</mark>.» Tiene parte de razón: el de Ayaviri nunca llegó.</p>`,
     type: 'choice', dilema: true,
     choices: [

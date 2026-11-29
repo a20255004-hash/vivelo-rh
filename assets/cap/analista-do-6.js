@@ -42,8 +42,8 @@ export const CHATS = {
   ernesto: { n: 'Ernesto Valdivia', sub: 'Jefe de Gestión Humana', who: 'ernesto' },
   rocio: { n: 'Rocío Bedoya', sub: 'Jefa de créditos · ex Characato', who: 'jefa' },
   kevin: { n: 'Kevin Apaza', sub: 'Analista de créditos · ex Characato', who: 'analista' },
-  gabriel: { n: 'Gabriel Cornejo', sub: 'Jefe de créditos · ex Misti', c: '#C05621' },
-  valeria: { n: 'Valeria Talavera', sub: 'Asesora · Agencia Cayma', c: '#2B6CB0' },
+  gabriel: { n: 'Gabriel Cornejo', sub: 'Jefe de créditos · ex Misti', c: '#C05621', who: 'gabriel' },
+  valeria: { n: 'Valeria Talavera', sub: 'Asesora · Agencia Cayma', c: '#2B6CB0', who: 'valeria' },
 };
 
 export const WSP = [

@@ -40,7 +40,7 @@ export const CHATS = {
   alberto: { n: 'Alberto Sáenz', sub: 'Gerente de Ventas', who: 'gerente' },
   andres: { n: 'Andrés Huerta', sub: 'Supervisor de ventas', who: 'evaluado' },
   gerentes: { n: 'Comité de calibración', sub: '7 gerentes, Paola y tú', c: '#1F5C99' },
-  rafael: { n: 'Rafael Tapia', sub: 'Jefe de Producción · Planta', c: '#6B4F2F' },
+  rafael: { n: 'Rafael Tapia', sub: 'Jefe de Producción · Planta', c: '#6B4F2F', who: 'rafael' },
 };
 
 export const WSP = [

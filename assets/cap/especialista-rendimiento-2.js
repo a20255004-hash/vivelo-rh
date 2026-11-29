@@ -39,9 +39,9 @@ export const CHATS = {
   paola: { n: 'Paola Ríos', sub: 'Jefa de Talento', who: 'paola' },
   alberto: { n: 'Alberto Sáenz', sub: 'Gerente de Ventas', who: 'gerente' },
   andres: { n: 'Andrés Huerta', sub: 'Supervisor de ventas', who: 'evaluado' },
-  wendy: { n: 'Wendy Rangel', sub: 'Practicante de Talento', c: '#C05621' },
+  wendy: { n: 'Wendy Rangel', sub: 'Practicante de Talento', c: '#C05621', who: 'wendy' },
   evaluadores: { n: 'Evaluadores 2026', sub: '112 jefes y jefas', c: '#1F5C99' },
-  rafael: { n: 'Rafael Tapia', sub: 'Jefe de Producción · Planta', c: '#6B4F2F' },
+  rafael: { n: 'Rafael Tapia', sub: 'Jefe de Producción · Planta', c: '#6B4F2F', who: 'rafael' },
 };
 
 export const WSP = [
@@ -131,7 +131,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'b3', t: '11:20', ch: 'presencial', who: null, titulo: 'Rafael y sus 90', banner: 'assets/3d/scenes/almacen.webp', lugar: 'Oficina de producción, junto a la línea de fideos', show: ['etica', 'personas', 'calidad'],
+    id: 'b3', t: '11:20', ch: 'presencial', who: 'rafael', titulo: 'Rafael y sus 90', banner: 'assets/3d/scenes/almacen.webp', lugar: 'Oficina de producción, junto a la línea de fideos', show: ['etica', 'personas', 'calidad'],
     body: () => `<p>Te pones casco, guardapolvo y tapones. Rafael Tapia, 61 años, de Huancayo, 34 en la empresa, te recibe en una oficina de vidrio que vibra con las máquinas. Tiene las fichas de sus operarios en un fólder de cartón.</p><p>«Mire, joven, yo a mi gente la conozco de memoria. Pero esa computadora me odia. <mark class="clave">Póngales “cumple” a todos usted y ya está</mark>, yo firmo.»</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -214,7 +214,7 @@ export const ESCENAS = [
     mirada: { ve: 'Un recordatorio genérico se ignora. Uno que dice exactamente qué falta, qué calidad se espera y cómo pedir ayuda convierte el silencio en conversaciones.' },
   },
   {
-    id: 'b6', t: '18:20', ch: 'presencial', who: null, titulo: 'Wendy quiere quedarse', banner: 'assets/foto2/pasillo.webp', lugar: 'Oficina de Talento', show: ['personas', 'etica', 'tiempo'],
+    id: 'b6', t: '18:20', ch: 'presencial', who: 'wendy', titulo: 'Wendy quiere quedarse', banner: 'assets/foto2/pasillo.webp', lugar: 'Oficina de Talento', show: ['personas', 'etica', 'tiempo'],
     body: (n, F) => `<p>La oficina se vacía. Wendy, la practicante, llegó de Maracaibo hace cuatro años y estudia Psicología de noche. ${F.has('rafael_sesion') ? 'Digitó 60 evaluaciones de planta hoy.' : 'Pasó la tarde peleando con el sistema.'}</p><p>«Si quieres me quedo hasta las diez llamando a los de turno noche. <mark class="clave">Total, mi clase de hoy la puedo faltar</mark>.»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

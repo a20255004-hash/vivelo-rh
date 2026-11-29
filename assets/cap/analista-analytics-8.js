@@ -37,8 +37,8 @@ export const CHATS = {
   equipo: { n: 'People Analytics', sub: 'Diego y tú', c: '#1F5F8B' },
   diego: { n: 'Diego Paz', sub: 'Jefe de Analítica de Personas', who: 'diego-pa' },
   monica: { n: 'Mónica Larrea', sub: 'Gerenta de Tiendas', who: 'gerente' },
-  lucia: { n: 'Lucía Ccori', sub: 'HRBP de tiendas Lima Este', c: '#6B3FA0' },
-  renzo: { n: 'Renzo Villanueva', sub: 'Supervisor de ventas · Santa Anita', c: '#B5651D' },
+  lucia: { n: 'Lucía Ccori', sub: 'HRBP de tiendas Lima Este', c: '#6B3FA0', who: 'lucia' },
+  renzo: { n: 'Renzo Villanueva', sub: 'Supervisor de ventas · Santa Anita', c: '#B5651D', who: 'renzo' },
 };
 
 export const WSP = [
@@ -120,7 +120,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'h3', t: '10:20', ch: 'presencial', who: null, titulo: '«¿Quién es?»', banner: 'assets/foto2/presentacion.webp', lugar: 'Sala del directorio, piso 6', show: ['etica', 'confianza', 'personas'],
+    id: 'h3', t: '10:20', ch: 'presencial', who: 'arturo', titulo: '«¿Quién es?»', banner: 'assets/foto2/presentacion.webp', lugar: 'Sala del directorio, piso 6', show: ['etica', 'confianza', 'personas'],
     body: (n, F) => `<p>El proyector prende al tercer intento. ${F.has('historia_clara') ? 'Tu guion funciona: los gerentes dejan los celulares cuando aparece el 41 % contra el 92 %.' : 'Los gerentes miran sus celulares hasta la tercera diapositiva.'} Arturo Benavides, el Gerente General, levanta la mano.</p><p>«Muy claro. Ahora díganme: <mark class="clave">¿quién es el supervisor de Santa Anita?</mark> Quiero saber con quién estamos hablando.»</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -215,7 +215,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'h6', t: '17:30', ch: 'correo', who: null, titulo: 'Un proveedor el lunes', banner: 'assets/esc/alarma.webp', show: ['etica', 'confianza'],
+    id: 'h6', t: '17:30', ch: 'correo', who: 'arturo', titulo: 'Un proveedor el lunes', banner: 'assets/esc/alarma.webp', show: ['etica', 'confianza'],
     mail: { from: 'Arturo Benavides · Gerente General', to: 'Comité de gerencia; Diego Paz; Analista de People Analytics', asunto: 'Rotación: siguientes pasos' },
     body: () => `<p>Gracias por hoy. Mañana espero el plan de acción. El lunes nos visita TalentScope, un proveedor que ofrece un software que <mark class="clave">«predice renuncias» con inteligencia artificial</mark>. Quiero que People Analytics me diga si nos sirve.</p><p>Arturo</p>`,
     type: 'choice', cotidiano: true,

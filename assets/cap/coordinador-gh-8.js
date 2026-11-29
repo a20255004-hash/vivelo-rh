@@ -41,10 +41,10 @@ export const CHATS = {
   equipo: { n: 'Gestión Humana LDA', sub: 'Nely, Yesenia y tú', c: '#2F6B3F' },
   mariela: { n: 'Mariela Quispe', sub: 'Gerenta de Administración', who: 'mariela' },
   nely: { n: 'Nely Mamani', sub: 'Asistente de RR.HH. · Juliaca', who: 'asistente' },
-  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A' },
+  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A', who: 'yesenia' },
   freddy: { n: 'Ing. Freddy Choque', sub: 'Jefe de la planta de Ayaviri', who: 'jefe' },
-  edwin: { n: 'Edwin Calsín', sub: 'Jefe de producción · Ayaviri', c: '#9C6B1E' },
-  paola: { n: 'Ing. Paola Vilca', sub: 'Candidata externa · Arequipa', c: '#7A3E6B' },
+  edwin: { n: 'Edwin Calsín', sub: 'Jefe de producción · Ayaviri', c: '#9C6B1E', who: 'edwin' },
+  paola: { n: 'Ing. Paola Vilca', sub: 'Candidata externa · Arequipa', c: '#7A3E6B', who: 'paola' },
 };
 
 export const WSP = [
@@ -236,7 +236,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'h7', t: '17:50', ch: 'llamada', who: null, titulo: 'Quien no fue elegido', banner: 'assets/esc/camino.webp', show: ['personas', 'confianza', 'etica'],
+    id: 'h7', t: '17:50', ch: 'llamada', who: 'paola', titulo: 'Quien no fue elegido', banner: 'assets/esc/camino.webp', show: ['personas', 'confianza', 'etica'],
     body: (n, F) => `<p>${F.has('reemplazo_paola') ? 'Edwin no será el jefe de planta. Mañana lo anuncian en Ayaviri, delante de todos sus compañeros.' : F.has('edwin_a_prueba') ? 'Edwin seguirá como interino, sin plazo. Mañana lo anuncian en Ayaviri.' : 'Edwin será el jefe de planta. Pero Paola postulaba a la jefatura de planta y le ofrecieron otro puesto; mañana se anuncia todo en Ayaviri.'}</p><p>Hay una persona que <mark class="clave">no debería enterarse en público</mark>.</p>`,
     type: 'choice', cotidiano: true,
     choices: [

@@ -40,8 +40,8 @@ export const CHATS = {
   julio: { n: 'Ing. Julio Zapata', sub: 'Gerente de Operaciones', who: 'julio-sst' },
   carlos: { n: 'Carlos Ruiz', sub: 'Jefe de producción', who: 'produccion' },
   flor: { n: 'Flor Chunga', sub: 'Representante en el comité', who: 'delegada' },
-  yesenia: { n: 'Yesenia Távara', sub: 'Asistente de SST', c: '#2E7D6B' },
-  hugo: { n: 'Hugo Ayala', sub: 'Almacén de insumos', c: '#8C5A2E' },
+  yesenia: { n: 'Yesenia Távara', sub: 'Asistente de SST', c: '#2E7D6B', who: 'yesenia' },
+  hugo: { n: 'Hugo Ayala', sub: 'Almacén de insumos', c: '#8C5A2E', who: 'hugo' },
 };
 
 export const WSP = [
@@ -143,7 +143,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'a4', t: '11:30', ch: 'presencial', who: null, titulo: 'Hugo', banner: 'assets/3d/scenes/almacen.webp', lugar: 'Almacén de insumos', show: ['personas', 'calidad'],
+    id: 'a4', t: '11:30', ch: 'presencial', who: 'hugo', titulo: 'Hugo', banner: 'assets/3d/scenes/almacen.webp', lugar: 'Almacén de insumos', show: ['personas', 'calidad'],
     body: () => `<p>Hugo Ayala tiene 38 años y ahora cuenta latas en el almacén de insumos. Usa la mano izquierda para casi todo. Cuando te presentas, esconde la derecha en el bolsillo del mandil, sin darse cuenta.</p><p>«¿Usted es la nueva de seguridad? Pregunte nomás.» Su turno de almuerzo empieza en diez minutos: <mark class="clave">tienes tiempo para dos preguntas</mark>.</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para Hugo.',
     opts: [

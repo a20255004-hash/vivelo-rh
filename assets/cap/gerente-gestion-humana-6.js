@@ -41,11 +41,11 @@ export const FUTURO = {
 };
 
 export const CHATS = {
-  kiara: { n: 'Kiara Saavedra', sub: 'Enfermera · Clínica Miraflores', c: '#B83B5E' },
+  kiara: { n: 'Kiara Saavedra', sub: 'Enfermera · Clínica Miraflores', c: '#B83B5E', who: 'kiara' },
   carmen: { n: 'Dra. Carmen Rossi', sub: 'Presidenta del directorio', who: 'directorio' },
   nora: { n: 'Lic. Nora Huamán', sub: 'Sindicato de enfermería', who: 'sindicato' },
-  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F' },
-  silvia: { n: 'Silvia Quispe', sub: 'Jefa de Relaciones Laborales', c: '#8A5A2B' },
+  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F', who: 'fernando' },
+  silvia: { n: 'Silvia Quispe', sub: 'Jefa de Relaciones Laborales', c: '#8A5A2B', who: 'silvia' },
   jorge: { n: 'Jorge Lazo', sub: 'Jefe de Compensaciones', who: 'equipo' },
 };
 
@@ -75,7 +75,7 @@ const LEY = 'ley', POL = 'politica', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'f1', t: '08:00', ch: 'presencial', who: null, titulo: 'Kiara', banner: 'assets/foto/entrevista.webp', lugar: 'Tu oficina · piso 7, con la puerta cerrada', show: ['personas', 'etica', 'confianza'],
+    id: 'f1', t: '08:00', ch: 'presencial', who: 'kiara', titulo: 'Kiara', banner: 'assets/foto/entrevista.webp', lugar: 'Tu oficina · piso 7, con la puerta cerrada', show: ['personas', 'etica', 'confianza'],
     body: (n, F) => `<p>Kiara se sienta en el borde de la silla. ${F.has('kiara_buzon') ? '«Nora me dijo que usted me mandó al buzón. Pero el buzón lo ve la secretaria de él. Por eso vine igual.»' : '«Gracias por recibirme tan temprano.»'} Habla bajito: el Dr. Alfredo Ugaz, director médico corporativo, en cada visita a Miraflores le hace comentarios sobre su cuerpo; le escribe de noche: «si quieres pasar a planta fija, cenamos». El jueves pasado, en el ascensor, le tocó la cintura.</p><p>«Mi contrato vence en enero. <mark class="clave">La renovación la firma la dirección médica</mark>.» Se le quiebra la voz.</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -220,7 +220,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'f6', t: '18:20', ch: 'whatsapp', who: null, titulo: 'Lo que Kiara necesita saber', banner: 'assets/foto2/callcenter.webp', show: ['personas', 'confianza', 'etica'],
+    id: 'f6', t: '18:20', ch: 'whatsapp', who: 'kiara', titulo: 'Lo que Kiara necesita saber', banner: 'assets/foto2/callcenter.webp', show: ['personas', 'confianza', 'etica'],
     body: (n, F) => `<p>Kiara sale de su turno a las 7. ${F.has('carmen_cede') ? 'Vio en el calendario que el doctor tiene visita el jueves.' : 'No sabe todavía qué pasó hoy.'} Le escribes antes de que salga.</p><p><mark class="clave">Lo que lea en el bus esta noche es lo que decidirá si duerme</mark>.</p>`,
     type: 'compose', enviaA: 'kiara', para: 'Para: Kiara Saavedra', boton: 'Enviar',
     prompt: 'Arma tu mensaje eligiendo una frase de cada parte.',

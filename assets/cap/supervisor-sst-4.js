@@ -39,7 +39,7 @@ export const CHATS = {
   julio: { n: 'Ing. Julio Zapata', sub: 'Gerente de Operaciones', who: 'julio-sst' },
   carlos: { n: 'Carlos Ruiz', sub: 'Jefe de producción', who: 'produccion' },
   flor: { n: 'Flor Chunga', sub: 'Representante en el comité', who: 'delegada' },
-  wilson: { n: 'Wilson Ipanaqué', sub: 'Técnico de frío', c: '#3B6EA8' },
+  wilson: { n: 'Wilson Ipanaqué', sub: 'Técnico de frío', c: '#3B6EA8', who: 'wilson' },
   comite: { n: 'Comité SST Mar de Piura', sub: '8 integrantes', c: '#F2A900' },
 };
 
@@ -65,7 +65,7 @@ const LEY = 'ley', POL = 'politica', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'd1', t: '05:30', ch: 'presencial', who: null, titulo: 'La puerta de la cámara 3', banner: 'assets/3d/scenes/almacen.webp', lugar: 'Antecámara, frente a la cámara 3', show: ['etica', 'cumplimiento', 'tiempo'],
+    id: 'd1', t: '05:30', ch: 'presencial', who: 'wilson', titulo: 'La puerta de la cámara 3', banner: 'assets/3d/scenes/almacen.webp', lugar: 'Antecámara, frente a la cámara 3', show: ['etica', 'cumplimiento', 'tiempo'],
     body: (n, F) => `<p>Wilson Ipanaqué, 52 años, técnico de frío desde los tiempos de la harina de pescado, te espera con una caja de herramientas y un termo de café. ${F.has('puerta_reportada') ? '«Usted la reportó el lunes. Mire.»' : '«Nadie la ha reportado, pero mire.»'} Empuja la puerta desde adentro: no se mueve. La manija interior está suelta.</p><p>«Puedo armar una apertura con piezas de la cámara vieja, pero recién a mediodía. <mark class="clave">Y a las seis entra el turno a sacar cajas para Busan</mark>.»</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -122,7 +122,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'd3', t: '08:40', ch: 'presencial', who: null, titulo: 'Kevin', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Antecámara', show: ['personas', 'calidad'],
+    id: 'd3', t: '08:40', ch: 'presencial', who: 'kevin', titulo: 'Kevin', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Antecámara', show: ['personas', 'calidad'],
     body: (n, F) => `<p>Kevin Chiroque, 19 años, sale de la cámara con una casaca dos tallas más grande, cerrada con un imperdible, y guantes de tela mojados. Viene de Tambogrande; vive en un cuarto alquilado en Paita y manda plata a su mamá cada quincena.${F.has('camara_igual') ? ' Todavía tiene las manos rojas de los tres minutos encerrado.' : ''}</p><p>Se frota las manos sobre el vaso de café. <mark class="clave">Le haces dos preguntas</mark>.</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para Kevin.',
     opts: [

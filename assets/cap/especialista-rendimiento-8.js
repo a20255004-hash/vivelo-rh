@@ -41,8 +41,8 @@ export const CHATS = {
   paola: { n: 'Paola Ríos', sub: 'Jefa de Talento', who: 'paola' },
   alberto: { n: 'Alberto Sáenz', sub: 'Gerente de Ventas', who: 'gerente' },
   andres: { n: 'Andrés Huerta', sub: 'Supervisor de ventas', who: 'evaluado' },
-  monica: { n: 'Mónica Quispe', sub: 'Analista de Compensaciones', c: '#7B4B94' },
-  giancarlo: { n: 'Giancarlo Ferreyra', sub: 'Gerente de Finanzas', c: '#2B6CB0' },
+  monica: { n: 'Mónica Quispe', sub: 'Analista de Compensaciones', c: '#7B4B94', who: 'monica' },
+  giancarlo: { n: 'Giancarlo Ferreyra', sub: 'Gerente de Finanzas', c: '#2B6CB0', who: 'giancarlo' },
 };
 
 export const WSP = [
@@ -96,7 +96,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'h2', t: '10:40', ch: 'presencial', who: null, titulo: 'Seiscientos cuarenta mil', banner: 'assets/esc/planilla.webp', lugar: 'Escritorio de Mónica', show: ['calidad', 'etica', 'cumplimiento'],
+    id: 'h2', t: '10:40', ch: 'presencial', who: 'monica', titulo: 'Seiscientos cuarenta mil', banner: 'assets/esc/planilla.webp', lugar: 'Escritorio de Mónica', show: ['calidad', 'etica', 'cumplimiento'],
     body: () => `<p>Mónica, de Puno, nueve años en Compensaciones, abre su Excel de colores. Entre las dos, un paquete de turrones. «La diferencia es S/ 640,000. Finanzas quiere una propuesta. Tengo seis palancas.»</p><p>«<mark class="clave">Elige tres. Las que puedas defender delante de cualquiera</mark>.»</p>`,
     type: 'pick', n: 3, prompt: 'Elige las tres palancas que propondrás.', boton: 'Armar la propuesta', resumen: 'Propusiste',
     cols: ['Palanca', 'Efecto'],

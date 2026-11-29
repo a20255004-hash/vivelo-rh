@@ -43,9 +43,9 @@ export const CHATS = {
   jefaturas: { n: 'GH · Jefaturas', sub: 'Jorge, Silvia, Mariela y tú', c: '#0F2A3D' },
   carmen: { n: 'Dra. Carmen Rossi', sub: 'Presidenta del directorio', who: 'directorio' },
   jorge: { n: 'Jorge Lazo', sub: 'Jefe de Compensaciones', who: 'equipo' },
-  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F' },
-  rodrigo: { n: 'Rodrigo Benavides', sub: 'Gerente de Finanzas', c: '#C05621' },
-  doris: { n: 'Doris Ccahuana', sub: 'Asistente de gerencia', c: '#7A4E9C' },
+  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F', who: 'fernando' },
+  rodrigo: { n: 'Rodrigo Benavides', sub: 'Gerente de Finanzas', c: '#C05621', who: 'rodrigo' },
+  doris: { n: 'Doris Ccahuana', sub: 'Asistente de gerencia', c: '#7A4E9C', who: 'doris' },
 };
 
 export const WSP = [
@@ -77,7 +77,7 @@ const LEY = 'ley', POL = 'politica', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'a1', t: '08:00', ch: 'presencial', who: null, titulo: 'La oficina del gerente general', banner: 'assets/foto/reunion-jefa.webp', lugar: 'Piso 9 · Gerencia General', show: ['confianza', 'tiempo'],
+    id: 'a1', t: '08:00', ch: 'presencial', who: 'fernando', titulo: 'La oficina del gerente general', banner: 'assets/foto/reunion-jefa.webp', lugar: 'Piso 9 · Gerencia General', show: ['confianza', 'tiempo'],
     body: (n) => `<p>Fernando Prado, el gerente general, tiene el correo impreso y subrayado con plumón verde. Fue gerente de Finanzas antes de este cargo y piensa en hojas de cálculo, pero te contrató porque «aquí falta alguien que piense en la gente».</p><p>«${n ? n + ', ' : ''}la doctora no pide permiso, pide resultados. Tengo quince minutos antes de la reunión con la aseguradora. <mark class="clave">Pregúntame lo que necesites saber para no equivocarte</mark>.»</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas. Lo que no preguntes hoy, lo descubrirás tarde.',
     opts: [
@@ -220,7 +220,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'a6', t: '18:20', ch: 'presencial', who: null, titulo: 'Doris y la terapia', banner: 'assets/foto/oficina-abierta.webp', lugar: 'Antesala de tu oficina', show: ['personas', 'tiempo', 'confianza'],
+    id: 'a6', t: '18:20', ch: 'presencial', who: 'doris', titulo: 'Doris y la terapia', banner: 'assets/foto/oficina-abierta.webp', lugar: 'Antesala de tu oficina', show: ['personas', 'tiempo', 'confianza'],
     body: () => `<p>Doris Ccahuana lleva doce años como asistente de la gerencia. Sabe dónde está cada papel y quién le debe un favor a quién. Su hijo Mateo tiene autismo y los lunes a las siete tiene terapia en Breña.</p><p>Te mira con la cartera ya en el hombro: «Si quiere, me quedo a preparar las carpetas para mañana. <mark class="clave">Puedo llevar a Mateo más tarde</mark>».</p>`,
     type: 'choice', cotidiano: true,
     choices: [
@@ -240,7 +240,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'a7', t: '19:00', ch: 'correo', who: null, titulo: 'El correo de cierre', banner: 'assets/esc/reloj.webp', show: ['confianza', 'calidad'],
+    id: 'a7', t: '19:00', ch: 'correo', who: 'fernando', titulo: 'El correo de cierre', banner: 'assets/esc/reloj.webp', show: ['confianza', 'calidad'],
     mail: { from: 'Fernando Prado · Gerencia General', to: 'Gerencia de Gestión Humana', asunto: 'Para cerrar el día' },
     body: (n, F) => `<p>${F.has('borrador_frenado') ? 'Vi tus correcciones al borrador de Rodrigo. Bien.' : 'Rodrigo me pasó su borrador.'} Antes de irte, mándame en tres líneas <mark class="clave">tu plan para los próximos diez días</mark>. Lo voy a reenviar a la doctora.</p><p>F.</p>`,
     type: 'choice',

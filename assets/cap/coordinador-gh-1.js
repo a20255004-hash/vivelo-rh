@@ -40,7 +40,7 @@ export const CHATS = {
   equipo: { n: 'Gestión Humana LDA', sub: 'Nely, Yesenia y tú', c: '#2F6B3F' },
   mariela: { n: 'Mariela Quispe', sub: 'Gerenta de Administración', who: 'mariela' },
   nely: { n: 'Nely Mamani', sub: 'Asistente de RR.HH. · Juliaca', who: 'asistente' },
-  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A' },
+  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A', who: 'yesenia' },
   freddy: { n: 'Ing. Freddy Choque', sub: 'Jefe de la planta de Ayaviri', who: 'jefe' },
 };
 
@@ -118,7 +118,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'a3', t: '10:50', ch: 'llamada', who: null, titulo: 'El cuaderno de Yesenia', banner: 'assets/foto/llamada.webp', show: ['personas', 'confianza'],
+    id: 'a3', t: '10:50', ch: 'llamada', who: 'yesenia', titulo: 'El cuaderno de Yesenia', banner: 'assets/foto/llamada.webp', show: ['personas', 'confianza'],
     body: () => `<p>Llamas a Yesenia a Ayaviri. Contesta al quinto timbre, con voces en quechua de fondo: está en la balanza de acopio con los ganaderos.</p><p>«Yo todo lo tengo en mi cuaderno, señorita/señor. Ingresos, permisos, cumpleaños, quién tiene hijito enfermo. <mark class="clave">Veintidós años y nunca se me perdió nada.</mark>»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

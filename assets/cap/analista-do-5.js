@@ -44,7 +44,7 @@ export const CHATS = {
   ernesto: { n: 'Ernesto Valdivia', sub: 'Jefe de Gestión Humana', who: 'ernesto' },
   rocio: { n: 'Rocío Bedoya', sub: 'Jefa de créditos · ex Characato', who: 'jefa' },
   kevin: { n: 'Kevin Apaza', sub: 'Analista de créditos · ex Characato', who: 'analista' },
-  hilda: { n: 'Hilda Mamani', sub: 'Cajera · Agencia Characato', c: '#8A4FBF' },
+  hilda: { n: 'Hilda Mamani', sub: 'Cajera · Agencia Characato', c: '#8A4FBF', who: 'hilda' },
   jefes: { n: 'Jefes de agencia · Coop. del Sur', sub: '11 participantes', c: '#C05621' },
 };
 
@@ -187,7 +187,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'r5', t: '14:10', ch: 'presencial', who: null, titulo: 'Los «voluntarios»', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Despacho del gerente general', show: ['etica', 'cumplimiento', 'confianza'],
+    id: 'r5', t: '14:10', ch: 'presencial', who: 'linares', titulo: 'Los «voluntarios»', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Despacho del gerente general', show: ['etica', 'cumplimiento', 'confianza'],
     body: () => `<p>Linares te recibe con los escenarios de Finanzas sobre el escritorio. Ernesto está en Chiguata.</p><p>«No voy a hacer un cese colectivo: es lento y sale en el periódico. Arma una lista de 50 personas, las de menor desempeño, y las invitamos a un <mark class="clave">retiro "voluntario"</mark> con un bono. Antes del lunes.»</p>`,
     type: 'choice', dilema: true,
     choices: [

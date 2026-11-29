@@ -41,12 +41,12 @@ export const FUTURO = {
 
 export const CHATS = {
   jefaturas: { n: 'GH · Jefaturas', sub: 'Jorge, Silvia, Mariela y tú', c: '#0F2A3D' },
-  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F' },
+  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F', who: 'fernando' },
   nora: { n: 'Lic. Nora Huamán', sub: 'Sindicato de enfermería', who: 'sindicato' },
-  kiara: { n: 'Kiara Saavedra', sub: 'Enfermera · Clínica Miraflores', c: '#B83B5E' },
+  kiara: { n: 'Kiara Saavedra', sub: 'Enfermera · Clínica Miraflores', c: '#B83B5E', who: 'kiara' },
   jorge: { n: 'Jorge Lazo', sub: 'Jefe de Compensaciones', who: 'equipo' },
   carmen: { n: 'Dra. Carmen Rossi', sub: 'Presidenta del directorio', who: 'directorio' },
-  doris: { n: 'Doris Ccahuana', sub: 'Asistente de gerencia', c: '#7A4E9C' },
+  doris: { n: 'Doris Ccahuana', sub: 'Asistente de gerencia', c: '#7A4E9C', who: 'doris' },
 };
 
 export const WSP = [
@@ -74,7 +74,7 @@ const LEY = 'ley', POL = 'politica', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'j1', t: '08:30', ch: 'presencial', who: null, titulo: 'Diez días con Fernando', banner: 'assets/foto/reunion-jefa.webp', lugar: 'Piso 9 · Gerencia General', show: ['confianza', 'personas', 'calidad'],
+    id: 'j1', t: '08:30', ch: 'presencial', who: 'fernando', titulo: 'Diez días con Fernando', banner: 'assets/foto/reunion-jefa.webp', lugar: 'Piso 9 · Gerencia General', show: ['confianza', 'personas', 'calidad'],
     body: (n, F) => {
       const bien = [], mejor = [];
       (F.has('plazo_datos') ? bien : mejor).push(F.has('plazo_datos') ? 'le pediste datos al directorio en vez de prometer una cifra' : 'el primer «sí» o «no» que le diste a la doctora');
@@ -216,7 +216,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'j6', t: '18:45', ch: 'presencial', who: null, titulo: '¿Te ves en este puesto?', banner: 'assets/foto2/caminan.webp', lugar: 'Ascensor del piso 9', show: ['confianza', 'personas'],
+    id: 'j6', t: '18:45', ch: 'presencial', who: 'fernando', titulo: '¿Te ves en este puesto?', banner: 'assets/foto2/caminan.webp', lugar: 'Ascensor del piso 9', show: ['confianza', 'personas'],
     body: (n, F) => `<p>Fernando te alcanza en el ascensor con el saco en el brazo. Es la «última cosa» que te iba a decir en la mañana. ${F.has('doris_cuidada') ? 'Abajo, Doris se despide con una bolsa de pan para Mateo.' : ''}</p><p>«Diez días decidiendo cosas que tienen nombre y apellido. Recortes, un sindicato, una denuncia, un directorio, y el lunes una carta. <mark class="clave">¿Te ves en este puesto?</mark>»</p>`,
     type: 'choice',
     choices: [

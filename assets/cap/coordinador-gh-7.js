@@ -39,7 +39,7 @@ export const CHATS = {
   equipo: { n: 'Gestión Humana LDA', sub: 'Nely, Yesenia y tú', c: '#2F6B3F' },
   mariela: { n: 'Mariela Quispe', sub: 'Gerenta de Administración', who: 'mariela' },
   nely: { n: 'Nely Mamani', sub: 'Asistente de RR.HH. · Juliaca', who: 'asistente' },
-  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A' },
+  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A', who: 'yesenia' },
   freddy: { n: 'Ing. Freddy Choque', sub: 'Jefe de la planta de Ayaviri', who: 'jefe' },
 };
 
@@ -246,7 +246,7 @@ export const ESCENAS = [
     mirada: { ve: 'Un directorio no lee tableros: escucha frases. Reportar bien es elegir las tres que llevan a una decisión. Y la mejor frase final siempre pide algo concreto.' },
   },
   {
-    id: 'g7', t: '18:20', ch: 'llamada', who: null, titulo: 'El cuaderno de Yesenia', banner: 'assets/foto/cafe.webp', show: ['personas', 'confianza'],
+    id: 'g7', t: '18:20', ch: 'llamada', who: 'yesenia', titulo: 'El cuaderno de Yesenia', banner: 'assets/foto/cafe.webp', show: ['personas', 'confianza'],
     body: (n, F) => `<p>Antes de irte, miras el tablero una vez más. La mitad de los datos de Ayaviri salió de cuarenta páginas escritas a mano, con lluvia y sin pausa. ${F.has('yesenia_ignorada') ? 'Hace una semana le pediste a Yesenia que pasara todo a Excel en cuatro días.' : 'Hace una semana le pediste a Yesenia que te enseñara su cuaderno.'}</p><p>Le marcas. <mark class="clave">¿Qué le dices?</mark></p>`,
     type: 'choice', cotidiano: true,
     choices: [

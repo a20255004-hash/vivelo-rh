@@ -43,9 +43,9 @@ export const CHATS = {
   equipo: { n: 'Gestión Humana LDA', sub: 'Nely, Yesenia y tú', c: '#2F6B3F' },
   mariela: { n: 'Mariela Quispe', sub: 'Gerenta de Administración', who: 'mariela' },
   nely: { n: 'Nely Mamani', sub: 'Asistente de RR.HH. · Juliaca', who: 'asistente' },
-  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A' },
+  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A', who: 'yesenia' },
   freddy: { n: 'Ing. Freddy Choque', sub: 'Jefe de la planta de Ayaviri', who: 'jefe' },
-  edwin: { n: 'Edwin Calsín', sub: 'Jefe de producción · Ayaviri', c: '#9C6B1E' },
+  edwin: { n: 'Edwin Calsín', sub: 'Jefe de producción · Ayaviri', c: '#9C6B1E', who: 'edwin' },
 };
 
 export const WSP = [
@@ -191,7 +191,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'd5', t: '13:30', ch: 'whatsapp', who: null, titulo: '«Dicen que cierran la planta»', banner: 'assets/esc/alarma.webp', show: ['personas', 'confianza'],
+    id: 'd5', t: '13:30', ch: 'whatsapp', who: 'yesenia', titulo: '«Dicen que cierran la planta»', banner: 'assets/esc/alarma.webp', show: ['personas', 'confianza'],
     body: () => `<p>Yesenia te reenvía un audio en quechua y castellano de un operario: «Dicen que se va el inge porque van a cerrar Ayaviri y llevarse todo a Juliaca».</p><p>Le escribes a Yesenia lo que puede decir en la planta. <mark class="clave">Sin mentir y sin prometer lo que no sabes.</mark></p>`,
     type: 'compose', enviaA: 'yesenia', para: 'Para: Yesenia Condori · Ayaviri', boton: 'Enviar a Yesenia',
     prompt: 'Arma tu mensaje eligiendo una frase de cada parte.',

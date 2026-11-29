@@ -40,7 +40,7 @@ export const CHATS = {
   ernesto: { n: 'Ernesto Valdivia', sub: 'Jefe de Gestión Humana', who: 'ernesto' },
   rocio: { n: 'Rocío Bedoya', sub: 'Jefa de créditos · ex Characato', who: 'jefa' },
   kevin: { n: 'Kevin Apaza', sub: 'Analista de créditos · ex Characato', who: 'analista' },
-  hilda: { n: 'Hilda Mamani', sub: 'Cajera · Agencia Characato', c: '#8A4FBF' },
+  hilda: { n: 'Hilda Mamani', sub: 'Cajera · Agencia Characato', c: '#8A4FBF', who: 'hilda' },
   taller: { n: 'Taller · Coop. del Sur', sub: '30 participantes', c: '#C05621' },
 };
 
@@ -129,7 +129,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'w3', t: '11:15', ch: 'presencial', who: null, titulo: '«Nos tratan como de segunda»', banner: 'assets/foto2/grito.webp', lugar: 'Salón comunal, mesa 2', show: ['personas', 'etica', 'confianza'],
+    id: 'w3', t: '11:15', ch: 'presencial', who: 'hilda', titulo: '«Nos tratan como de segunda»', banner: 'assets/foto2/grito.webp', lugar: 'Salón comunal, mesa 2', show: ['personas', 'etica', 'confianza'],
     body: () => `<p>En el momento de «lo que nos complica», Gabriel comenta en voz alta: «En Misti eso ya lo hacemos en un clic. Es cuestión de querer». Hilda se pone de pie. Primero le habla en quechua a su compañera de Chiguata; luego, en castellano, a todos:</p><p>«<mark class="clave">Nos tratan como de segunda</mark>. Treinta y un años tengo atendiendo socios que ustedes ni conocen.» El salón se queda en silencio. Ernesto acaba de entrar.</p>`,
     type: 'choice', dilema: true,
     choices: [

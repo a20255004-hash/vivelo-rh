@@ -36,7 +36,7 @@ export const CHATS = {
   equipo: { n: 'Experiencia del Colaborador', sub: 'Fiorella, Kiara y tú', c: '#B7791F' },
   fiorella: { n: 'Fiorella Chávez', sub: 'Jefa de Experiencia del Colaborador', who: 'fiorella' },
   jhoselyn: { n: 'Jhoselyn Ccori', sub: 'Cajera · agencia Comas', who: 'cajera' },
-  abel: { n: 'Abel Huamán', sub: 'Supervisor de la agencia Comas', c: '#2F6B3F' },
+  abel: { n: 'Abel Huamán', sub: 'Supervisor de la agencia Comas', c: '#2F6B3F', who: 'abel' },
   difusion: { n: 'Andino Contigo · Agencias', sub: 'Canal de difusión · 46 supervisores', c: '#2F6B3F' },
 };
 
@@ -147,7 +147,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'a4', t: '18:00', ch: 'presencial', who: null, titulo: 'El cuadre, minuto a minuto', banner: 'assets/esc/reloj.webp', lugar: 'Agencia Comas, puerta cerrada', show: ['calidad', 'cumplimiento'],
+    id: 'a4', t: '18:00', ch: 'presencial', who: 'abel', titulo: 'El cuadre, minuto a minuto', banner: 'assets/esc/reloj.webp', lugar: 'Agencia Comas, puerta cerrada', show: ['calidad', 'cumplimiento'],
     body: () => `<p>A las 6 en punto, el vigilante baja la reja. Adentro quedan nueve clientes. Te sientas detrás de don Abel con tu libreta y anotas cada paso con la hora.</p><p>A las 7:20, Jhoselyn marca su salida. Te toca <mark class="clave">ordenar lo que viste</mark> para entender dónde se va el tiempo.</p>`,
     type: 'secuencia', prompt: 'Ordena los pasos del cierre tal como ocurrieron. Usa las flechas.', boton: 'Guardar el mapa',
     items: [

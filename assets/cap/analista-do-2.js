@@ -44,7 +44,7 @@ export const CHATS = {
   ernesto: { n: 'Ernesto Valdivia', sub: 'Jefe de Gestión Humana', who: 'ernesto' },
   rocio: { n: 'Rocío Bedoya', sub: 'Jefa de créditos · ex Characato', who: 'jefa' },
   kevin: { n: 'Kevin Apaza', sub: 'Analista de créditos · ex Characato', who: 'analista' },
-  gabriel: { n: 'Gabriel Cornejo', sub: 'Jefe de créditos · ex Misti', c: '#C05621' },
+  gabriel: { n: 'Gabriel Cornejo', sub: 'Jefe de créditos · ex Misti', c: '#C05621', who: 'gabriel' },
 };
 
 export const WSP = [
@@ -195,7 +195,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'd5', t: '15:10', ch: 'llamada', who: null, titulo: 'El Excel de Gabriel', banner: 'assets/esc/planilla.webp', show: ['calidad', 'etica', 'confianza'],
+    id: 'd5', t: '15:10', ch: 'llamada', who: 'gabriel', titulo: 'El Excel de Gabriel', banner: 'assets/esc/planilla.webp', show: ['calidad', 'etica', 'confianza'],
     body: () => `<p>Gabriel Cornejo te llama mientras abres su archivo. «¿Viste mi Excel? La mora de Characato es casi el doble que la nuestra. <mark class="clave">Los números no mienten</mark>.»</p><p>Su Excel no dice de dónde salen los datos ni separa la cartera agrícola de la de consumo.</p>`,
     type: 'choice', cotidiano: true,
     choices: [

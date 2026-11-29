@@ -39,9 +39,9 @@ export const CHATS = {
   equipo: { n: 'Gestión Humana LDA', sub: 'Nely, Yesenia y tú', c: '#2F6B3F' },
   mariela: { n: 'Mariela Quispe', sub: 'Gerenta de Administración', who: 'mariela' },
   nely: { n: 'Nely Mamani', sub: 'Asistente de RR.HH. · Juliaca', who: 'asistente' },
-  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A' },
+  yesenia: { n: 'Yesenia Condori', sub: 'Asistente de RR.HH. · Ayaviri', c: '#8A4B2A', who: 'yesenia' },
   linea: { n: 'Línea de yogurt · supervisión', sub: 'Teodoro, Lidia, Ing. Rolando y tú', c: '#1F5E8C' },
-  teodoro: { n: 'Teodoro Ccama', sub: 'Supervisor del turno noche', c: '#6B4226' },
+  teodoro: { n: 'Teodoro Ccama', sub: 'Supervisor del turno noche', c: '#6B4226', who: 'teodoro' },
 };
 
 export const WSP = [
@@ -96,7 +96,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'e2', t: '06:20', ch: 'presencial', who: null, titulo: 'Los dos supervisores', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Vestuario de la planta', show: ['personas', 'confianza'],
+    id: 'e2', t: '06:20', ch: 'presencial', who: 'teodoro', titulo: 'Los dos supervisores', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Vestuario de la planta', show: ['personas', 'confianza'],
     body: (n, F) => `<p>Teodoro Ccama sale del turno noche con los ojos rojos. Tiene 58 años, es de Lampa y lleva nueve de noche. ${F.has('nocturna_corregida') ? 'Te da la mano con fuerza: ya sabe lo del reintegro.' : 'Te mira con desconfianza: no sabe a qué vienes.'} Lidia Pari entra al turno día: 34 años, ingeniera, de Ilave, con el celular lleno de pedidos.</p><p>Hablas con cada uno por separado. <mark class="clave">Tienes tiempo para dos preguntas.</mark></p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas. Escucha a los dos lados.',
     opts: [

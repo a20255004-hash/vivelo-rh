@@ -39,8 +39,8 @@ export const CHATS = {
   equipo: { n: 'People Analytics', sub: 'Diego y tú', c: '#1F5F8B' },
   diego: { n: 'Diego Paz', sub: 'Jefe de Analítica de Personas', who: 'diego-pa' },
   monica: { n: 'Mónica Larrea', sub: 'Gerenta de Tiendas', who: 'gerente' },
-  lucia: { n: 'Lucía Ccori', sub: 'HRBP de tiendas Lima Este', c: '#6B3FA0' },
-  renzo: { n: 'Renzo Villanueva', sub: 'Supervisor de ventas · Santa Anita', c: '#B5651D' },
+  lucia: { n: 'Lucía Ccori', sub: 'HRBP de tiendas Lima Este', c: '#6B3FA0', who: 'lucia' },
+  renzo: { n: 'Renzo Villanueva', sub: 'Supervisor de ventas · Santa Anita', c: '#B5651D', who: 'renzo' },
 };
 
 export const WSP = [
@@ -68,7 +68,7 @@ const LEY = 'ley', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'g1', t: '09:40', ch: 'presencial', who: null, titulo: 'Renzo', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Tienda Santa Anita · oficina de supervisión', show: ['personas', 'confianza', 'calidad'],
+    id: 'g1', t: '09:40', ch: 'presencial', who: 'renzo', titulo: 'Renzo', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Tienda Santa Anita · oficina de supervisión', show: ['personas', 'confianza', 'calidad'],
     body: (n, F) => `<p>Renzo tiene 29 años, casaca naranja con polvo de cemento y un celular que vibra sin parar. Hace cinco meses era el tercer mejor vendedor del país. ${F.has('visita_auditoria') ? 'Se sienta con los brazos cruzados: «Pregunten lo que quieran».' : 'Les sirve café en vasitos de plástico.'}</p><p>Lucía te mira: <mark class="clave">tú preguntas</mark>.</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas.',
     opts: [
@@ -117,7 +117,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'g3', t: '11:45', ch: 'presencial', who: null, titulo: 'Brayan, en el comedor', banner: 'assets/foto/cafe.webp', lugar: 'Tienda Santa Anita · comedor', show: ['personas', 'etica', 'confianza'],
+    id: 'g3', t: '11:45', ch: 'presencial', who: 'brayan', titulo: 'Brayan, en el comedor', banner: 'assets/foto/cafe.webp', lugar: 'Tienda Santa Anita · comedor', show: ['personas', 'etica', 'confianza'],
     body: () => `<p>Mientras Lucía habla con Renzo, tomas agua en el comedor. Brayan, 19 años, en su segundo mes, come un tupper de arroz con huevo frito. Te reconoce la credencial de la oficina.</p><p>En voz baja: «Hoy me gritó delante de una clienta porque me equivoqué de látex. <mark class="clave">Pero no le diga nada, por favor</mark>. Necesito este trabajo».</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -229,7 +229,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'g7', t: '18:25', ch: 'whatsapp', who: null, titulo: 'El mensaje de Renzo', banner: 'assets/esc/camino.webp', lugar: 'Paradero de Angamos', show: ['personas', 'etica'],
+    id: 'g7', t: '18:25', ch: 'whatsapp', who: 'renzo', titulo: 'El mensaje de Renzo', banner: 'assets/esc/camino.webp', lugar: 'Paradero de Angamos', show: ['personas', 'etica'],
     body: (n, F) => `<p>Bajas del bus con las piernas cansadas. ${F.has('monica_cabeza') ? 'Te escribe Renzo: «Me dijeron que mañana me regresan a vendedor. ¿Es por su análisis?».' : 'Te escribe Renzo: «¿Mañana van a hablar de mí en el comité?».'}</p><p><mark class="clave">No puedes contarle todo</mark>. Tampoco quieres mentirle.</p>`,
     type: 'choice', cotidiano: true,
     choices: [

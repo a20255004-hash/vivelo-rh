@@ -40,8 +40,8 @@ export const CHATS = {
   equipo: { n: 'People Analytics', sub: 'Diego y tú', c: '#1F5F8B' },
   diego: { n: 'Diego Paz', sub: 'Jefe de Analítica de Personas', who: 'diego-pa' },
   pedro: { n: 'Pedro Caycho', sub: 'Analista de TI', who: 'ti' },
-  rocio: { n: 'Rocío Quispe', sub: 'Analista de Planillas', c: '#8A5A2B' },
-  lucia: { n: 'Lucía Ccori', sub: 'HRBP de tiendas Lima Este', c: '#6B3FA0' },
+  rocio: { n: 'Rocío Quispe', sub: 'Analista de Planillas', c: '#8A5A2B', who: 'rocio' },
+  lucia: { n: 'Lucía Ccori', sub: 'HRBP de tiendas Lima Este', c: '#6B3FA0', who: 'lucia' },
 };
 
 export const WSP = [
@@ -154,7 +154,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'b4', t: '12:40', ch: 'whatsapp', who: null, titulo: 'Preguntarle a Rocío', banner: 'assets/foto2/mesa-mujeres.webp', show: ['confianza', 'calidad'],
+    id: 'b4', t: '12:40', ch: 'whatsapp', who: 'rocio', titulo: 'Preguntarle a Rocío', banner: 'assets/foto2/mesa-mujeres.webp', show: ['confianza', 'calidad'],
     body: () => `<p>Rocío lleva 26 años en Planillas. Llegó de Huancayo con una calculadora Casio que todavía usa. Su archivo tiene errores, pero también tiene historia.</p><p>Le escribes para entender lo que viste. <mark class="clave">Que no se sienta acusada</mark>.</p>`,
     type: 'compose', enviaA: 'rocio', para: 'Para: Rocío Quispe · Planillas', boton: 'Enviar el WhatsApp',
     prompt: 'Arma tu mensaje eligiendo una frase de cada parte.',

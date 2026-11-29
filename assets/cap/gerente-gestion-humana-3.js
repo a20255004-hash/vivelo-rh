@@ -40,10 +40,10 @@ export const FUTURO = {
 export const CHATS = {
   jefaturas: { n: 'GH · Jefaturas', sub: 'Jorge, Silvia, Mariela y tú', c: '#0F2A3D' },
   jorge: { n: 'Jorge Lazo', sub: 'Jefe de Compensaciones', who: 'equipo' },
-  rodrigo: { n: 'Rodrigo Benavides', sub: 'Gerente de Finanzas', c: '#C05621' },
-  silvia: { n: 'Silvia Quispe', sub: 'Jefa de Relaciones Laborales', c: '#8A5A2B' },
-  mariela: { n: 'Mariela Tang', sub: 'Jefa de Desarrollo y Capacitación', c: '#2E7D7A' },
-  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F' },
+  rodrigo: { n: 'Rodrigo Benavides', sub: 'Gerente de Finanzas', c: '#C05621', who: 'rodrigo' },
+  silvia: { n: 'Silvia Quispe', sub: 'Jefa de Relaciones Laborales', c: '#8A5A2B', who: 'silvia' },
+  mariela: { n: 'Mariela Tang', sub: 'Jefa de Desarrollo y Capacitación', c: '#2E7D7A', who: 'mariela' },
+  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F', who: 'fernando' },
 };
 
 export const WSP = [
@@ -184,7 +184,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'c5', t: '16:00', ch: 'presencial', who: null, titulo: 'Rodrigo no compra', banner: 'assets/foto2/tension.webp', lugar: 'Oficina de Finanzas · piso 8', show: ['confianza', 'calidad'],
+    id: 'c5', t: '16:00', ch: 'presencial', who: 'rodrigo', titulo: 'Rodrigo no compra', banner: 'assets/foto2/tension.webp', lugar: 'Oficina de Finanzas · piso 8', show: ['confianza', 'calidad'],
     body: (n, F) => `<p>Rodrigo escucha tu argumento con los brazos cruzados. ${F.has('borrador_frenado') ? 'Todavía no te perdona las cuatro líneas tachadas del lunes.' : ''}</p><p>«A ver si entendí: el directorio pide recortar y tú propones contratar 42 enfermeras. Eso suena a cuento. <mark class="clave">Demuéstramelo o no lo defiendo</mark>.»</p>`,
     type: 'choice', dilema: true,
     choices: [

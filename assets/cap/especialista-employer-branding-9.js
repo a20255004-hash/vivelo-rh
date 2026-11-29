@@ -38,8 +38,8 @@ export const CHATS = {
   fiorella: { n: 'Fiorella Chávez', sub: 'Jefa de Experiencia del Colaborador', who: 'fiorella' },
   marco: { n: 'Marco Delgado', sub: 'Gerente de Marketing', who: 'gerente' },
   jhoselyn: { n: 'Jhoselyn Ccori', sub: 'Cajera · agencia Comas', who: 'cajera' },
-  renzo: { n: 'Renzo Salas', sub: 'Relaciones Laborales', c: '#4A5568' },
-  rocio: { n: 'Rocío Paredes', sub: 'Excajera · mensaje privado en LinkedIn', c: '#9B2C2C' },
+  renzo: { n: 'Renzo Salas', sub: 'Relaciones Laborales', c: '#4A5568', who: 'renzo' },
+  rocio: { n: 'Rocío Paredes', sub: 'Excajera · mensaje privado en LinkedIn', c: '#9B2C2C', who: 'rocio' },
   embajadores: { n: 'Embajadores Andino', sub: '8 voluntarios y tú', c: '#6B46C1' },
 };
 
@@ -145,7 +145,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'i4', t: '12:30', ch: 'whatsapp', who: null, titulo: 'Un mensaje para Rocío', banner: 'assets/foto2/entrevista-cv.webp', show: ['personas', 'etica'],
+    id: 'i4', t: '12:30', ch: 'whatsapp', who: 'rocio', titulo: 'Un mensaje para Rocío', banner: 'assets/foto2/entrevista-cv.webp', show: ['personas', 'etica'],
     body: () => `<p>Le escribes a Rocío por mensaje privado. No eres Legal ni Relaciones Laborales: eres la persona que lleva dos semanas tratando de que el banco diga la verdad.</p><p><mark class="clave">No le pidas que borre nada</mark>.</p>`,
     type: 'compose', enviaA: 'rocio', para: 'Para: Rocío Paredes · mensaje privado', boton: 'Enviar',
     prompt: 'Arma el mensaje eligiendo una frase de cada parte.',
@@ -182,7 +182,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'i5', t: '14:00', ch: 'llamada', who: null, titulo: 'Tus embajadores', banner: 'assets/foto/llamada.webp', show: ['personas', 'confianza'],
+    id: 'i5', t: '14:00', ch: 'llamada', who: 'wilson', titulo: 'Tus embajadores', banner: 'assets/foto/llamada.webp', show: ['personas', 'confianza'],
     body: (n, F) => `<p>En los comentarios del video, alguien escribió debajo de la foto de Jhoselyn: «Vendida». ${F.has('testimonio_honesto') ? 'Otros le responden: «Lee bien, ella dice que todavía falta».' : 'Nadie la defiende.'}</p><p>Llamas a tus embajadores para saber <mark class="clave">cómo están</mark>.</p>`,
     type: 'calls',
     calls: [['Jhoselyn · Comas', 'Contesta', 'Estoy en el baño, señorita. Me dicen vendida. Mi mamá no entiende nada. ¿Borro mi testimonio?'], ['Wilson · Ate', 'Contesta', 'Yo estoy bien. Lo de Rocío es verdad y lo de Jhoselyn también. Si quiere, digo eso en un comentario.'], ['Rosa · Huancayo', 'Contesta', 'Acá ni se enteraron, señorita. Pero si necesita algo, avise.'], ['Carlos · sede', 'No contesta']],

@@ -43,8 +43,8 @@ export const CHATS = {
   julio: { n: 'Ing. Julio Zapata', sub: 'Gerente de Operaciones', who: 'julio-sst' },
   carlos: { n: 'Carlos Ruiz', sub: 'Jefe de producción', who: 'produccion' },
   flor: { n: 'Flor Chunga', sub: 'Representante en el comité', who: 'delegada' },
-  yesenia: { n: 'Yesenia Távara', sub: 'Asistente de SST', c: '#2E7D6B' },
-  wilson: { n: 'Wilson Ipanaqué', sub: 'Técnico de frío', c: '#3B6EA8' },
+  yesenia: { n: 'Yesenia Távara', sub: 'Asistente de SST', c: '#2E7D6B', who: 'yesenia' },
+  wilson: { n: 'Wilson Ipanaqué', sub: 'Técnico de frío', c: '#3B6EA8', who: 'wilson' },
 };
 
 export const WSP = [
@@ -180,7 +180,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'b5', t: '14:40', ch: 'documento', who: null, titulo: 'La fuga, nueve días después', banner: 'assets/3d/scenes/planta-sq.webp', lugar: 'Sala de compresores', show: ['cumplimiento', 'calidad'],
+    id: 'b5', t: '14:40', ch: 'documento', who: 'wilson', titulo: 'La fuga, nueve días después', banner: 'assets/3d/scenes/planta-sq.webp', lugar: 'Sala de compresores', show: ['cumplimiento', 'calidad'],
     body: (n, F) => `<p>La sala de compresores huele a aceite y, muy de fondo, a amoníaco. Wilson te muestra la válvula cambiada y la empaquetadura vieja, que guardó en una bolsa «por si acaso».${F.has('puerta_reportada') ? ' De paso te dice que el repuesto de la manija de la cámara 3 sigue sin llegar de Lima.' : ''}</p><p>El plazo de 24 horas para notificar pasó hace ocho días. <mark class="clave">Igual hay que poner esto en orden</mark>.</p>`,
     type: 'secuencia', prompt: 'Ordena cómo regularizas la fuga de amoníaco.', boton: 'Regularizar la fuga',
     items: [
@@ -207,7 +207,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'b6', t: '16:15', ch: 'presencial', who: null, titulo: 'Yesenia', banner: 'assets/foto/cafe.webp', lugar: 'Oficina de SST', show: ['personas', 'confianza'],
+    id: 'b6', t: '16:15', ch: 'presencial', who: 'yesenia', titulo: 'Yesenia', banner: 'assets/foto/cafe.webp', lugar: 'Oficina de SST', show: ['personas', 'confianza'],
     body: () => `<p>Yesenia tiene 24 años, es técnica en seguridad industrial del instituto de Sullana y lleva un año en la planta. Te trae un pan con camote de la cafetería y se sienta a ordenar fotocopias.</p><p>Notas que no te mira cuando hablas de los registros. <mark class="clave">Le haces dos preguntas</mark>.</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para Yesenia.',
     opts: [

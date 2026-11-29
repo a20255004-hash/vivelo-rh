@@ -43,10 +43,10 @@ export const FUTURO = {
 };
 
 export const CHATS = {
-  silvia: { n: 'Silvia Quispe', sub: 'Jefa de Relaciones Laborales', c: '#8A5A2B' },
+  silvia: { n: 'Silvia Quispe', sub: 'Jefa de Relaciones Laborales', c: '#8A5A2B', who: 'silvia' },
   nora: { n: 'Lic. Nora Huamán', sub: 'Sindicato de enfermería', who: 'sindicato' },
   carmen: { n: 'Dra. Carmen Rossi', sub: 'Presidenta del directorio', who: 'directorio' },
-  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F' },
+  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F', who: 'fernando' },
   jorge: { n: 'Jorge Lazo', sub: 'Jefe de Compensaciones', who: 'equipo' },
   jefaturas: { n: 'GH · Jefaturas', sub: 'Jorge, Silvia, Mariela y tú', c: '#0F2A3D' },
 };
@@ -102,7 +102,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'd2', t: '10:30', ch: 'presencial', who: null, titulo: 'La idea de Fernando', banner: 'assets/foto/reunion-jefa.webp', lugar: 'Piso 9 · Gerencia General', show: ['cumplimiento', 'etica', 'confianza'],
+    id: 'd2', t: '10:30', ch: 'presencial', who: 'fernando', titulo: 'La idea de Fernando', banner: 'assets/foto/reunion-jefa.webp', lugar: 'Piso 9 · Gerencia General', show: ['cumplimiento', 'etica', 'confianza'],
     body: () => `<p>Fernando cierra la puerta. Está pálido: la doctora lo llamó dos veces.</p><p>«Escucha. Rodrigo cotizó una agencia de enfermeras, de esas que dan personal por día. <mark class="clave">Si hay huelga, las traemos y las clínicas no paran</mark>. La doctora quiere eso listo hoy.»</p>`,
     type: 'choice', dilema: true,
     choices: [

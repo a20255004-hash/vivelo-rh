@@ -40,8 +40,8 @@ export const CHATS = {
   ernesto: { n: 'Ernesto Valdivia', sub: 'Jefe de Gestión Humana', who: 'ernesto' },
   rocio: { n: 'Rocío Bedoya', sub: 'Coordinadora de créditos rurales', who: 'jefa' },
   kevin: { n: 'Kevin Apaza', sub: 'Analista de créditos', who: 'analista' },
-  hilda: { n: 'Hilda Mamani', sub: 'Cajera · Agencia Characato', c: '#8A4FBF' },
-  wilber: { n: 'Wilber Huamaní', sub: 'Asesor · Agencia Chivay', c: '#2B6CB0' },
+  hilda: { n: 'Hilda Mamani', sub: 'Cajera · Agencia Characato', c: '#8A4FBF', who: 'hilda' },
+  wilber: { n: 'Wilber Huamaní', sub: 'Asesor · Agencia Chivay', c: '#2B6CB0', who: 'wilber' },
   todos: { n: 'Cooperativa del Sur · Comunicados', sub: '480 participantes', c: '#C05621' },
 };
 
@@ -209,7 +209,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'z6', t: '17:30', ch: 'correo', who: null, titulo: 'El encargo de Chivay', banner: 'assets/3d/scenes/agro.webp', show: ['etica', 'calidad', 'confianza'],
+    id: 'z6', t: '17:30', ch: 'correo', who: 'linares', titulo: 'El encargo de Chivay', banner: 'assets/3d/scenes/agro.webp', show: ['etica', 'calidad', 'confianza'],
     mail: { from: 'Fernando Linares · Gerencia General', to: 'Analista de DO', asunto: 'Chivay' },
     body: () => `<p>Felicitaciones por el consejo. El lunes vas a Chivay. Sé honesta: <mark class="clave">yo creo que no da los números</mark>. Quiero tu recomendación en dos semanas.</p><p>F. Linares</p>`,
     type: 'choice', dilema: true,

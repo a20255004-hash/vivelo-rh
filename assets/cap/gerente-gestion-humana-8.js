@@ -40,11 +40,11 @@ export const FUTURO = {
 export const CHATS = {
   jefaturas: { n: 'GH · Jefaturas', sub: 'Jorge, Silvia, Mariela y tú', c: '#0F2A3D' },
   jorge: { n: 'Jorge Lazo', sub: 'Jefe de Compensaciones', who: 'equipo' },
-  rodrigo: { n: 'Rodrigo Benavides', sub: 'Gerente de Finanzas', c: '#C05621' },
-  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F' },
+  rodrigo: { n: 'Rodrigo Benavides', sub: 'Gerente de Finanzas', c: '#C05621', who: 'rodrigo' },
+  gg: { n: 'Fernando Prado', sub: 'Gerente General · tu jefe', c: '#2F6B3F', who: 'fernando' },
   nora: { n: 'Lic. Nora Huamán', sub: 'Sindicato de enfermería', who: 'sindicato' },
-  silvia: { n: 'Silvia Quispe', sub: 'Jefa de Relaciones Laborales', c: '#8A5A2B' },
-  doris: { n: 'Doris Ccahuana', sub: 'Asistente de gerencia', c: '#7A4E9C' },
+  silvia: { n: 'Silvia Quispe', sub: 'Jefa de Relaciones Laborales', c: '#8A5A2B', who: 'silvia' },
+  doris: { n: 'Doris Ccahuana', sub: 'Asistente de gerencia', c: '#7A4E9C', who: 'doris' },
 };
 
 export const WSP = [
@@ -156,7 +156,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'h4', t: '15:00', ch: 'presencial', who: null, titulo: 'Quiénes se sientan mañana', banner: 'assets/foto/reunion-jefa.webp', lugar: 'Piso 9 · Gerencia General', show: ['confianza', 'calidad'],
+    id: 'h4', t: '15:00', ch: 'presencial', who: 'fernando', titulo: 'Quiénes se sientan mañana', banner: 'assets/foto/reunion-jefa.webp', lugar: 'Piso 9 · Gerencia General', show: ['confianza', 'calidad'],
     body: () => `<p>Fernando ha estado en veinte sesiones de este directorio. Te da media hora antes de su reunión con el banco.</p><p>«Son cinco, con la doctora. <mark class="clave">Pregúntame lo que necesites</mark>.»</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas.',
     opts: [

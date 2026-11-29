@@ -37,8 +37,8 @@ export const CHATS = {
   equipo: { n: 'People Analytics', sub: 'Diego y tú', c: '#1F5F8B' },
   diego: { n: 'Diego Paz', sub: 'Jefe de Analítica de Personas', who: 'diego-pa' },
   monica: { n: 'Mónica Larrea', sub: 'Gerenta de Tiendas', who: 'gerente' },
-  lucia: { n: 'Lucía Ccori', sub: 'HRBP de tiendas Lima Este', c: '#6B3FA0' },
-  renzo: { n: 'Renzo Villanueva', sub: 'Supervisor de ventas · Santa Anita', c: '#B5651D' },
+  lucia: { n: 'Lucía Ccori', sub: 'HRBP de tiendas Lima Este', c: '#6B3FA0', who: 'lucia' },
+  renzo: { n: 'Renzo Villanueva', sub: 'Supervisor de ventas · Santa Anita', c: '#B5651D', who: 'renzo' },
 };
 
 export const WSP = [
@@ -202,7 +202,7 @@ export const ESCENAS = [
     mirada: { ve: 'Las gerencias quieren un número y los analistas quieren certeza. Una meta en forma de rango, con fecha de revisión, respeta las dos cosas: compromete a la acción sin inventar un resultado que nadie puede garantizar.' },
   },
   {
-    id: 'i6', t: '17:20', ch: 'whatsapp', who: null, titulo: 'Invitar a Renzo', banner: 'assets/esc/dedos.webp', show: ['personas', 'confianza'],
+    id: 'i6', t: '17:20', ch: 'whatsapp', who: 'renzo', titulo: 'Invitar a Renzo', banner: 'assets/esc/dedos.webp', show: ['personas', 'confianza'],
     body: (n, F) => `<p>${F.has('nombre_dado') ? 'Desde el comité, Renzo sabe que su nombre circuló. Le debes al menos esto.' : 'Renzo no sabe todavía que el plan nació, en parte, de sus correos.'} Lucía sugiere invitarlo a la primera cohorte del programa.</p><p>Le escribes. <mark class="clave">Que no suene a castigo</mark>.</p>`,
     type: 'compose', enviaA: 'renzo', para: 'Para: Renzo Villanueva', boton: 'Enviar el WhatsApp',
     prompt: 'Arma tu mensaje eligiendo una frase de cada parte.',

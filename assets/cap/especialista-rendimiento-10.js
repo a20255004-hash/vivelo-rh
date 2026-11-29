@@ -39,9 +39,9 @@ export const CHATS = {
   paola: { n: 'Paola Ríos', sub: 'Jefa de Talento', who: 'paola' },
   alberto: { n: 'Alberto Sáenz', sub: 'Gerente de Ventas', who: 'gerente' },
   andres: { n: 'Andrés Huerta', sub: 'Supervisor de ventas', who: 'evaluado' },
-  wendy: { n: 'Wendy Rangel', sub: 'Practicante de Talento', c: '#C05621' },
-  rafael: { n: 'Rafael Tapia', sub: 'Jefe de Producción · Planta', c: '#6B4F2F' },
-  carmen: { n: 'Carmen Lozada', sub: 'Gerenta General', c: '#1A365D' },
+  wendy: { n: 'Wendy Rangel', sub: 'Practicante de Talento', c: '#C05621', who: 'wendy' },
+  rafael: { n: 'Rafael Tapia', sub: 'Jefe de Producción · Planta', c: '#6B4F2F', who: 'rafael' },
+  carmen: { n: 'Carmen Lozada', sub: 'Gerenta General', c: '#1A365D', who: 'carmen' },
 };
 
 export const WSP = [
@@ -95,7 +95,7 @@ export const ESCENAS = [
     mirada: { ve: 'Todo el trabajo de una calibración puede perderse en un Excel. La última revisión no es un trámite: es el momento en que las decisiones se vuelven dinero.' },
   },
   {
-    id: 'j2', t: '10:30', ch: 'presencial', who: null, titulo: 'Wendy pide su retroalimentación', banner: 'assets/foto/mentora.webp', lugar: 'Cafetería del primer piso', show: ['personas', 'calidad'],
+    id: 'j2', t: '10:30', ch: 'presencial', who: 'wendy', titulo: 'Wendy pide su retroalimentación', banner: 'assets/foto/mentora.webp', lugar: 'Cafetería del primer piso', show: ['personas', 'calidad'],
     body: () => `<p>Wendy te invita un café de máquina. «Me enseñaste a preparar a los jefes para la retroalimentación. ¿Me das la mía? <mark class="clave">Quiero saber qué tengo que mejorar</mark>.»</p>`,
     type: 'choice', cotidiano: true,
     choices: [
@@ -181,7 +181,7 @@ export const ESCENAS = [
     mirada: { ve: 'Las llamadas que nadie te pide son las que construyen la confianza que necesitarás el próximo ciclo: el jefe de planta, la persona que reclamó, la colega que cargó contigo los números.' },
   },
   {
-    id: 'j6', t: '17:45', ch: 'correo', who: null, titulo: '«Por fin tenemos notas en las que se puede confiar»', banner: 'assets/esc/alarma.webp', show: ['etica', 'cumplimiento', 'confianza'],
+    id: 'j6', t: '17:45', ch: 'correo', who: 'carmen', titulo: '«Por fin tenemos notas en las que se puede confiar»', banner: 'assets/esc/alarma.webp', show: ['etica', 'cumplimiento', 'confianza'],
     mail: { from: 'Carmen Lozada · Gerencia General', to: 'Paola Ríos; Analista de Gestión del Desempeño', asunto: 'Reservado · plan de eficiencia' },
     body: () => `<p>El directorio aprobó un plan de eficiencia para el primer trimestre. Necesito para el lunes <mark class="clave">la lista de los trabajadores con «necesita mejorar»</mark>, por área, para evaluar desvinculaciones. Por fin tenemos notas en las que se puede confiar.</p><p>Carmen</p>`,
     type: 'choice', dilema: true,

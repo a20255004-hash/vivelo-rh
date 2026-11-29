@@ -40,7 +40,7 @@ export const CHATS = {
   julio: { n: 'Ing. Julio Zapata', sub: 'Gerente de Operaciones', who: 'julio-sst' },
   carlos: { n: 'Carlos Ruiz', sub: 'Jefe de producción', who: 'produccion' },
   flor: { n: 'Flor Chunga', sub: 'Representante en el comité', who: 'delegada' },
-  hugo: { n: 'Hugo Ayala', sub: 'Almacén de insumos', c: '#8C5A2E' },
+  hugo: { n: 'Hugo Ayala', sub: 'Almacén de insumos', c: '#8C5A2E', who: 'hugo' },
   comite: { n: 'Comité SST Mar de Piura', sub: '8 integrantes', c: '#F2A900' },
 };
 
@@ -116,7 +116,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'h3', t: '09:40', ch: 'presencial', who: null, titulo: 'Hugo, otra vez', banner: 'assets/3d/scenes/almacen.webp', lugar: 'Almacén de insumos', show: ['personas', 'calidad'],
+    id: 'h3', t: '09:40', ch: 'presencial', who: 'hugo', titulo: 'Hugo, otra vez', banner: 'assets/3d/scenes/almacen.webp', lugar: 'Almacén de insumos', show: ['personas', 'calidad'],
     body: (n, F) => `<p>Hugo está contando latas de conserva con la mano izquierda. ${F.has('hugo_escuchado') ? 'Te reconoce de lejos y sonríe un poco.' : 'Te mira con desconfianza: es la primera vez que hablan.'}</p><p>Quieres pedirle algo difícil: que cuente su accidente en la práctica de bloqueo. <mark class="clave">Antes, le haces dos preguntas</mark>.</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para Hugo.',
     opts: [
@@ -199,7 +199,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'h6', t: '14:05', ch: 'documento', who: null, titulo: 'Kevin y el candado', banner: 'assets/foto/taller.webp', lugar: 'Línea de anillas', show: ['calidad', 'personas', 'cumplimiento'],
+    id: 'h6', t: '14:05', ch: 'documento', who: 'kevin', titulo: 'Kevin y el candado', banner: 'assets/foto/taller.webp', lugar: 'Línea de anillas', show: ['calidad', 'personas', 'cumplimiento'],
     body: (n, F) => `<p>${F.has('hugo_capacita') ? 'Hugo habló tres minutos. Contó que había limpiado esa máquina seis años y que un día alguien la prendió desde el tablero. Al terminar, levantó la mano derecha. Nadie dijo nada. Nadie miraba el celular.' : 'Empiezas tú, contando lo que pasó hace un año. Te escuchan con respeto, pero no es lo mismo.'}</p><p>Ahora le toca a Kevin hacerlo solo, con Segundo mirando. <mark class="clave">Ordena los pasos como los debe hacer</mark>.</p>`,
     type: 'secuencia', prompt: 'Ordena los pasos del bloqueo que hará Kevin.', boton: 'Que Kevin lo haga',
     items: [
