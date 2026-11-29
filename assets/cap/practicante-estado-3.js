@@ -40,8 +40,8 @@ export const CHATS = {
   grupo: { n: 'ORH · Equipo', sub: 'Gladys, Rubén y el equipo', c: '#2F6B3F' },
   gladys: { n: 'Gladys Huamán', sub: 'Especialista de la ORH · tu supervisora', who: 'gladys-orh' },
   ruben: { n: 'Rubén Ccahua', sub: 'Practicante', who: 'colega' },
-  jefa: { n: 'Lic. Norma Valer', sub: 'Jefa de la ORH', c: '#5B3A8C' },
-  yesenia: { n: 'Yesenia Quispe', sub: 'Nieta del Prof. Víctor', c: '#7A4A2E' },
+  jefa: { who: 'valer', n: 'Lic. Norma Valer', sub: 'Jefa de la ORH', c: '#5B3A8C' },
+  yesenia: { who: 'yesenia', n: 'Yesenia Quispe', sub: 'Nieta del Prof. Víctor', c: '#7A4A2E' },
 };
 
 export const WSP = [
@@ -146,7 +146,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'c4', t: '13:40', ch: 'whatsapp', who: null, titulo: 'La jefa pregunta', banner: 'assets/foto2/tension.webp', lugar: 'Tu celular, en el almuerzo', show: ['confianza', 'cumplimiento', 'calidad'],
+    id: 'c4', t: '13:40', ch: 'whatsapp', who: 'valer', titulo: 'La jefa pregunta', banner: 'assets/foto2/tension.webp', lugar: 'Tu celular, en el almuerzo', show: ['confianza', 'cumplimiento', 'calidad'],
     body: () => `<p>Estás comiendo un pan con palta en la banca del patio cuando te escribe la Lic. Norma Valer, jefa de la ORH: «Me dicen que el expediente del profesor Quispe tiene más de tres meses. ¿Qué pasó?».</p><p>Gladys está en una reunión. <mark class="clave">Te toca explicarlo a ti</mark>.</p>`,
     type: 'compose', enviaA: 'jefa', para: 'Para: Lic. Norma Valer · Jefa de la ORH', boton: 'Enviar el WhatsApp',
     prompt: 'Arma tu mensaje eligiendo una frase de cada parte.',

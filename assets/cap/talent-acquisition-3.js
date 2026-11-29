@@ -42,9 +42,9 @@ export const CHATS = {
   valeria: { n: 'Valeria Núñez', sub: 'Head of Talent', who: 'valeria-ta' },
   leonardo: { n: 'Leonardo Vega', sub: 'CTO', who: 'cto' },
   camila: { n: 'Camila Torres', sub: 'Backend · candidata', who: 'dev' },
-  renzo: { n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
-  diego: { n: 'Diego Mamani', sub: 'Backend senior · candidato', c: '#6B3FA0' },
-  brenda: { n: 'Brenda Salazar', sub: 'Frontend · ingresó hace un mes', c: '#C05621' },
+  renzo: { who: 'renzo', n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
+  diego: { who: 'diego', n: 'Diego Mamani', sub: 'Backend senior · candidato', c: '#6B3FA0' },
+  brenda: { who: 'brenda', n: 'Brenda Salazar', sub: 'Frontend · ingresó hace un mes', c: '#C05621' },
 };
 
 export const WSP = [
@@ -144,7 +144,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'c3', t: '12:05', ch: 'presencial', who: null, titulo: 'Lo que trajo Brenda', banner: 'assets/foto2/tension.webp', lugar: 'Cocina del piso 9', show: ['etica', 'cumplimiento', 'tiempo'],
+    id: 'c3', t: '12:05', ch: 'presencial', who: 'brenda', titulo: 'Lo que trajo Brenda', banner: 'assets/foto2/tension.webp', lugar: 'Cocina del piso 9', show: ['etica', 'cumplimiento', 'tiempo'],
     body: () => `<p>Brenda Salazar entró hace un mes como frontend. Viene de una fintech de la competencia y te muestra su laptop con orgullo: un Excel con <mark class="clave">los 80 desarrolladores de su antigua empresa, con celular, correo personal y sueldo</mark>.</p><p>«Lo bajé antes de irme. Con esto llenas las 12 en una semana. Yo solo quiero el bono de referidos, ¿ya?»</p>`,
     type: 'choice', dilema: true,
     choices: [

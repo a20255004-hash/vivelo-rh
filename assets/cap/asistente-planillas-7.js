@@ -46,7 +46,7 @@ export const CHATS = {
   gaby: { n: 'Gaby Ríos', sub: 'Administradora · local San Miguel', who: 'gaby' },
   wilder: { n: 'Wilder Pinto', sub: 'Cocinero · local Barranco', who: 'wilder' },
   admins: { n: 'Administradores Sabor del Perú', sub: '14 locales', c: '#C05621' },
-  lucho: { n: 'Lucho Carrasco', sub: 'Administrador · local Barranco', c: '#6B46C1' },
+  lucho: { who: 'lucho', n: 'Lucho Carrasco', sub: 'Administrador · local Barranco', c: '#6B46C1' },
 };
 
 export const WSP = [

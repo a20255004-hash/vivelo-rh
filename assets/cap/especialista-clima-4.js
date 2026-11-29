@@ -41,7 +41,7 @@ export const CHATS = {
   gonzalo: { n: 'Gonzalo Ferreyra', sub: 'Gerente de Siniestros', who: 'gerente' },
   lucia: { n: 'Lucía Ramos', sub: 'Analista de Siniestros', who: 'colaboradora' },
   hernan: { n: 'Hernán Díaz', sub: 'Supervisor de Siniestros', who: 'supervisor' },
-  renzo: { n: 'Renzo Quispe', sub: 'Practicante de Psicología', c: '#7A4E9C' },
+  renzo: { who: 'renzo', n: 'Renzo Quispe', sub: 'Practicante de Psicología', c: '#7A4E9C' },
 };
 
 export const WSP = [
@@ -156,7 +156,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'f4', t: '12:20', ch: 'documento', who: null, titulo: 'Las notas de Renzo', banner: 'assets/foto/revisa.webp', lugar: 'Tu escritorio', show: ['cumplimiento', 'etica', 'calidad'],
+    id: 'f4', t: '12:20', ch: 'documento', who: 'renzo', titulo: 'Las notas de Renzo', banner: 'assets/foto/revisa.webp', lugar: 'Tu escritorio', show: ['cumplimiento', 'etica', 'calidad'],
     body: () => `<p>Renzo te pasa sus notas, orgulloso: «Anoté todo, todito». Antes de usarlas para el resumen, revísalas. <mark class="clave">Lo que se queda en estas notas puede terminar en cualquier escritorio</mark>.</p>`,
     type: 'flag', prompt: 'Marca lo que incumple la ley o lo que no debe quedar en las notas.',
     doc: { t: 'Notas del focus group · Siniestros', sub: 'Tomadas por Renzo Quispe · jueves, 10:20' },

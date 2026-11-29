@@ -42,7 +42,7 @@ export const CHATS = {
   mario: { n: 'Mario Infante', sub: 'Jefe del local de La Esperanza', who: 'local' },
   jefes: { n: 'Jefes de local · Trujillo', sub: '18 jefes, Karen y tú', c: '#2F6B3F' },
   grupo3: { n: 'Escuela de cajeros · Grupos 3 y 4', sub: '40 participantes', c: '#2C7A7B' },
-  tito: { n: 'Sr. Tito Alayo', sub: 'Mantenimiento', c: '#6B4F2F' },
+  tito: { who: 'tito', n: 'Sr. Tito Alayo', sub: 'Mantenimiento', c: '#6B4F2F' },
 };
 
 export const WSP = [

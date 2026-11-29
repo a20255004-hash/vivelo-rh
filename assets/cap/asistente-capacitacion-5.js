@@ -47,8 +47,8 @@ export const CHATS = {
   karen: { n: 'Karen Vásquez', sub: 'Analista de Capacitación', who: 'karen' },
   jorge: { n: 'Q. F. Jorge Lázaro', sub: 'Facilitador', who: 'facilitador' },
   grupo1: { n: 'Escuela de cajeros · Grupos 1 y 2', sub: '40 participantes', c: '#2F6B3F' },
-  yanet: { n: 'Yanet Chávez', sub: 'Participante · Grupo 1', c: '#B83280' },
-  kevin: { n: 'Kevin Rodríguez', sub: 'Participante · Grupo 2', c: '#6B46C1' },
+  yanet: { who: 'yanet', n: 'Yanet Chávez', sub: 'Participante · Grupo 1', c: '#B83280' },
+  kevin: { who: 'kevin', n: 'Kevin Rodríguez', sub: 'Participante · Grupo 2', c: '#6B46C1' },
 };
 
 export const WSP = [

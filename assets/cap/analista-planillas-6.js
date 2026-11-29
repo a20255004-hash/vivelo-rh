@@ -44,8 +44,8 @@ export const CHATS = {
   equipo: { n: 'Compensaciones Andes Log', sub: 'Patricia, Mili y tú', c: '#2F6B3F' },
   patricia: { n: 'Patricia Gómez', sub: 'Jefa de Compensaciones', who: 'patricia-g' },
   diego: { n: 'Diego Arana', sub: 'Consultor · Nómina360', who: 'consultor' },
-  legal: { n: 'Legal · Andes Logística', sub: 'Abogada Carmen Ñahui', c: '#4A5568' },
-  teodoro: { n: 'Teodoro Quispe', sub: 'Secretario general del sindicato', c: '#975A16' },
+  legal: { who: 'carmen', n: 'Legal · Andes Logística', sub: 'Abogada Carmen Ñahui', c: '#4A5568' },
+  teodoro: { who: 'teodoro', n: 'Teodoro Quispe', sub: 'Secretario general del sindicato', c: '#975A16' },
 };
 
 export const WSP = [
@@ -98,7 +98,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'f2', t: '10:00', ch: 'documento', who: null, titulo: 'El expediente', banner: 'assets/foto/mesa-papeles.webp', lugar: 'Sala de vidrio, con Carmen de Legal', show: ['calidad', 'cumplimiento', 'tiempo'],
+    id: 'f2', t: '10:00', ch: 'documento', who: 'carmen', titulo: 'El expediente', banner: 'assets/foto/mesa-papeles.webp', lugar: 'Sala de vidrio, con Carmen de Legal', show: ['calidad', 'cumplimiento', 'tiempo'],
     body: () => `<p>Carmen Ñahui, la abogada de la empresa, llega con el pelo mojado de la garúa y una caja de archivadores vacíos. Es de Abancay, directa y metódica. «Armemos el expediente <mark class="clave">como si lo fuera a leer un juez</mark>.»</p>`,
     type: 'builder', prompt: 'Elige las piezas de cada parte del expediente.', boton: 'Guardar el expediente',
     bloques: [

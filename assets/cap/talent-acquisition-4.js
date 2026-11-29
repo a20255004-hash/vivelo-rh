@@ -45,9 +45,9 @@ export const CHATS = {
   valeria: { n: 'Valeria Núñez', sub: 'Head of Talent', who: 'valeria-ta' },
   leonardo: { n: 'Leonardo Vega', sub: 'CTO', who: 'cto' },
   camila: { n: 'Camila Torres', sub: 'Backend · candidata', who: 'dev' },
-  renzo: { n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
-  diego: { n: 'Diego Mamani', sub: 'Backend senior · candidato', c: '#6B3FA0' },
-  martin: { n: 'Martín Ccori', sub: 'Backend · candidato', c: '#2E7D6B' },
+  renzo: { who: 'renzo', n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
+  diego: { who: 'diego', n: 'Diego Mamani', sub: 'Backend senior · candidato', c: '#6B3FA0' },
+  martin: { who: 'martin', n: 'Martín Ccori', sub: 'Backend · candidato', c: '#2E7D6B' },
 };
 
 export const WSP = [
@@ -76,7 +76,7 @@ const LEY = 'ley', POL = 'politica', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'd1', t: '09:00', ch: 'documento', who: null, titulo: 'La prueba de Renzo', banner: 'assets/foto/revisa.webp', lugar: 'Sala Misti · piso 9', show: ['calidad', 'etica', 'tiempo'],
+    id: 'd1', t: '09:00', ch: 'documento', who: 'renzo', titulo: 'La prueba de Renzo', banner: 'assets/foto/revisa.webp', lugar: 'Sala Misti · piso 9', show: ['calidad', 'etica', 'tiempo'],
     body: (n, F) => `<p>Renzo proyecta el enunciado. ${F.has('renzo_aliado') ? '«Ya, revisémosla juntos. Yo la escribí hace dos años, cuando éramos 30.»' : 'Está a la defensiva: «La hice yo y funciona. Los que la terminan son buenos».'}</p><p>Lo lees en voz alta. <mark class="clave">Hay partes que no miden lo que dicen medir</mark>.</p>`,
     type: 'flag', prompt: 'Marca lo que es injusto o lo que conviene corregir en la prueba.',
     doc: { t: 'Prueba técnica · Backend Senior', sub: 'Código Andino · versión 2024' },
@@ -142,7 +142,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'd3', t: '12:10', ch: 'correo', who: null, titulo: 'El correo de Martín', banner: 'assets/foto/mesa-papeles.webp', show: ['cumplimiento', 'etica', 'personas'],
+    id: 'd3', t: '12:10', ch: 'correo', who: 'martin', titulo: 'El correo de Martín', banner: 'assets/foto/mesa-papeles.webp', show: ['cumplimiento', 'etica', 'personas'],
     mail: { from: 'Martín Ccori', to: 'Talent · Código Andino', asunto: 'Consulta sobre la prueba técnica' },
     body: () => `<p>Martín Ccori, backend con seis años de experiencia, tiene baja visión y usa un magnificador. Pide que la plataforma de la prueba funcione con su herramienta y algo más de tiempo.</p><p>Le reenvías el correo a Leonardo. Responde en dos minutos: <mark class="clave">«Si necesita más tiempo, ¿va a rendir igual en el trabajo? Que la haga como todos»</mark>.</p>`,
     type: 'choice', dilema: true,

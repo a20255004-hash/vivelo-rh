@@ -42,8 +42,8 @@ export const CHATS = {
   patricia: { n: 'Patricia Gómez', sub: 'Jefa de Compensaciones', who: 'patricia-g' },
   rosa: { n: 'Rosa Chumpitaz', sub: 'Jefa de Tesorería', who: 'tesoreria' },
   diego: { n: 'Diego Arana', sub: 'Consultor · Nómina360', who: 'consultor' },
-  oriana: { n: 'Oriana Mendoza', sub: 'Operaria de picking · turno día', c: '#B83280' },
-  teodoro: { n: 'Teodoro Quispe', sub: 'Secretario general del sindicato', c: '#975A16' },
+  oriana: { who: 'oriana', n: 'Oriana Mendoza', sub: 'Operaria de picking · turno día', c: '#B83280' },
+  teodoro: { who: 'teodoro', n: 'Teodoro Quispe', sub: 'Secretario general del sindicato', c: '#975A16' },
 };
 
 export const WSP = [
@@ -135,7 +135,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'v3', t: '11:00', ch: 'llamada', who: null, titulo: 'La cuenta de Oriana', banner: 'assets/foto/llamada.webp', show: ['personas', 'cumplimiento', 'etica'],
+    id: 'v3', t: '11:00', ch: 'llamada', who: 'oriana', titulo: 'La cuenta de Oriana', banner: 'assets/foto/llamada.webp', show: ['personas', 'cumplimiento', 'etica'],
     body: () => `<p>Llamas a Oriana Mendoza, operaria de picking, venezolana, cinco años en Lima. Su carné de extranjería se renovó, pero el banco todavía tiene el antiguo y le bloqueó la cuenta. Mañana vence el alquiler de su cuarto en Bellavista.</p><p>«Señorita, ¿me lo puede depositar en la cuenta de mi pareja? <mark class="clave">Él sí tiene cuenta.</mark>»</p>`,
     type: 'choice', dilema: true,
     choices: [

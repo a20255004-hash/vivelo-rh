@@ -41,8 +41,8 @@ export const CHATS = {
   gladys: { n: 'Gladys Huamán', sub: 'Especialista de la ORH · tu supervisora', who: 'gladys-orh' },
   ruben: { n: 'Rubén Ccahua', sub: 'Practicante', who: 'colega' },
   comite: { n: 'Comité CAS 012-2026', sub: 'Lic. Valer, Gladys y el área usuaria', c: '#5B3A8C' },
-  fredy: { n: 'Fredy Mamani', sub: 'Asesor de la Gerencia General', c: '#8A6D1F' },
-  lizbeth: { n: 'Lizbeth Condori', sub: 'Postulante del CAS 012-2026', c: '#B5562B' },
+  fredy: { who: 'fredy', n: 'Fredy Mamani', sub: 'Asesor de la Gerencia General', c: '#8A6D1F' },
+  lizbeth: { who: 'lizbeth', n: 'Lizbeth Condori', sub: 'Postulante del CAS 012-2026', c: '#B5562B' },
 };
 
 export const WSP = [
@@ -69,7 +69,7 @@ const LEY = 'ley', POL = 'politica', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'p1', t: '08:40', ch: 'presencial', who: null, titulo: 'Cinco minutos en la Gerencia', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Oficina del asesor, cuarto piso', show: ['etica', 'confianza', 'cumplimiento'],
+    id: 'p1', t: '08:40', ch: 'presencial', who: 'fredy', titulo: 'Cinco minutos en la Gerencia', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Oficina del asesor, cuarto piso', show: ['etica', 'confianza', 'cumplimiento'],
     body: (n, F) => `<p>Fredy Mamani tiene unos cuarenta años, terno azul y una taza que dice «Cusco, ombligo del mundo». Te ofrece un mate de coca y una silla. ${F.has('edicion_reportada') ? 'Sabe que viste el historial: «Me contaron que usted es muy detallista con los Excel».' : 'No menciona el Excel.'}</p><p>«Mire, la Gerencia tiene que planificar quiénes entran a la ORH. <mark class="clave">¿Me adelanta la lista de los que pasan?</mark> Solo para el gerente. Nadie se va a enterar.»</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -218,7 +218,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'p6', t: '17:20', ch: 'whatsapp', who: null, titulo: '¿Por qué no apta?', banner: 'assets/esc/camino.webp', lugar: 'Paradero de la avenida de la Cultura', show: ['personas', 'etica', 'confianza'],
+    id: 'p6', t: '17:20', ch: 'whatsapp', who: 'lizbeth', titulo: '¿Por qué no apta?', banner: 'assets/esc/camino.webp', lugar: 'Paradero de la avenida de la Cultura', show: ['personas', 'etica', 'confianza'],
     body: (n, F) => `<p>Esperas la combi con el frío de la tarde en la cara. Te llega un mensaje de un número que no tienes guardado: Lizbeth Condori. ${F.has('lizbeth_bases') ? 'En la lista aparece como «no apta».' : 'Al validar la tabla, el comité vio su declaración jurada sin firma y la declaró «no apta».'}</p><p>«Señorita, disculpe. <mark class="clave">¿Por qué salí no apta?</mark> Mi mamá dice que seguro hay argolla.»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

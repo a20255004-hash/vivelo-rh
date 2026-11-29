@@ -35,7 +35,7 @@ export const CHATS = {
   milena: { n: 'Milena Cáceres', sub: 'Analista de Selección', who: 'milena' },
   sor: { n: 'Sor Elena Paz', sub: 'Jefa de Enfermería', who: 'sor' },
   difusion: { n: 'No seleccionadas · lista de difusión', sub: '312 contactos', c: '#B5651D' },
-  linares: { n: 'Dr. Fernando Linares', sub: 'Gerente de Operaciones', c: '#8C5A3C' },
+  linares: { who: 'linares', n: 'Dr. Fernando Linares', sub: 'Gerente de Operaciones', c: '#8C5A3C' },
   angel: { n: 'Ángel Mamani', sub: 'Postulante', who: 'angel' },
   ruth: { n: 'Ruth Calderón', sub: 'Candidata', who: 'ruth' },
 };
@@ -120,7 +120,7 @@ export const ESCENAS = [
     mirada: { ve: 'Un cierre ordenado protege a tres grupos a la vez: a las seleccionadas, a las de reserva y a las que no siguen. El desorden siempre lo paga alguien que se entera por WhatsApp.', visual: { tipo: 'flujo', titulo: 'El cierre', pasos: ['Lista final', 'Seleccionadas', 'Reserva', 'No siguen', 'Datos'] } },
   },
   {
-    id: 'h3', t: '11:30', ch: 'correo', who: null, titulo: 'La lista en el mural', banner: 'assets/foto2/aplausos-verde.webp', show: ['cumplimiento', 'etica', 'confianza'],
+    id: 'h3', t: '11:30', ch: 'correo', who: 'linares', titulo: 'La lista en el mural', banner: 'assets/foto2/aplausos-verde.webp', show: ['cumplimiento', 'etica', 'confianza'],
     mail: { from: 'Dr. Fernando Linares', to: 'Selección', asunto: 'Lista' },
     body: () => `<p>Linares quiere la lista de seleccionadas <mark class="clave">con nombre y DNI</mark> en el mural de la entrada y en el Facebook de la clínica. Es un gerente con presión de la junta de accionistas: quiere que se vea que el piso nuevo es real.</p>`,
     type: 'choice', dilema: true,

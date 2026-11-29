@@ -45,10 +45,10 @@ export const CHATS = {
   valeria: { n: 'Valeria Núñez', sub: 'Head of Talent', who: 'valeria-ta' },
   leonardo: { n: 'Leonardo Vega', sub: 'CTO', who: 'cto' },
   camila: { n: 'Camila Torres', sub: 'Backend · candidata', who: 'dev' },
-  renzo: { n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
-  diego: { n: 'Diego Mamani', sub: 'Backend senior · candidato', c: '#6B3FA0' },
-  martin: { n: 'Martín Ccori', sub: 'Backend · candidato', c: '#2E7D6B' },
-  brenda: { n: 'Brenda Salazar', sub: 'Frontend', c: '#C05621' },
+  renzo: { who: 'renzo', n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
+  diego: { who: 'diego', n: 'Diego Mamani', sub: 'Backend senior · candidato', c: '#6B3FA0' },
+  martin: { who: 'martin', n: 'Martín Ccori', sub: 'Backend · candidato', c: '#2E7D6B' },
+  brenda: { who: 'brenda', n: 'Brenda Salazar', sub: 'Frontend', c: '#C05621' },
 };
 
 export const WSP = [

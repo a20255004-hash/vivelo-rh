@@ -37,7 +37,7 @@ export const CHATS = {
   milena: { n: 'Milena Cáceres', sub: 'Analista de Selección', who: 'milena' },
   sor: { n: 'Sor Elena Paz', sub: 'Jefa de Enfermería', who: 'sor' },
   sup: { n: 'Supervisoras de piso', sub: 'Grupo de Enfermería', c: '#7CC6EA' },
-  jhon: { n: 'Jhon Ccori', sub: 'Postulante · Juliaca', c: '#5B7A99' },
+  jhon: { who: 'jhon', n: 'Jhon Ccori', sub: 'Postulante · Juliaca', c: '#5B7A99' },
   angel: { n: 'Ángel Mamani', sub: 'Postulante', who: 'angel' },
 };
 
@@ -88,7 +88,7 @@ export const ESCENAS = [
     mirada: { ve: 'Verificar en el mismo orden con todos es justo y rápido. Lo indispensable va primero; lo que no aparece se pregunta antes de decidir.', visual: { tipo: 'flujo', titulo: 'La verificación', pasos: ['DNI', 'Título en el Minedu', 'Si falta, preguntar', 'Experiencia', 'Anotar con fuente'], aqui: 1 } },
   },
   {
-    id: 'c2', t: '09:20', ch: 'sistema', who: null, titulo: 'No aparece', banner: 'assets/esc/lupa.webp', lugar: 'Consulta pública de títulos', show: ['cumplimiento', 'calidad', 'etica'],
+    id: 'c2', t: '09:20', ch: 'sistema', who: 'jhon', titulo: 'No aparece', banner: 'assets/esc/lupa.webp', lugar: 'Consulta pública de títulos', show: ['cumplimiento', 'calidad', 'etica'],
     body: () => `<p>Jhon Ccori, 34 años, de Juliaca: ocho años en hospitalización en una clínica de Puno, cartas de felicitación, un CV impecable. Es el mejor de los 96.</p><p>Pones su DNI en la consulta de títulos del Minedu. <mark class="clave">«No se encontraron resultados.»</mark> Sor Elena ya preguntó por él.</p>`,
     type: 'choice', dilema: true,
     choices: [

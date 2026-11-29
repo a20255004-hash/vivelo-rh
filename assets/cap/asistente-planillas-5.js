@@ -45,8 +45,8 @@ export const CHATS = {
   grupo: { n: 'Planillas Sabor del Perú', sub: 'Hugo y tú', c: '#2F6B3F' },
   hugo: { n: 'Hugo Salazar', sub: 'Analista de Planillas', who: 'hugo' },
   gaby: { n: 'Gaby Ríos', sub: 'Administradora · local San Miguel', who: 'gaby' },
-  fiorella: { n: 'Fiorella Ugarte', sub: 'Administradora · local Miraflores', c: '#2B6CB0' },
-  nelly: { n: 'Nelly Ccahuana', sub: 'Lavaplatos · local Miraflores', c: '#975A16' },
+  fiorella: { who: 'fiorella', n: 'Fiorella Ugarte', sub: 'Administradora · local Miraflores', c: '#2B6CB0' },
+  nelly: { who: 'nelly', n: 'Nelly Ccahuana', sub: 'Lavaplatos · local Miraflores', c: '#975A16' },
   admins: { n: 'Administradores Sabor del Perú', sub: '14 locales', c: '#C05621' },
 };
 
@@ -113,7 +113,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'e2', t: '09:30', ch: 'documento', who: null, titulo: 'La liquidación de doña Nelly', banner: 'assets/esc/lupa.webp', lugar: 'Tu escritorio', show: ['calidad', 'cumplimiento'],
+    id: 'e2', t: '09:30', ch: 'documento', who: 'nelly', titulo: 'La liquidación de doña Nelly', banner: 'assets/esc/lupa.webp', lugar: 'Tu escritorio', show: ['calidad', 'cumplimiento'],
     body: () => `<p>Nelly Ccahuana tiene 58 años, nació en Andahuaylas y lava platos en Miraflores desde hace dos años. Tiene hipoacusia: se comunica mejor por escrito. Su contrato actual era a plazo fijo por la temporada de la remodelación.</p><p>PlanMax ya calculó su liquidación. <mark class="clave">Revísala antes de que salga</mark>.</p>`,
     type: 'flag', prompt: 'Marca lo que está mal en la liquidación de doña Nelly.',
     doc: { t: 'Liquidación de beneficios sociales', sub: 'Nelly Ccahuana · Lavaplatos · local Miraflores' },
@@ -142,7 +142,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'e3', t: '11:30', ch: 'llamada', who: null, titulo: 'Operaciones quiere un solo pago', banner: 'assets/foto2/tension.webp', lugar: 'Por teléfono', show: ['cumplimiento', 'confianza', 'etica'],
+    id: 'e3', t: '11:30', ch: 'llamada', who: 'bustamante', titulo: 'Operaciones quiere un solo pago', banner: 'assets/foto2/tension.webp', lugar: 'Por teléfono', show: ['cumplimiento', 'confianza', 'etica'],
     body: () => `<p>Llama el señor Bustamante, gerente de Operaciones. Habla rápido, con ruido de tráfico de la Javier Prado. «He visto que quieren pagar a Miraflores mañana sábado. Yo pedí un solo pago el jueves. Son 18 personas, ¿qué cambia en tres días? <mark class="clave">La caja está apretada</mark> con la gratificación de 700.»</p><p>Hugo está en otra llamada y te hace una seña: «Respóndele tú».</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -169,7 +169,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'e4', t: '13:20', ch: 'whatsapp', who: null, titulo: 'Doña Nelly pregunta', banner: 'assets/foto/cv-mano.webp', lugar: 'Tu escritorio', show: ['personas', 'calidad'],
+    id: 'e4', t: '13:20', ch: 'whatsapp', who: 'nelly', titulo: 'Doña Nelly pregunta', banner: 'assets/foto/cv-mano.webp', lugar: 'Tu escritorio', show: ['personas', 'calidad'],
     body: () => `<p>Doña Nelly escribió temprano: «No escucho bien por eso escribo. Cuánto me van a pagar y cuándo». Ya tienes su liquidación corregida.</p><p><mark class="clave">Respóndele por escrito, claro y completo</mark>.</p>`,
     type: 'compose', enviaA: 'nelly', para: 'Para: Nelly Ccahuana', boton: 'Enviar el WhatsApp',
     prompt: 'Arma tu mensaje eligiendo una frase de cada parte.',
@@ -233,7 +233,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'e6', t: '18:10', ch: 'whatsapp', who: null, titulo: '«Diles que vuelven en marzo»', banner: 'assets/esc/camino.webp', lugar: 'Paradero de la avenida Larco', show: ['etica', 'personas', 'confianza'],
+    id: 'e6', t: '18:10', ch: 'whatsapp', who: 'fiorella', titulo: '«Diles que vuelven en marzo»', banner: 'assets/esc/camino.webp', lugar: 'Paradero de la avenida Larco', show: ['etica', 'personas', 'confianza'],
     body: () => `<p>Esperas el bus de regreso. El mar se ve gris al final de la calle y te duelen los pies. Fiorella te escribe: «Amiga, ¿les puedes decir en el grupo de Miraflores que en marzo los recontratan cuando reabra? <mark class="clave">Para que se vayan contentos</mark>. Yo creo que sí va a ser así».</p>`,
     type: 'choice', cotidiano: true,
     choices: [

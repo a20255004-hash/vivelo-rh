@@ -41,8 +41,8 @@ export const CHATS = {
   grupo: { n: 'ORH · Equipo', sub: 'Gladys, Rubén y el equipo', c: '#2F6B3F' },
   gladys: { n: 'Gladys Huamán', sub: 'Especialista de la ORH · tu supervisora', who: 'gladys-orh' },
   ruben: { n: 'Rubén Ccahua', sub: 'Practicante', who: 'colega' },
-  jefa: { n: 'Lic. Norma Valer', sub: 'Jefa de la ORH', c: '#5B3A8C' },
-  yesenia: { n: 'Yesenia Quispe', sub: 'Nieta del Prof. Víctor', c: '#7A4A2E' },
+  jefa: { who: 'valer', n: 'Lic. Norma Valer', sub: 'Jefa de la ORH', c: '#5B3A8C' },
+  yesenia: { who: 'yesenia', n: 'Yesenia Quispe', sub: 'Nieta del Prof. Víctor', c: '#7A4A2E' },
   mama: { n: 'Mamá', sub: 'Casa', c: '#C05621' },
 };
 

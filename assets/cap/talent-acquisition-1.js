@@ -41,8 +41,8 @@ export const CHATS = {
   talent: { n: 'Talent · Código Andino', sub: 'Valeria, Rocío y tú', c: '#2F6B3F' },
   valeria: { n: 'Valeria Núñez', sub: 'Head of Talent', who: 'valeria-ta' },
   leonardo: { n: 'Leonardo Vega', sub: 'CTO', who: 'cto' },
-  renzo: { n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
-  rocio: { n: 'Rocío Paredes', sub: 'Analista de Compensaciones', c: '#C05621' },
+  renzo: { who: 'renzo', n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
+  rocio: { who: 'rocio', n: 'Rocío Paredes', sub: 'Analista de Compensaciones', c: '#C05621' },
 };
 
 export const WSP = [

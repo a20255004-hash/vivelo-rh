@@ -42,7 +42,7 @@ export const CHATS = {
   sofia: { n: 'Sofía Ledesma', sub: 'Jefa de Cultura', who: 'sofia' },
   gonzalo: { n: 'Gonzalo Ferreyra', sub: 'Gerente de Siniestros', who: 'gerente' },
   lucia: { n: 'Lucía Ramos', sub: 'Analista de Siniestros', who: 'colaboradora' },
-  renzo: { n: 'Renzo Quispe', sub: 'Practicante de Psicología', c: '#7A4E9C' },
+  renzo: { who: 'renzo', n: 'Renzo Quispe', sub: 'Practicante de Psicología', c: '#7A4E9C' },
 };
 
 export const WSP = [
@@ -121,7 +121,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'c3', t: '11:20', ch: 'documento', who: null, titulo: 'El borrador de Renzo', banner: 'assets/foto/revisa.webp', lugar: 'Tu escritorio', show: ['calidad', 'cumplimiento', 'etica'],
+    id: 'c3', t: '11:20', ch: 'documento', who: 'renzo', titulo: 'El borrador de Renzo', banner: 'assets/foto/revisa.webp', lugar: 'Tu escritorio', show: ['calidad', 'cumplimiento', 'etica'],
     body: () => `<p>Renzo armó el borrador el viernes, con ganas y sin dormir: tiene gráficos de colores y frases contundentes. Es practicante de Psicología, llegó de Huancayo hace un año y quiere que su primer informe impresione.</p><p>Antes de que llegue a Sofía, <mark class="clave">marca lo que no puede salir así</mark>.</p>`,
     type: 'flag', prompt: 'Marca las líneas que incumplen la ley o que son malas prácticas de análisis.',
     doc: { t: 'Informe de clima 2026 · Siniestros (borrador)', sub: 'Elaborado por Renzo Quispe · versión 1' },

@@ -224,7 +224,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'f6', t: '19:15', ch: 'whatsapp', who: null, titulo: 'Terminar en casa', banner: 'assets/esc/reloj.webp', lugar: 'Tu escritorio, con el último jugo de Hugo', show: ['etica', 'cumplimiento'],
+    id: 'f6', t: '19:15', ch: 'whatsapp', who: 'ronald', titulo: 'Terminar en casa', banner: 'assets/esc/reloj.webp', lugar: 'Tu escritorio, con el último jugo de Hugo', show: ['etica', 'cumplimiento'],
     body: () => `<p>Ya es de noche. Te falta cruzar las doce cuentas y estás muerta de hambre. Ronald, de Sistemas, se ofrece por WhatsApp: «Mándate la planilla a tu Gmail y la terminas en tu casa, nadie se va a enterar. <mark class="clave">Yo lo hago siempre</mark>».</p>`,
     type: 'choice', cotidiano: true,
     choices: [

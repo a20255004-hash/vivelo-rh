@@ -40,7 +40,7 @@ export const CHATS = {
   equipo: { n: 'Compensaciones Andes Log', sub: 'Patricia, Mili y tú', c: '#2F6B3F' },
   patricia: { n: 'Patricia Gómez', sub: 'Jefa de Compensaciones', who: 'patricia-g' },
   diego: { n: 'Diego Arana', sub: 'Consultor · Nómina360', who: 'consultor' },
-  mili: { n: 'Mili Sotelo', sub: 'Asistente de Planillas', c: '#C05621' },
+  mili: { who: 'mili', n: 'Mili Sotelo', sub: 'Asistente de Planillas', c: '#C05621' },
   proyecto: { n: 'Proyecto Nómina360', sub: 'Diego, Patricia, Sistemas y tú', c: '#2B6CB0' },
 };
 
@@ -177,7 +177,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'p5', t: '14:50', ch: 'whatsapp', who: null, titulo: 'La constancia de Julio', banner: 'assets/foto/cv-mano.webp', show: ['personas', 'tiempo', 'cumplimiento'],
+    id: 'p5', t: '14:50', ch: 'whatsapp', who: 'mili', titulo: 'La constancia de Julio', banner: 'assets/foto/cv-mano.webp', show: ['personas', 'tiempo', 'cumplimiento'],
     body: () => `<p>Mili te escribe: Julio Huamán, operario de 41 años, necesita una constancia de haberes para un préstamo de una caja municipal: quiere techar el segundo piso de su casa en Ventanilla antes de las lluvias de su tierra, adonde manda plata. <mark class="clave">«Es para ayer.»</mark> Tú estás en medio del paralelo.</p>`,
     type: 'choice', cotidiano: true,
     choices: [

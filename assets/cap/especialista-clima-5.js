@@ -46,7 +46,7 @@ export const CHATS = {
   gonzalo: { n: 'Gonzalo Ferreyra', sub: 'Gerente de Siniestros', who: 'gerente' },
   lucia: { n: 'Lucía Ramos', sub: 'Analista de Siniestros', who: 'colaboradora' },
   hernan: { n: 'Hernán Díaz', sub: 'Supervisor de Siniestros', who: 'supervisor' },
-  renzo: { n: 'Renzo Quispe', sub: 'Practicante de Psicología', c: '#7A4E9C' },
+  renzo: { who: 'renzo', n: 'Renzo Quispe', sub: 'Practicante de Psicología', c: '#7A4E9C' },
 };
 
 export const WSP = [

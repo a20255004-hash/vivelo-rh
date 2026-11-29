@@ -43,8 +43,8 @@ export const CHATS = {
   karen: { n: 'Karen Vásquez', sub: 'Analista de Capacitación', who: 'karen' },
   jorge: { n: 'Q. F. Jorge Lázaro', sub: 'Facilitador', who: 'facilitador' },
   mario: { n: 'Mario Infante', sub: 'Jefe del local de La Esperanza', who: 'local' },
-  yanet: { n: 'Yanet Chávez', sub: 'Participante · Grupo 1', c: '#B83280' },
-  tito: { n: 'Sr. Tito Alayo', sub: 'Mantenimiento', c: '#6B4F2F' },
+  yanet: { who: 'yanet', n: 'Yanet Chávez', sub: 'Participante · Grupo 1', c: '#B83280' },
+  tito: { who: 'tito', n: 'Sr. Tito Alayo', sub: 'Mantenimiento', c: '#6B4F2F' },
 };
 
 export const WSP = [
@@ -132,7 +132,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'u3', t: '10:00', ch: 'presencial', who: null, titulo: 'Yanet en la puerta', banner: 'assets/foto2/mesa-mujeres.webp', lugar: 'Puerta del aula', show: ['personas', 'etica', 'cumplimiento'],
+    id: 'u3', t: '10:00', ch: 'presencial', who: 'yanet', titulo: 'Yanet en la puerta', banner: 'assets/foto2/mesa-mujeres.webp', lugar: 'Puerta del aula', show: ['personas', 'etica', 'cumplimiento'],
     body: () => `<p>Yanet aparece en la puerta con la bebé en un aguayo y la mochila del cuaderno. «Vine igual, señorita. Ya estudié el arqueo con su pizarra, no quiero perder esto.» La bebé tiene ocho meses y una tos leve. <mark class="clave">Todos en el aula la están mirando</mark>.</p>`,
     type: 'choice', dilema: true,
     choices: [

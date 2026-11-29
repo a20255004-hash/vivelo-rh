@@ -47,8 +47,8 @@ export const CHATS = {
   patricia: { n: 'Patricia Gómez', sub: 'Jefa de Compensaciones', who: 'patricia-g' },
   rosa: { n: 'Rosa Chumpitaz', sub: 'Jefa de Tesorería', who: 'tesoreria' },
   diego: { n: 'Diego Arana', sub: 'Consultor · Nómina360', who: 'consultor' },
-  teodoro: { n: 'Teodoro Quispe', sub: 'Secretario general del sindicato', c: '#975A16' },
-  alvaro: { n: 'Álvaro Benavides', sub: 'Gerente de Administración y Finanzas', c: '#1A365D' },
+  teodoro: { who: 'teodoro', n: 'Teodoro Quispe', sub: 'Secretario general del sindicato', c: '#975A16' },
+  alvaro: { who: 'alvaro', n: 'Álvaro Benavides', sub: 'Gerente de Administración y Finanzas', c: '#1A365D' },
 };
 
 export const WSP = [
@@ -77,7 +77,7 @@ const LEY = 'ley', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'g1', t: '08:15', ch: 'documento', who: null, titulo: 'Veinte minutos', banner: 'assets/foto2/presentacion.webp', lugar: 'Cafetería del piso 9', show: ['calidad', 'confianza'],
+    id: 'g1', t: '08:15', ch: 'documento', who: 'alvaro', titulo: 'Veinte minutos', banner: 'assets/foto2/presentacion.webp', lugar: 'Cafetería del piso 9', show: ['calidad', 'confianza'],
     body: (n, F) => `<p>Álvaro Benavides, gerente de Administración y Finanzas, tiene 20 minutos. Es ingeniero industrial, hincha de Cristal, y tiene fama de cortar las presentaciones que «dan vueltas». ${F.has('informe_claro') ? 'Tu informe de una página es tu base.' : 'Tu informe de ayer tiene huecos: lo ordenas en el camino.'}</p><p><mark class="clave">¿En qué orden lo cuentas?</mark></p>`,
     type: 'secuencia', prompt: 'Ordena tu presentación. Usa las flechas.', boton: 'Guardar el orden',
     items: [
@@ -105,7 +105,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'g2', t: '10:05', ch: 'presencial', who: null, titulo: '«¿Y si pagamos solo a los activos?»', banner: 'assets/foto2/reunion-circulos.webp', lugar: 'Sala de directorio, piso 9', show: ['etica', 'confianza', 'cumplimiento'],
+    id: 'g2', t: '10:05', ch: 'presencial', who: 'alvaro', titulo: '«¿Y si pagamos solo a los activos?»', banner: 'assets/foto2/reunion-circulos.webp', lugar: 'Sala de directorio, piso 9', show: ['etica', 'confianza', 'cumplimiento'],
     body: () => `<p>Álvaro escucha sin interrumpir, con los brazos cruzados. Cuando terminas, pregunta: «De los 412, 61 ya no están. ¿Cuántos van a reclamar? Propongo pagar a los activos con la gratificación de diciembre y <mark class="clave">a los cesados, si reclaman</mark>. Este año la caja está ajustada».</p><p>Patricia te mira: es tu turno.</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -162,7 +162,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'g4', t: '12:50', ch: 'whatsapp', who: null, titulo: 'Lo que prometiste a Teodoro', banner: 'assets/esc/camino.webp', lugar: 'Taxi de regreso al Callao, por la Javier Prado', show: ['personas', 'confianza', 'etica'],
+    id: 'g4', t: '12:50', ch: 'whatsapp', who: 'teodoro', titulo: 'Lo que prometiste a Teodoro', banner: 'assets/esc/camino.webp', lugar: 'Taxi de regreso al Callao, por la Javier Prado', show: ['personas', 'confianza', 'etica'],
     body: (n, F) => `<p>En el taxi de vuelta, atrapada en la Javier Prado, recuerdas que ${F.has('teodoro_escuchado') ? 'el lunes le prometiste a Teodoro una respuesta para hoy' : 'Teodoro sigue esperando que alguien le diga algo sobre la CTS'}. Legal todavía no tiene listo el comunicado oficial. <mark class="clave">¿Qué le escribes?</mark></p>`,
     type: 'compose', enviaA: 'teodoro', para: 'Para: Teodoro Quispe · Sindicato', boton: 'Enviar el WhatsApp',
     prompt: 'Arma tu mensaje eligiendo una frase de cada parte.',

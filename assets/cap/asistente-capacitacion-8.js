@@ -46,7 +46,7 @@ export const CHATS = {
   karen: { n: 'Karen Vásquez', sub: 'Analista de Capacitación', who: 'karen' },
   mario: { n: 'Mario Infante', sub: 'Jefe del local de La Esperanza', who: 'local' },
   jorge: { n: 'Q. F. Jorge Lázaro', sub: 'Facilitador', who: 'facilitador' },
-  jhonatan: { n: 'Jhonatan Luján', sub: 'Cajero nuevo · Grupo 1', c: '#2B6CB0' },
+  jhonatan: { who: 'jhonatan', n: 'Jhonatan Luján', sub: 'Cajero nuevo · Grupo 1', c: '#2B6CB0' },
 };
 
 export const WSP = [
@@ -102,7 +102,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'l2', t: '08:30', ch: 'presencial', who: null, titulo: 'Una hora junto a la caja', banner: 'assets/foto/supervisa.webp', lugar: 'Local de La Esperanza', show: ['calidad', 'tiempo', 'personas'],
+    id: 'l2', t: '08:30', ch: 'presencial', who: 'elvira', titulo: 'Una hora junto a la caja', banner: 'assets/foto/supervisa.webp', lugar: 'Local de La Esperanza', show: ['calidad', 'tiempo', 'personas'],
     body: () => `<p>Te sientas en una silla de plástico junto a la vitrina de bloqueadores. En la caja 1 está Jhonatan, del grupo 1. En la caja 2, doña Elvira, cajera desde hace doce años, que nunca pasó por la escuela. <mark class="clave">Solo puedes fijarte bien en tres cosas</mark>.</p>`,
     type: 'pick', n: 3, prompt: 'Elige las tres cosas que observas con atención.', boton: 'Observar estas', resumen: 'Observaste',
     cols: ['Qué observar', 'Por qué'],

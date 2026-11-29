@@ -41,8 +41,8 @@ export const CHATS = {
   gonzalo: { n: 'Gonzalo Ferreyra', sub: 'Gerente de Siniestros', who: 'gerente' },
   lucia: { n: 'Lucía Ramos', sub: 'Analista de Siniestros', who: 'colaboradora' },
   hernan: { n: 'Hernán Díaz', sub: 'Supervisor de Siniestros', who: 'supervisor' },
-  rosa: { n: 'Rosa Mamani', sub: 'Supervisora de Siniestros', c: '#B5651D' },
-  renzo: { n: 'Renzo Quispe', sub: 'Practicante de Psicología', c: '#7A4E9C' },
+  rosa: { who: 'rosa', n: 'Rosa Mamani', sub: 'Supervisora de Siniestros', c: '#B5651D' },
+  renzo: { who: 'renzo', n: 'Renzo Quispe', sub: 'Practicante de Psicología', c: '#7A4E9C' },
 };
 
 export const WSP = [
@@ -70,7 +70,7 @@ const LEY = 'ley', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'd1', t: '08:45', ch: 'presencial', who: null, titulo: 'Rosa, antes de la reunión', banner: 'assets/foto/mentora.webp', lugar: 'Cafetería del piso 3', show: ['confianza', 'calidad'],
+    id: 'd1', t: '08:45', ch: 'presencial', who: 'rosa', titulo: 'Rosa, antes de la reunión', banner: 'assets/foto/mentora.webp', lugar: 'Cafetería del piso 3', show: ['confianza', 'calidad'],
     body: (n, F) => `<p>Rosa Mamani te espera en la cafetería con un mate de coca. Lleva veinte años en Siniestros; empezó archivando expedientes en papel. ${F.has('supervisores_escuchados') ? 'El lunes fue ella quien contó que la pantalla de los lunes la pide Gonzalo.' : 'El lunes casi no habló.'}</p><p>«Conozco a Gonzalo desde que era ajustador. <mark class="clave">Pregúntame lo que quieras antes de entrar</mark>.»</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para Rosa.',
     opts: [

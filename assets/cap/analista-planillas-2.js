@@ -43,8 +43,8 @@ export const CHATS = {
   equipo: { n: 'Compensaciones Andes Log', sub: 'Patricia, Mili y tú', c: '#2F6B3F' },
   patricia: { n: 'Patricia Gómez', sub: 'Jefa de Compensaciones', who: 'patricia-g' },
   diego: { n: 'Diego Arana', sub: 'Consultor · Nómina360', who: 'consultor' },
-  mili: { n: 'Mili Sotelo', sub: 'Asistente de Planillas', c: '#C05621' },
-  yesenia: { n: 'Yesenia Vargas', sub: 'Supervisora del turno noche', c: '#6B46C1' },
+  mili: { who: 'mili', n: 'Mili Sotelo', sub: 'Asistente de Planillas', c: '#C05621' },
+  yesenia: { who: 'yesenia', n: 'Yesenia Vargas', sub: 'Supervisora del turno noche', c: '#6B46C1' },
 };
 
 export const WSP = [
@@ -232,7 +232,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'c6', t: '16:40', ch: 'llamada', who: null, titulo: 'Las horas de Yesenia', banner: 'assets/foto/llamada.webp', show: ['personas', 'cumplimiento', 'confianza'],
+    id: 'c6', t: '16:40', ch: 'llamada', who: 'yesenia', titulo: 'Las horas de Yesenia', banner: 'assets/foto/llamada.webp', show: ['personas', 'cumplimiento', 'confianza'],
     body: () => `<p>Llamas a Yesenia Vargas, supervisora del turno noche. Es de Pucallpa, lleva ocho años en el almacén y habla rápido, con el ruido de los montacargas de fondo.</p><p>«Señorita, el reloj marca la salida de mi gente a las 6, pero cuando hay barco se quedan hasta las 8 descargando. <mark class="clave">Esas dos horas yo las anoto en un cuaderno</mark> y a fin de mes se las paso a Mili. ¿Con el sistema nuevo eso va a seguir?»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

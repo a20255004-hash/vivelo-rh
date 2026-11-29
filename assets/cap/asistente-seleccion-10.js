@@ -36,8 +36,8 @@ export const CHATS = {
   sor: { n: 'Sor Elena Paz', sub: 'Jefa de Enfermería', who: 'sor' },
   angel: { n: 'Ángel Mamani', sub: 'Ingresa el lunes', who: 'angel' },
   ruth: { n: 'Ruth Calderón', sub: 'Seleccionada', who: 'ruth' },
-  linares: { n: 'Dr. Fernando Linares', sub: 'Gerente de Operaciones', c: '#8C5A3C' },
-  so: { n: 'Mabel Zúñiga', sub: 'Salud Ocupacional', c: '#4A7FB5' },
+  linares: { who: 'linares', n: 'Dr. Fernando Linares', sub: 'Gerente de Operaciones', c: '#8C5A3C' },
+  so: { who: 'mabel', n: 'Mabel Zúñiga', sub: 'Salud Ocupacional', c: '#4A7FB5' },
 };
 
 export const WSP = [
@@ -156,7 +156,7 @@ export const ESCENAS = [
     mirada: { ve: 'Lo que aprendiste en dos semanas se pierde si no se escribe. Tres lecciones bien elegidas cambian la próxima convocatoria; diez, nadie las lee.' },
   },
   {
-    id: 'j5', t: '16:30', ch: 'correo', who: null, titulo: 'La UCI', banner: 'assets/3d/scenes/hospital.webp', show: ['calidad', 'tiempo', 'confianza'],
+    id: 'j5', t: '16:30', ch: 'correo', who: 'linares', titulo: 'La UCI', banner: 'assets/3d/scenes/hospital.webp', show: ['calidad', 'tiempo', 'confianza'],
     mail: { from: 'Dr. Fernando Linares', to: 'Selección', asunto: 'UCI' },
     body: () => `<p>La junta aprobó ampliar la UCI: <mark class="clave">12 técnicas con experiencia en cuidados críticos y 4 enfermeras</mark>, para el mes que viene. Reunión el lunes a las 8 con la jefa de UCI. Y el lunes también entran las 25.</p><p>Milena, a tu lado, suelta una risa cansada: «Bienvenida a Selección».</p>`,
     type: 'choice', dilema: true,

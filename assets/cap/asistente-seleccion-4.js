@@ -35,7 +35,7 @@ export const CHATS = {
   milena: { n: 'Milena Cáceres', sub: 'Analista de Selección', who: 'milena' },
   sor: { n: 'Sor Elena Paz', sub: 'Jefa de Enfermería', who: 'sor' },
   sup: { n: 'Supervisoras de piso', sub: 'Grupo de Enfermería', c: '#7CC6EA' },
-  psico: { n: 'Karen Valdivia', sub: 'Psicomet Sur · evaluaciones', c: '#9B6FB0' },
+  psico: { who: 'psico', n: 'Karen Valdivia', sub: 'Psicomet Sur · evaluaciones', c: '#9B6FB0' },
   angel: { n: 'Ángel Mamani', sub: 'Postulante', who: 'angel' },
 };
 
@@ -145,7 +145,7 @@ export const ESCENAS = [
     mirada: { ve: 'Las supervisoras no rechazan la tarea por flojera: rechazan la incertidumbre. Cuando saben cuánto dura, qué preguntar y que alguien toma las notas, el «no tengo tiempo» se vuelve «yo puedo una hora».' },
   },
   {
-    id: 'd4', t: '12:30', ch: 'whatsapp', who: null, titulo: '«Mándame los CV completos»', banner: 'assets/foto2/revisan.webp', show: ['cumplimiento', 'etica', 'tiempo'],
+    id: 'd4', t: '12:30', ch: 'whatsapp', who: 'psico', titulo: '«Mándame los CV completos»', banner: 'assets/foto2/revisan.webp', show: ['cumplimiento', 'etica', 'tiempo'],
     body: (n, F) => `<p>Karen, de Psicomet Sur, la empresa que tomará las pruebas mañana, pide «los CV completos, así las conozco antes». Los CV tienen DNI, dirección, estado civil y, algunos, datos de salud.</p><p>${F.has('dni_grupo') ? 'Recuerdas la cara de Milena el martes.' : 'Ya pasaste por algo parecido el lunes.'} <mark class="clave">¿Qué le mandas?</mark></p>`,
     type: 'choice', dilema: true,
     choices: [

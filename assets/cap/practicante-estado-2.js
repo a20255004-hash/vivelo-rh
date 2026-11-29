@@ -41,7 +41,7 @@ export const CHATS = {
   grupo: { n: 'ORH · Equipo', sub: 'Gladys, Rubén y el equipo', c: '#2F6B3F' },
   gladys: { n: 'Gladys Huamán', sub: 'Especialista de la ORH · tu supervisora', who: 'gladys-orh' },
   ruben: { n: 'Rubén Ccahua', sub: 'Practicante', who: 'colega' },
-  yesenia: { n: 'Yesenia Quispe', sub: 'Nieta del Prof. Víctor', c: '#7A4A2E' },
+  yesenia: { who: 'yesenia', n: 'Yesenia Quispe', sub: 'Nieta del Prof. Víctor', c: '#7A4A2E' },
 };
 
 export const WSP = [
@@ -232,7 +232,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'l6', t: '16:40', ch: 'whatsapp', who: null, titulo: 'La nieta pregunta', banner: 'assets/foto/llamada.webp', lugar: 'Tu celular, mientras guardas la caja 31', show: ['etica', 'personas', 'confianza'],
+    id: 'l6', t: '16:40', ch: 'whatsapp', who: 'yesenia', titulo: 'La nieta pregunta', banner: 'assets/foto/llamada.webp', lugar: 'Tu celular, mientras guardas la caja 31', show: ['etica', 'personas', 'confianza'],
     body: () => `<p>Te escribe Yesenia, la nieta del profesor: «¿Ya salió su constancia? ¿Qué le falta? Él no entiende WhatsApp 🙏».</p><p>Sabes exactamente qué le falta. Y sabes que <mark class="clave">esos datos son del profesor</mark>, no de su nieta.</p>`,
     type: 'choice', cotidiano: true,
     choices: [

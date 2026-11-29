@@ -42,7 +42,7 @@ export const CHATS = {
   sor: { n: 'Sor Elena Paz', sub: 'Jefa de Enfermería', who: 'sor' },
   angel: { n: 'Ángel Mamani', sub: 'Seleccionado', who: 'angel' },
   ruth: { n: 'Ruth Calderón', sub: 'Seleccionada', who: 'ruth' },
-  so: { n: 'Mabel Zúñiga', sub: 'Salud Ocupacional', c: '#4A7FB5' },
+  so: { who: 'mabel', n: 'Mabel Zúñiga', sub: 'Salud Ocupacional', c: '#4A7FB5' },
 };
 
 export const WSP = [
@@ -103,7 +103,7 @@ export const ESCENAS = [
     mirada: { ve: 'Las seleccionadas todavía no son trabajadoras: les falta el examen, la oferta y el contrato. El checklist es la diferencia entre un primer día ordenado y uno donde alguien entra al piso sin inducción.', visual: { tipo: 'flujo', titulo: 'Del «sí» al primer turno', pasos: ['Oferta escrita', 'Examen médico', 'Contrato', 'Inducción SST', 'Alta en planilla', 'Primer turno'] } },
   },
   {
-    id: 'i2', t: '09:00', ch: 'llamada', who: null, titulo: 'Cuarenta cupos', banner: 'assets/3d/scenes/hospital.webp', lugar: 'Salud Ocupacional', show: ['tiempo', 'cumplimiento', 'personas'],
+    id: 'i2', t: '09:00', ch: 'llamada', who: 'mabel', titulo: 'Cuarenta cupos', banner: 'assets/3d/scenes/hospital.webp', lugar: 'Salud Ocupacional', show: ['tiempo', 'cumplimiento', 'personas'],
     body: (n, F) => `<p>Mabel, de Salud Ocupacional, tiene <mark class="clave">40 cupos hasta el sábado</mark>. Son 58. El lunes entran 25, el miércoles 20 y el lunes siguiente el resto.</p><p>${F.has('checklist_ok') ? 'Tu checklist ya dice que sin examen no se empieza.' : ''} Escuchas lo que te dice cada persona.</p>`,
     type: 'calls',
     calls: [

@@ -44,7 +44,7 @@ export const CHATS = {
   jorge: { n: 'Q. F. Jorge Lázaro', sub: 'Facilitador', who: 'facilitador' },
   mario: { n: 'Mario Infante', sub: 'Jefe del local de La Esperanza', who: 'local' },
   grupo1: { n: 'Escuela de cajeros · Grupos 1 y 2', sub: '40 participantes', c: '#2F6B3F' },
-  tito: { n: 'Sr. Tito Alayo', sub: 'Mantenimiento', c: '#6B4F2F' },
+  tito: { who: 'tito', n: 'Sr. Tito Alayo', sub: 'Mantenimiento', c: '#6B4F2F' },
 };
 
 export const WSP = [
@@ -131,7 +131,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'e3', t: '09:45', ch: 'whatsapp', who: null, titulo: 'El agua entra al aula', banner: 'assets/esc/alarma.webp', show: ['tiempo', 'calidad', 'confianza'],
+    id: 'e3', t: '09:45', ch: 'whatsapp', who: 'tito', titulo: 'El agua entra al aula', banner: 'assets/esc/alarma.webp', show: ['tiempo', 'calidad', 'confianza'],
     body: () => `<p>El señor Tito te manda un audio con ruido de balde: se reventó el tubo del baño del segundo piso y hay un charco que avanza hacia el proyector. Mañana a las 8:30 llegan 40 personas.</p><p>Tienes tres salidas y el presupuesto de Karen es corto. <mark class="clave">Decide antes de que Logística cierre el pedido</mark>.</p>`,
     type: 'choice', cotidiano: true,
     choices: [

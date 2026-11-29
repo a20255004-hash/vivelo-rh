@@ -40,7 +40,7 @@ export const CHATS = {
   equipo: { n: 'Compensaciones Andes Log', sub: 'Patricia, Mili y tú', c: '#2F6B3F' },
   patricia: { n: 'Patricia Gómez', sub: 'Jefa de Compensaciones', who: 'patricia-g' },
   diego: { n: 'Diego Arana', sub: 'Consultor · Nómina360', who: 'consultor' },
-  mili: { n: 'Mili Sotelo', sub: 'Asistente de Planillas', c: '#C05621' },
+  mili: { who: 'mili', n: 'Mili Sotelo', sub: 'Asistente de Planillas', c: '#C05621' },
   proyecto: { n: 'Proyecto Nómina360', sub: 'Diego, Patricia, Sistemas y tú', c: '#2B6CB0' },
 };
 
@@ -179,7 +179,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'm5', t: '15:15', ch: 'whatsapp', who: null, titulo: 'El Excel «FINAL_v3_ahora_si»', banner: 'assets/foto/mesa-papeles.webp', show: ['cumplimiento', 'personas', 'calidad'],
+    id: 'm5', t: '15:15', ch: 'whatsapp', who: 'mili', titulo: 'El Excel «FINAL_v3_ahora_si»', banner: 'assets/foto/mesa-papeles.webp', show: ['cumplimiento', 'personas', 'calidad'],
     body: () => `<p>Mili te manda por WhatsApp el archivo «maestro_FINAL_v3_ahora_si.xlsx», con DNI, cuentas y sueldos de toda la empresa. Mili tiene 23 años, estudia contabilidad de noche en un instituto de la Colonial y es rapidísima. <mark class="clave">Demasiado rápida, a veces.</mark></p>`,
     type: 'compose', enviaA: 'mili', para: 'Para: Mili Sotelo · Asistente de Planillas', boton: 'Enviar el WhatsApp',
     prompt: 'Arma tu mensaje eligiendo una frase de cada parte.',
@@ -215,7 +215,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'm6', t: '17:10', ch: 'presencial', who: null, titulo: 'Teodoro llega sin cita', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Puerta de la oficina de Compensaciones', show: ['personas', 'confianza', 'etica'],
+    id: 'm6', t: '17:10', ch: 'presencial', who: 'teodoro', titulo: 'Teodoro llega sin cita', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Puerta de la oficina de Compensaciones', show: ['personas', 'confianza', 'etica'],
     body: () => `<p>Un señor con chaleco naranja y casco en la mano toca la puerta. Es Teodoro Quispe, montacarguista desde hace 22 años y secretario general del sindicato. Nació en Huancavelica y habla despacio, eligiendo cada palabra.</p><p>«Señorita, dicen que con el sistema nuevo nos van a bajar el sueldo. Y otra cosa: <mark class="clave">los compañeros dicen que la CTS de noviembre salió baja</mark>. ¿Usted sabe algo?»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

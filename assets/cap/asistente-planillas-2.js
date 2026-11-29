@@ -46,7 +46,7 @@ export const CHATS = {
   gaby: { n: 'Gaby Ríos', sub: 'Administradora · local San Miguel', who: 'gaby' },
   wilder: { n: 'Wilder Pinto', sub: 'Cocinero · local Barranco', who: 'wilder' },
   admins: { n: 'Administradores Sabor del Perú', sub: '14 locales', c: '#C05621' },
-  lucho: { n: 'Lucho Carrasco', sub: 'Administrador · local Barranco', c: '#6B46C1' },
+  lucho: { who: 'lucho', n: 'Lucho Carrasco', sub: 'Administrador · local Barranco', c: '#6B46C1' },
 };
 
 export const WSP = [
@@ -221,7 +221,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'b6', t: '18:00', ch: 'whatsapp', who: null, titulo: 'El mensaje a Lucho', banner: 'assets/esc/escritorio.webp', lugar: 'Tu escritorio', show: ['confianza', 'cumplimiento', 'personas'],
+    id: 'b6', t: '18:00', ch: 'whatsapp', who: 'lucho', titulo: 'El mensaje a Lucho', banner: 'assets/esc/escritorio.webp', lugar: 'Tu escritorio', show: ['confianza', 'cumplimiento', 'personas'],
     body: () => `<p>Lucho mandó un correo seco: «No veo por qué pagar dos veces». Hugo te pide que le escribas tú, con copia a nadie: <mark class="clave">que entienda, no que se defienda</mark>.</p>`,
     type: 'compose', enviaA: 'lucho', para: 'Para: Lucho Carrasco · Barranco', boton: 'Enviar el WhatsApp',
     prompt: 'Arma tu mensaje eligiendo una frase de cada parte.',

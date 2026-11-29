@@ -49,7 +49,7 @@ export const CHATS = {
   valeria: { n: 'Valeria Núñez', sub: 'Head of Talent', who: 'valeria-ta' },
   leonardo: { n: 'Leonardo Vega', sub: 'CTO', who: 'cto' },
   camila: { n: 'Camila Torres', sub: 'Backend · nueva ingresante', who: 'dev' },
-  renzo: { n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
+  renzo: { who: 'renzo', n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
   kevin: { n: 'Kevin Ríos', sub: 'DevOps · candidato', c: '#7A5C2E' },
   gabriela: { n: 'Gabriela Ruiz', sub: 'Frontend · entra el lunes', c: '#8E3B5E' },
 };
@@ -133,7 +133,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'j3', t: '12:00', ch: 'whatsapp', who: null, titulo: 'Gracias, Renzo', banner: 'assets/foto/cafe.webp', show: ['personas', 'confianza'],
+    id: 'j3', t: '12:00', ch: 'whatsapp', who: 'renzo', titulo: 'Gracias, Renzo', banner: 'assets/foto/cafe.webp', show: ['personas', 'confianza'],
     body: (n, F) => `<p>Renzo estuvo en casi todo: la servilleta, la prueba, el meetup, las entrevistas. ${F.has('valla_mantenida') ? 'Y le agradeció a Talent no meterle gente que no pasó.' : 'Y ahora tendrá que enseñar lo básico a tres personas en pleno kickoff.'} Hace días que lo ves llegar más tarde y con más ojeras.</p><p>Le escribes. <mark class="clave">No solo para agradecer</mark>.</p>`,
     type: 'compose', enviaA: 'renzo', para: 'Para: Renzo Huanca · Tech Lead Backend', boton: 'Enviar el WhatsApp',
     prompt: 'Arma tu mensaje eligiendo una frase de cada parte.',
@@ -212,7 +212,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'j6', t: '17:25', ch: 'llamada', who: null, titulo: 'Lo que Renzo no escribió', banner: 'assets/foto2/tension.webp', lugar: 'Escalera de emergencia del piso 9', show: ['personas', 'etica', 'confianza'],
+    id: 'j6', t: '17:25', ch: 'llamada', who: 'renzo', titulo: 'Lo que Renzo no escribió', banner: 'assets/foto2/tension.webp', lugar: 'Escalera de emergencia del piso 9', show: ['personas', 'etica', 'confianza'],
     body: (n, F) => `<p>Renzo te llama. Se escucha el viento: está en la escalera de emergencia, donde la gente va a hablar sin que la escuchen. ${F.has('renzo_gracias') ? '«Me preguntaste cómo estaba. Te cuento.»' : '«Prefiero decírtelo a ti antes que a Leo.»'}</p><p>«<mark class="clave">La misma empresa de Miami que quería a Diego me ofreció ser tech lead</mark>. En dólares, remoto. No he dicho que sí. Pero estoy cansado. Muy cansado.»</p>`,
     type: 'choice', dilema: true,
     choices: [

@@ -35,7 +35,7 @@ export const CHATS = {
   sor: { n: 'Sor Elena Paz', sub: 'Jefa de Enfermería', who: 'sor' },
   ruth: { n: 'Ruth Calderón', sub: 'Candidata', who: 'ruth' },
   sup: { n: 'Supervisoras de piso', sub: 'Grupo de Enfermería', c: '#7CC6EA' },
-  jhon: { n: 'Jhon Ccori', sub: 'Postulante · Juliaca', c: '#5B7A99' },
+  jhon: { who: 'jhon', n: 'Jhon Ccori', sub: 'Postulante · Juliaca', c: '#5B7A99' },
 };
 
 export const WSP = [

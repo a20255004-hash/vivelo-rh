@@ -41,8 +41,8 @@ export const CHATS = {
   gladys: { n: 'Gladys Huamán', sub: 'Especialista de la ORH · tu supervisora', who: 'gladys-orh' },
   ruben: { n: 'Rubén Ccahua', sub: 'Practicante', who: 'colega' },
   comite: { n: 'Comité CAS 012-2026', sub: 'Lic. Valer, Gladys y el Ing. Paz', c: '#5B3A8C' },
-  edwin: { n: 'Edwin Huamaní', sub: 'Postulante del CAS 012-2026', c: '#2B6CB0' },
-  yesenia: { n: 'Yesenia Quispe', sub: 'Nieta del Prof. Víctor', c: '#7A4A2E' },
+  edwin: { who: 'edwin', n: 'Edwin Huamaní', sub: 'Postulante del CAS 012-2026', c: '#2B6CB0' },
+  yesenia: { who: 'yesenia', n: 'Yesenia Quispe', sub: 'Nieta del Prof. Víctor', c: '#7A4A2E' },
 };
 
 export const WSP = [
@@ -221,7 +221,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'r6', t: '17:20', ch: 'whatsapp', who: null, titulo: '¡Gané!', banner: 'assets/foto2/celebra-brazos.webp', lugar: 'Tu celular, mientras cierras la ventanilla', show: ['personas', 'cumplimiento', 'confianza'],
+    id: 'r6', t: '17:20', ch: 'whatsapp', who: 'edwin', titulo: '¡Gané!', banner: 'assets/foto2/celebra-brazos.webp', lugar: 'Tu celular, mientras cierras la ventanilla', show: ['personas', 'cumplimiento', 'confianza'],
     body: () => `<p>Edwin te escribe: «¡Señorita! ¡Gané! Mi mamá no lo cree. <mark class="clave">¿Qué tengo que hacer ahora?</mark>».</p><p>Te alegras de verdad. Y recuerdas que el lunes él vino de Quillabamba por un huaico.</p>`,
     type: 'compose', enviaA: 'edwin', para: 'Para: Edwin Huamaní · ganador del CAS 012-2026', boton: 'Enviar el WhatsApp',
     prompt: 'Arma tu respuesta eligiendo una frase de cada parte.',

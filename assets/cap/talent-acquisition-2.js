@@ -39,8 +39,8 @@ export const CHATS = {
   talent: { n: 'Talent · Código Andino', sub: 'Valeria, Rocío y tú', c: '#2F6B3F' },
   valeria: { n: 'Valeria Núñez', sub: 'Head of Talent', who: 'valeria-ta' },
   leonardo: { n: 'Leonardo Vega', sub: 'CTO', who: 'cto' },
-  renzo: { n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
-  rocio: { n: 'Rocío Paredes', sub: 'Analista de Compensaciones', c: '#C05621' },
+  renzo: { who: 'renzo', n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
+  rocio: { who: 'rocio', n: 'Rocío Paredes', sub: 'Analista de Compensaciones', c: '#C05621' },
 };
 
 export const WSP = [
@@ -99,7 +99,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'b2', t: '10:00', ch: 'presencial', who: null, titulo: 'Treinta minutos con Renzo', banner: 'assets/foto/mentora.webp', lugar: 'Cocina del piso 9', show: ['calidad', 'confianza'],
+    id: 'b2', t: '10:00', ch: 'presencial', who: 'renzo', titulo: 'Treinta minutos con Renzo', banner: 'assets/foto/mentora.webp', lugar: 'Cocina del piso 9', show: ['calidad', 'confianza'],
     body: () => `<p>Renzo Huanca llega con dos vasos de café de máquina y unas ojeras que hablan solas. Es de Huancayo, tiene 34 años y es tech lead de backend desde hace dos. Dibuja cajitas en una servilleta.</p><p>«Te explico en simple: el frontend es lo que ves; <mark class="clave">el backend es todo lo que pasa cuando aprietas “pagar”</mark>. ¿Qué quieres saber?»</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para Renzo.',
     opts: [
@@ -211,7 +211,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'b6', t: '17:50', ch: 'whatsapp', who: null, titulo: 'Gracias, Renzo', banner: 'assets/foto2/caminan.webp', show: ['confianza', 'personas'],
+    id: 'b6', t: '17:50', ch: 'whatsapp', who: 'renzo', titulo: 'Gracias, Renzo', banner: 'assets/foto2/caminan.webp', show: ['confianza', 'personas'],
     body: (n, F) => `<p>Antes de irte, le escribes a Renzo. ${F.has('titulo_obligatorio') ? 'Sabes que vio el requisito del título en el perfil.' : 'Su servilleta sigue pegada en tu monitor.'}</p><p>El jueves vas a necesitarlo para revisar la prueba técnica, <mark class="clave">esa que él mismo diseñó</mark>.</p>`,
     type: 'compose', enviaA: 'renzo', para: 'Para: Renzo Huanca · Tech Lead Backend', boton: 'Enviar el WhatsApp',
     prompt: 'Arma tu mensaje eligiendo una frase de cada parte.',

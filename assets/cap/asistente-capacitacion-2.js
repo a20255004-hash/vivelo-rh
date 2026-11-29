@@ -44,9 +44,9 @@ export const CHATS = {
   area: { n: 'Capacitación · Boticas del Norte', sub: 'Karen, Fiorella y tú', c: '#C05621' },
   karen: { n: 'Karen Vásquez', sub: 'Analista de Capacitación', who: 'karen' },
   jorge: { n: 'Q. F. Jorge Lázaro', sub: 'Facilitador', who: 'facilitador' },
-  fiorella: { n: 'Fiorella Paredes', sub: 'Sistemas · AulaNorte', c: '#2B6CB0' },
+  fiorella: { who: 'fiorella', n: 'Fiorella Paredes', sub: 'Sistemas · AulaNorte', c: '#2B6CB0' },
   grupo1: { n: 'Escuela de cajeros · Grupos 1 y 2', sub: '40 participantes', c: '#2F6B3F' },
-  yanet: { n: 'Yanet Chávez', sub: 'Participante · Grupo 1', c: '#B83280' },
+  yanet: { who: 'yanet', n: 'Yanet Chávez', sub: 'Participante · Grupo 1', c: '#B83280' },
 };
 
 export const WSP = [
@@ -128,7 +128,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'p3', t: '12:30', ch: 'documento', who: null, titulo: 'La guía de acceso', banner: 'assets/esc/escritorio.webp', show: ['cumplimiento', 'calidad', 'personas'],
+    id: 'p3', t: '12:30', ch: 'documento', who: 'fiorella', titulo: 'La guía de acceso', banner: 'assets/esc/escritorio.webp', show: ['cumplimiento', 'calidad', 'personas'],
     body: () => `<p>Fiorella te manda un borrador de «Guía de acceso a AulaNorte» para repartir hoy. Lo hizo rápido, entre otros cinco pedidos. <mark class="clave">Revísala antes de que llegue a 120 celulares</mark>.</p>`,
     type: 'flag', prompt: 'Marca las líneas que incumplen la ley o que conviene cambiar.',
     doc: { t: 'Guía de acceso a AulaNorte', sub: 'Borrador · Sistemas · Boticas del Norte' },
@@ -155,7 +155,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'p4', t: '14:10', ch: 'presencial', who: null, titulo: 'Kevin y los videos', banner: 'assets/foto2/mesa-mujeres.webp', lugar: 'Última fila del aula', show: ['personas', 'etica', 'cumplimiento'],
+    id: 'p4', t: '14:10', ch: 'presencial', who: 'kevin', titulo: 'Kevin y los videos', banner: 'assets/foto2/mesa-mujeres.webp', lugar: 'Última fila del aula', show: ['personas', 'etica', 'cumplimiento'],
     body: () => `<p>Kevin, 22 años, de Alto Trujillo, usa audífono y lee los labios. En la mañana se sentó adelante y siguió a Jorge sin problema. Ahora, en la prueba de AulaNorte, mira el video del módulo de caja con el volumen al máximo.</p><p>«Señorita, el video no tiene subtítulos y la voz suena como en lata. <mark class="clave">Mañana voy a estar solo con esto, ¿no?</mark>»</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -183,7 +183,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'p5', t: '16:20', ch: 'whatsapp', who: null, titulo: 'El pedido a Fiorella', banner: 'assets/foto2/callcenter.webp', show: ['calidad', 'confianza', 'tiempo'],
+    id: 'p5', t: '16:20', ch: 'whatsapp', who: 'fiorella', titulo: 'El pedido a Fiorella', banner: 'assets/foto2/callcenter.webp', show: ['calidad', 'confianza', 'tiempo'],
     body: (n, F) => `<p>Daniela, de Maracaibo, lleva tres años en Trujillo y fue cajera en su país. Su carné de extranjería tiene 9 dígitos y AulaNorte lo rechaza. Hay cuatro casos más.</p><p>Fiorella está tapada de pedidos. ${F.has('causas_claras') ? 'Tú ya tienes el patrón completo.' : 'Tú sabes que algo pasa con los carnés.'} <mark class="clave">Escríbele de modo que lo resuelva hoy</mark>.</p>`,
     type: 'compose', enviaA: 'fiorella', para: 'Para: Fiorella Paredes · Sistemas', boton: 'Enviar el WhatsApp',
     prompt: 'Arma tu mensaje eligiendo una frase de cada parte.',

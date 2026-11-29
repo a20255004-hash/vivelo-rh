@@ -40,8 +40,8 @@ export const CHATS = {
   grupo: { n: 'ORH · Equipo', sub: 'Gladys, Rubén y el equipo', c: '#2F6B3F' },
   gladys: { n: 'Gladys Huamán', sub: 'Especialista de la ORH · tu supervisora', who: 'gladys-orh' },
   ruben: { n: 'Rubén Ccahua', sub: 'Practicante', who: 'colega' },
-  jefa: { n: 'Lic. Norma Valer', sub: 'Jefa de la ORH', c: '#5B3A8C' },
-  yesenia: { n: 'Yesenia Quispe', sub: 'Nieta del Prof. Víctor', c: '#7A4A2E' },
+  jefa: { who: 'valer', n: 'Lic. Norma Valer', sub: 'Jefa de la ORH', c: '#5B3A8C' },
+  yesenia: { who: 'yesenia', n: 'Yesenia Quispe', sub: 'Nieta del Prof. Víctor', c: '#7A4A2E' },
 };
 
 export const WSP = [
@@ -134,7 +134,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'i3', t: '11:40', ch: 'presencial', who: null, titulo: '¿Cómo lo nombramos?', banner: 'assets/foto/reunion-jefa.webp', lugar: 'Oficina de la Lic. Valer', show: ['etica', 'confianza', 'calidad'],
+    id: 'i3', t: '11:40', ch: 'presencial', who: 'valer', titulo: '¿Cómo lo nombramos?', banner: 'assets/foto/reunion-jefa.webp', lugar: 'Oficina de la Lic. Valer', show: ['etica', 'confianza', 'calidad'],
     body: (n, F) => `<p>La Lic. Valer lee tu borrador con los lentes en la mano. ${F.has('edicion_silencio') ? 'Gladys encontró el historial en la copia original del viernes: la edición de la celda de Kevin no estaba en tu nota, pero ahora debe ir en el informe.' : 'Se detiene en el párrafo de la celda editada.'}</p><p>«Esto va a llegar a la Gerencia, y quizás a control. Si ponemos "asesor.gerencia" en el texto, es como señalar a alguien. <mark class="clave">¿Cómo lo nombramos?</mark>»</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -215,7 +215,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'i6', t: '16:40', ch: 'correo', who: null, titulo: 'Enviar el informe', banner: 'assets/esc/meta.webp', show: ['calidad', 'confianza', 'cumplimiento'],
+    id: 'i6', t: '16:40', ch: 'correo', who: 'valer', titulo: 'Enviar el informe', banner: 'assets/esc/meta.webp', show: ['calidad', 'confianza', 'cumplimiento'],
     mail: { from: 'Lic. Norma Valer · Jefa de la ORH', to: 'Practicante de la ORH', asunto: 'RE: Informe técnico' },
     body: () => `<p>Mándame el informe final con un resumen de tres líneas en el correo: <mark class="clave">lo voy a leer en el celular</mark> camino a la Gerencia.</p><p>Norma Valer</p>`,
     type: 'choice',

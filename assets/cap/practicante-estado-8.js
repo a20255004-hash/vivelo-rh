@@ -41,9 +41,9 @@ export const CHATS = {
   grupo: { n: 'ORH · Equipo', sub: 'Gladys, Rubén y el equipo', c: '#2F6B3F' },
   gladys: { n: 'Gladys Huamán', sub: 'Especialista de la ORH · tu supervisora', who: 'gladys-orh' },
   ruben: { n: 'Rubén Ccahua', sub: 'Practicante', who: 'colega' },
-  jefa: { n: 'Lic. Norma Valer', sub: 'Jefa de la ORH', c: '#5B3A8C' },
+  jefa: { who: 'valer', n: 'Lic. Norma Valer', sub: 'Jefa de la ORH', c: '#5B3A8C' },
   elvira: { n: 'Sra. Elvira Condori', sub: 'Ciudadana', who: 'ciudadano' },
-  lizbeth: { n: 'Lizbeth Condori', sub: 'Postulante del CAS 012-2026', c: '#B5562B' },
+  lizbeth: { who: 'lizbeth', n: 'Lizbeth Condori', sub: 'Postulante del CAS 012-2026', c: '#B5562B' },
 };
 
 export const WSP = [
@@ -152,7 +152,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'e4', t: '13:30', ch: 'whatsapp', who: null, titulo: '¿Solo el link?', banner: 'assets/foto/reunion-jefa.webp', lugar: 'Tu celular, en el almuerzo', show: ['etica', 'confianza', 'cumplimiento'],
+    id: 'e4', t: '13:30', ch: 'whatsapp', who: 'valer', titulo: '¿Solo el link?', banner: 'assets/foto/reunion-jefa.webp', lugar: 'Tu celular, en el almuerzo', show: ['etica', 'confianza', 'cumplimiento'],
     body: () => `<p>La Lic. Valer te escribe: «Sobre lo de la Sra. Condori: mandémosle el link del portal y listo. Ya todo está publicado. <mark class="clave">No le demos más papeles para que siga buscando</mark>».</p><p>Tiene algo de razón: casi todo está en el portal. Casi.</p>`,
     type: 'choice', dilema: true,
     choices: [

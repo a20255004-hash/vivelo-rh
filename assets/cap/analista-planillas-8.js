@@ -44,9 +44,9 @@ export const CHATS = {
   equipo: { n: 'Compensaciones Andes Log', sub: 'Patricia, Mili y tú', c: '#2F6B3F' },
   patricia: { n: 'Patricia Gómez', sub: 'Jefa de Compensaciones', who: 'patricia-g' },
   diego: { n: 'Diego Arana', sub: 'Consultor · Nómina360', who: 'consultor' },
-  mili: { n: 'Mili Sotelo', sub: 'Asistente de Planillas', c: '#C05621' },
+  mili: { who: 'mili', n: 'Mili Sotelo', sub: 'Asistente de Planillas', c: '#C05621' },
   marco: { n: 'Ing. Marco Paredes', sub: 'Gerente de Operaciones', c: '#2C7A7B' },
-  yesenia: { n: 'Yesenia Vargas', sub: 'Supervisora del turno noche', c: '#6B46C1' },
+  yesenia: { who: 'yesenia', n: 'Yesenia Vargas', sub: 'Supervisora del turno noche', c: '#6B46C1' },
 };
 
 export const WSP = [

@@ -45,9 +45,9 @@ export const CHATS = {
   valeria: { n: 'Valeria Núñez', sub: 'Head of Talent', who: 'valeria-ta' },
   leonardo: { n: 'Leonardo Vega', sub: 'CTO', who: 'cto' },
   camila: { n: 'Camila Torres', sub: 'Backend · candidata', who: 'dev' },
-  rocio: { n: 'Rocío Paredes', sub: 'Analista de Compensaciones', c: '#C05621' },
-  diego: { n: 'Diego Mamani', sub: 'Backend senior · candidato', c: '#6B3FA0' },
-  martin: { n: 'Martín Ccori', sub: 'Backend · candidato', c: '#2E7D6B' },
+  rocio: { who: 'rocio', n: 'Rocío Paredes', sub: 'Analista de Compensaciones', c: '#C05621' },
+  diego: { who: 'diego', n: 'Diego Mamani', sub: 'Backend senior · candidato', c: '#6B3FA0' },
+  martin: { who: 'martin', n: 'Martín Ccori', sub: 'Backend · candidato', c: '#2E7D6B' },
 };
 
 export const WSP = [
@@ -77,7 +77,7 @@ const LEY = 'ley', POL = 'politica', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'e1', t: '08:50', ch: 'presencial', who: null, titulo: 'La banda nueva', banner: 'assets/esc/planilla.webp', lugar: 'Escritorio de Rocío · piso 9', show: ['calidad', 'tiempo'],
+    id: 'e1', t: '08:50', ch: 'presencial', who: 'rocio', titulo: 'La banda nueva', banner: 'assets/esc/planilla.webp', lugar: 'Escritorio de Rocío · piso 9', show: ['calidad', 'tiempo'],
     body: (n, F) => `<p>Rocío Paredes tiene 52 años, veinte en compensaciones y una taza que dice «No es personal, es la banda». Extiende la hoja sobre tu escritorio. ${F.has('plazo_honesto') ? '«Esto salió porque alguien le dijo la verdad al comité.»' : '«La aprobaron ayer, a la carrera.»'}</p><p>«Antes de que llame tu candidato, <mark class="clave">pregúntame lo que necesites</mark>. Después no me vas a encontrar.»</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para Rocío.',
     opts: [
@@ -98,7 +98,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'e2', t: '09:10', ch: 'llamada', who: null, titulo: 'Diego y los dólares', banner: 'assets/foto/llamada.webp', lugar: 'Cabina de llamadas del piso 9', show: ['confianza', 'calidad', 'tiempo'],
+    id: 'e2', t: '09:10', ch: 'llamada', who: 'diego', titulo: 'Diego y los dólares', banner: 'assets/foto/llamada.webp', lugar: 'Cabina de llamadas del piso 9', show: ['confianza', 'calidad', 'tiempo'],
     body: (n, F) => `<p>Diego habla rápido, como quien ya decidió que esta llamada será corta. ${F.has('inmail_personal') ? 'Pero te tiene confianza: tu primer mensaje fue el único que leyó entero esa semana.' : 'No te conoce mucho todavía.'}</p><p>«Te soy directo: <mark class="clave">una empresa de Miami me ofrece 4,200 dólares al mes, remoto, como contratista</mark>. Si no se acercan, no tiene sentido seguir.»</p>`,
     type: 'calls',
     calls: [['Diego Mamani', 'Backend senior · oferta en dólares', 'Me encanta su proyecto, en serio. Pero tengo una hija de dos años y un departamento en Surco que pagar.'], ['Rocío Paredes', 'Compensaciones · en el chat', 'Fuera de banda no llegamos esta semana. Hasta el tope, con firma de Valeria, sí.'], ['Valeria Núñez', 'Head of Talent · por teléfono', 'Si vale la pena, firmo el tope. Pero no prometas nada que no esté en la banda.']],

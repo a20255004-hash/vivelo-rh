@@ -45,8 +45,8 @@ export const CHATS = {
   gonzalo: { n: 'Gonzalo Ferreyra', sub: 'Gerente de Siniestros', who: 'gerente' },
   lucia: { n: 'Lucía Ramos', sub: 'Analista de Siniestros', who: 'colaboradora' },
   hernan: { n: 'Hernán Díaz', sub: 'Supervisor de Siniestros', who: 'supervisor' },
-  carmen: { n: 'Carmen Villavicencio', sub: 'Responsable del canal de hostigamiento', c: '#8A3B2E' },
-  renzo: { n: 'Renzo Quispe', sub: 'Practicante de Psicología', c: '#7A4E9C' },
+  carmen: { who: 'carmen', n: 'Carmen Villavicencio', sub: 'Responsable del canal de hostigamiento', c: '#8A3B2E' },
+  renzo: { who: 'renzo', n: 'Renzo Quispe', sub: 'Practicante de Psicología', c: '#7A4E9C' },
 };
 
 export const WSP = [
@@ -75,7 +75,7 @@ const LEY = 'ley', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'n1', t: '08:10', ch: 'presencial', who: null, titulo: 'Las medidas', banner: 'assets/foto/acuerdo.webp', lugar: 'Oficina de la Dra. Villavicencio, piso 10', show: ['cumplimiento', 'personas', 'etica'],
+    id: 'n1', t: '08:10', ch: 'presencial', who: 'carmen', titulo: 'Las medidas', banner: 'assets/foto/acuerdo.webp', lugar: 'Oficina de la Dra. Villavicencio, piso 10', show: ['cumplimiento', 'personas', 'etica'],
     body: (n, F) => `<p>La Dra. Villavicencio lee tu hoja de hechos con un lápiz en la mano. ${F.has('caso_en_canal') ? '«Llegó el viernes; el plazo corre desde entonces. Hoy tiene que quedar la medida.»' : '«Llegó tarde. Hoy no se nos puede pasar.»'} ${F.has('hernan_sospecha') ? '«Y si Hernán ya preguntó por Lucía, hay que pensar también en ella.»' : ''}</p><p>«Ayúdame a pensar. <mark class="clave">¿Qué protege a Daniela sin castigarla a ella?</mark>»</p>`,
     type: 'builder', prompt: 'Elige las piezas de cada bloque de medidas.', boton: 'Proponer las medidas',
     bloques: [
@@ -113,7 +113,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'n2', t: '09:40', ch: 'documento', who: null, titulo: 'El resumen para Gonzalo', banner: 'assets/foto/revisa.webp', lugar: 'Tu escritorio', show: ['cumplimiento', 'calidad', 'etica'],
+    id: 'n2', t: '09:40', ch: 'documento', who: 'renzo', titulo: 'El resumen para Gonzalo', banner: 'assets/foto/revisa.webp', lugar: 'Tu escritorio', show: ['cumplimiento', 'calidad', 'etica'],
     body: () => `<p>Renzo te dejó el resumen del focus group impreso, con un post-it: «¿Le falta algo?». Esta tarde lo verá Gonzalo. Lo lees con otros ojos: <mark class="clave">ahora sabes cosas que Renzo no sabe</mark>, y nada de eso puede asomar aquí.</p>`,
     type: 'flag', prompt: 'Marca lo que no puede ir en el resumen de clima.',
     doc: { t: 'Resumen del focus group · Siniestros', sub: 'Para la Gerencia de Siniestros · versión 2' },

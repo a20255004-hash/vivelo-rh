@@ -37,7 +37,7 @@ export const CHATS = {
   milena: { n: 'Milena Cáceres', sub: 'Analista de Selección', who: 'milena' },
   sor: { n: 'Sor Elena Paz', sub: 'Jefa de Enfermería', who: 'sor' },
   sup: { n: 'Supervisoras de piso', sub: 'Grupo de Enfermería', c: '#7CC6EA' },
-  linares: { n: 'Dr. Fernando Linares', sub: 'Gerente de Operaciones', c: '#8C5A3C' },
+  linares: { who: 'linares', n: 'Dr. Fernando Linares', sub: 'Gerente de Operaciones', c: '#8C5A3C' },
 };
 
 export const WSP = [
@@ -101,7 +101,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'b2', t: '09:45', ch: 'correo', who: null, titulo: '«Preferentemente mujeres»', banner: 'assets/foto/reunion-jefa.webp', show: ['cumplimiento', 'confianza', 'etica'],
+    id: 'b2', t: '09:45', ch: 'correo', who: 'linares', titulo: '«Preferentemente mujeres»', banner: 'assets/foto/reunion-jefa.webp', show: ['cumplimiento', 'confianza', 'etica'],
     mail: { from: 'Dr. Fernando Linares', to: 'Selección', asunto: 'Aviso técnicas' },
     body: () => `<p>El gerente de Operaciones pide que el aviso diga <mark class="clave">«preferentemente mujeres»</mark>. Milena está en reunión. El aviso tiene que salir antes de las 11.</p><p>Linares no es un villano: el año pasado una paciente de 80 años se quejó porque la bañó un técnico. Pero en el piso también hay pacientes varones, y técnicos muy buenos.</p>`,
     type: 'choice', dilema: true,

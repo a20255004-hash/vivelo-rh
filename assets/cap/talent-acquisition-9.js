@@ -43,9 +43,9 @@ export const CHATS = {
   valeria: { n: 'Valeria Núñez', sub: 'Head of Talent', who: 'valeria-ta' },
   leonardo: { n: 'Leonardo Vega', sub: 'CTO', who: 'cto' },
   camila: { n: 'Camila Torres', sub: 'Backend · candidata', who: 'dev' },
-  renzo: { n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
+  renzo: { who: 'renzo', n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
   ximena: { n: 'Ximena Flores', sub: 'Mobile · finalista en reserva', c: '#5E8E3B' },
-  martin: { n: 'Martín Ccori', sub: 'Backend · finalista', c: '#2E7D6B' },
+  martin: { who: 'martin', n: 'Martín Ccori', sub: 'Backend · finalista', c: '#2E7D6B' },
 };
 
 export const WSP = [
@@ -225,7 +225,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'i6', t: '17:05', ch: 'presencial', who: null, titulo: 'El comité', banner: 'assets/3d/scenes/corporativo.webp', lugar: 'Sala de directorio · piso 12', show: ['confianza', 'etica', 'calidad'],
+    id: 'i6', t: '17:05', ch: 'presencial', who: 'monica', titulo: 'El comité', banner: 'assets/3d/scenes/corporativo.webp', lugar: 'Sala de directorio · piso 12', show: ['confianza', 'etica', 'calidad'],
     body: (n, F) => `<p>La sala del piso 12 tiene vista al Golf y aire acondicionado demasiado frío. Mónica Arévalo, 58 años, ingeniera de sistemas, te mira por encima de los lentes. ${F.has('plazo_optimista') ? '«El lunes de la semana pasada nos dijeron que llegábamos a 12. ¿Llegamos?»' : '«Valeria me dijo que la semana pasada nos advirtieron que esto era de alto riesgo. ¿Cómo vamos?»'}</p><p>Leonardo está a su derecha. Valeria, a tu lado. <mark class="clave">Te toca</mark>.</p>`,
     type: 'choice',
     choices: [

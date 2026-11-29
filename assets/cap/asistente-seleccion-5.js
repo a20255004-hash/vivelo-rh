@@ -39,8 +39,8 @@ export const FUTURO = {
 export const CHATS = {
   milena: { n: 'Milena Cáceres', sub: 'Analista de Selección', who: 'milena' },
   sor: { n: 'Sor Elena Paz', sub: 'Jefa de Enfermería', who: 'sor' },
-  psico: { n: 'Karen Valdivia', sub: 'Psicomet Sur · evaluaciones', c: '#9B6FB0' },
-  yesenia: { n: 'Yesenia Apaza', sub: 'Postulante', c: '#3C8D7A' },
+  psico: { who: 'psico', n: 'Karen Valdivia', sub: 'Psicomet Sur · evaluaciones', c: '#9B6FB0' },
+  yesenia: { who: 'yesenia', n: 'Yesenia Apaza', sub: 'Postulante', c: '#3C8D7A' },
   angel: { n: 'Ángel Mamani', sub: 'Postulante', who: 'angel' },
 };
 
@@ -68,7 +68,7 @@ const LEY = 'ley', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'e1', t: '07:30', ch: 'documento', who: null, titulo: 'La batería de siempre', banner: 'assets/foto/mesa-papeles.webp', lugar: 'Auditorio, primera fila', show: ['cumplimiento', 'etica', 'calidad'],
+    id: 'e1', t: '07:30', ch: 'documento', who: 'psico', titulo: 'La batería de siempre', banner: 'assets/foto/mesa-papeles.webp', lugar: 'Auditorio, primera fila', show: ['cumplimiento', 'etica', 'calidad'],
     body: () => `<p>Karen te pasa la batería impresa mientras su asistente reparte lapiceros. Tienes media hora antes de que empiecen. Milena viene atrapada en el tráfico.</p><p><mark class="clave">Marca lo que tiene que salir</mark> antes de las 8.</p>`,
     type: 'flag', prompt: 'Marca las preguntas que discriminan o que no miden el trabajo.',
     doc: { t: 'Batería de evaluación · Técnico(a) de enfermería', sub: 'Psicomet Sur · versión 2021' },
@@ -93,7 +93,7 @@ export const ESCENAS = [
     mirada: { ve: 'Las pruebas viejas se copian de empresa en empresa sin que nadie las lea. La asistente que las lee antes protege a 40 postulantes y a la clínica en media hora.', visual: { tipo: 'balanza', a: { t: 'Fuera', items: ['¿Planea tener hijos?', '¿Qué religión practica?', '¿Enfermedades crónicas?'] }, b: { t: 'Se queda', items: ['Paciente con presión baja', 'Error de medicamento de una compañera'] } } },
   },
   {
-    id: 'e2', t: '08:10', ch: 'presencial', who: null, titulo: 'Yesenia', banner: 'assets/foto2/presentacion.webp', lugar: 'Auditorio, fila del medio', show: ['personas', 'cumplimiento', 'etica'],
+    id: 'e2', t: '08:10', ch: 'presencial', who: 'yesenia', titulo: 'Yesenia', banner: 'assets/foto2/presentacion.webp', lugar: 'Auditorio, fila del medio', show: ['personas', 'cumplimiento', 'etica'],
     body: (n, F) => `<p>Yesenia Apaza, 27 años, de Chivay, se sienta en la tercera fila. Lleva audífonos en ambos oídos. ${F.has('confirmadas') ? 'Karen ya tiene sus instrucciones impresas.' : 'Nadie sabe todavía que tiene hipoacusia.'}</p><p>La asistente de Psicomet empieza a dar las instrucciones de espaldas, escribiendo en la pizarra. <mark class="clave">Yesenia te mira</mark>.</p>`,
     type: 'choice', dilema: true,
     choices: [

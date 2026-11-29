@@ -43,9 +43,9 @@ export const CHATS = {
   equipo: { n: 'Compensaciones Andes Log', sub: 'Patricia, Mili y tú', c: '#2F6B3F' },
   patricia: { n: 'Patricia Gómez', sub: 'Jefa de Compensaciones', who: 'patricia-g' },
   rosa: { n: 'Rosa Chumpitaz', sub: 'Jefa de Tesorería', who: 'tesoreria' },
-  mili: { n: 'Mili Sotelo', sub: 'Asistente de Planillas', c: '#C05621' },
-  alvaro: { n: 'Álvaro Benavides', sub: 'Gerente de Administración y Finanzas', c: '#1A365D' },
-  teodoro: { n: 'Teodoro Quispe', sub: 'Secretario general del sindicato', c: '#975A16' },
+  mili: { who: 'mili', n: 'Mili Sotelo', sub: 'Asistente de Planillas', c: '#C05621' },
+  alvaro: { who: 'alvaro', n: 'Álvaro Benavides', sub: 'Gerente de Administración y Finanzas', c: '#1A365D' },
+  teodoro: { who: 'teodoro', n: 'Teodoro Quispe', sub: 'Secretario general del sindicato', c: '#975A16' },
 };
 
 export const WSP = [
@@ -178,7 +178,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 't5', t: '14:45', ch: 'whatsapp', who: null, titulo: 'Thiago tiene fiebre', banner: 'assets/esc/dudas.webp', show: ['personas', 'tiempo', 'calidad'],
+    id: 't5', t: '14:45', ch: 'whatsapp', who: 'mili', titulo: 'Thiago tiene fiebre', banner: 'assets/esc/dudas.webp', show: ['personas', 'tiempo', 'calidad'],
     body: () => `<p>Mili te escribe desde el baño, con la voz quebrada en el audio: la guardería llamó, su hijo Thiago, de dos años, tiene 39 de fiebre. Su mamá trabaja hasta las ocho y el papá está en Arequipa. <mark class="clave">Mañana es el cierre.</mark></p>`,
     type: 'choice', cotidiano: true,
     choices: [

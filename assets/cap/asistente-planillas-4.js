@@ -43,7 +43,7 @@ export const CHATS = {
   hugo: { n: 'Hugo Salazar', sub: 'Analista de Planillas', who: 'hugo' },
   gaby: { n: 'Gaby Ríos', sub: 'Administradora · local San Miguel', who: 'gaby' },
   wilder: { n: 'Wilder Pinto', sub: 'Cocinero · local Barranco', who: 'wilder' },
-  yesenia: { n: 'Yesenia Huamán', sub: 'Moza · local San Miguel', c: '#B83280' },
+  yesenia: { who: 'yesenia', n: 'Yesenia Huamán', sub: 'Moza · local San Miguel', c: '#B83280' },
   admins: { n: 'Administradores Sabor del Perú', sub: '14 locales', c: '#C05621' },
 };
 
@@ -73,7 +73,7 @@ const LEY = 'ley', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'd1', t: '08:20', ch: 'presencial', who: null, titulo: 'Yesenia, en recepción', banner: 'assets/foto/entrevista.webp', lugar: 'Recepción de la oficina central', show: ['personas', 'confianza'],
+    id: 'd1', t: '08:20', ch: 'presencial', who: 'yesenia', titulo: 'Yesenia, en recepción', banner: 'assets/foto/entrevista.webp', lugar: 'Recepción de la oficina central', show: ['personas', 'confianza'],
     body: () => `<p>Yesenia Huamán tiene unos treinta años, el uniforme doblado en una bolsa y una boleta subrayada con lapicero rojo. Es de Huancavelica, lleva cuatro años en San Miguel y volvió a trabajar en octubre, después de su licencia por maternidad y sus vacaciones.</p><p>«Disculpe que venga así, señorita. Es que <mark class="clave">me están descontando y no sé por qué</mark>. Con mi bebé, cada sol cuenta.»</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para entender qué pasó.',
     opts: [
@@ -209,7 +209,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'd6', t: '16:30', ch: 'correo', who: null, titulo: 'La pregunta de Fiorella', banner: 'assets/foto2/pasillo.webp', show: ['cumplimiento', 'personas'],
+    id: 'd6', t: '16:30', ch: 'correo', who: 'fiorella', titulo: 'La pregunta de Fiorella', banner: 'assets/foto2/pasillo.webp', show: ['cumplimiento', 'personas'],
     mail: { from: 'Fiorella Ugarte', to: 'Planillas', asunto: 'Liquidaciones Miraflores' },
     body: () => `<p>Mañana es el último día de 18 personas por el cierre del local. Operaciones dice que podríamos depositarles la liquidación el jueves, con la gratificación, para hacer un solo pago. <mark class="clave">¿Se puede?</mark> Necesito decirles algo hoy.</p><p>Fiorella</p>`,
     type: 'choice',

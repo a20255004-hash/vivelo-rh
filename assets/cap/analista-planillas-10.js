@@ -41,10 +41,10 @@ export const CHATS = {
   patricia: { n: 'Patricia Gómez', sub: 'Jefa de Compensaciones', who: 'patricia-g' },
   rosa: { n: 'Rosa Chumpitaz', sub: 'Jefa de Tesorería', who: 'tesoreria' },
   diego: { n: 'Diego Arana', sub: 'Consultor · Nómina360', who: 'consultor' },
-  renzo: { n: 'Renzo Farfán', sub: 'Montacarguista · turno noche', c: '#2B6CB0' },
-  oriana: { n: 'Oriana Mendoza', sub: 'Operaria de picking', c: '#B83280' },
-  teodoro: { n: 'Teodoro Quispe', sub: 'Secretario general del sindicato', c: '#975A16' },
-  legal: { n: 'Legal · Andes Logística', sub: 'Abogada Carmen Ñahui', c: '#4A5568' },
+  renzo: { who: 'renzo', n: 'Renzo Farfán', sub: 'Montacarguista · turno noche', c: '#2B6CB0' },
+  oriana: { who: 'oriana', n: 'Oriana Mendoza', sub: 'Operaria de picking', c: '#B83280' },
+  teodoro: { who: 'teodoro', n: 'Teodoro Quispe', sub: 'Secretario general del sindicato', c: '#975A16' },
+  legal: { who: 'carmen', n: 'Legal · Andes Logística', sub: 'Abogada Carmen Ñahui', c: '#4A5568' },
 };
 
 export const WSP = [
@@ -94,7 +94,7 @@ export const ESCENAS = [
     mirada: { ve: 'El día del primer pago con un sistema nuevo, los reclamos son información valiosa. Registrarlos separa las dudas normales de los errores que revelan una fórmula mal configurada.' },
   },
   {
-    id: 'z2', t: '08:50', ch: 'documento', who: null, titulo: 'La boleta de Renzo', banner: 'assets/esc/lupa.webp', show: ['calidad', 'cumplimiento', 'personas'],
+    id: 'z2', t: '08:50', ch: 'documento', who: 'renzo', titulo: 'La boleta de Renzo', banner: 'assets/esc/lupa.webp', show: ['calidad', 'cumplimiento', 'personas'],
     body: () => `<p>Renzo Farfán es montacarguista del turno noche desde hace seis años. Es sordo; en el almacén se comunica con señas con su equipo y con mensajes escritos con los demás. Te manda una foto de su boleta. <mark class="clave">Algo de aquí está mal.</mark></p>`,
     type: 'flag', prompt: 'Marca las líneas de la boleta que están mal.',
     doc: { t: 'Boleta de pago · noviembre', sub: 'Renzo Farfán · montacarguista · turno noche · Nómina360' },
@@ -120,7 +120,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'z3', t: '10:30', ch: 'whatsapp', who: null, titulo: 'Responderle a Renzo', banner: 'assets/foto/oficina-abierta.webp', show: ['personas', 'confianza'],
+    id: 'z3', t: '10:30', ch: 'whatsapp', who: 'renzo', titulo: 'Responderle a Renzo', banner: 'assets/foto/oficina-abierta.webp', show: ['personas', 'confianza'],
     body: (n, F) => `<p>${F.has('error_he') ? 'Renzo tenía razón.' : 'Revisas otra vez y ves lo de la tercera hora.'} Le respondes por WhatsApp. Escribe un español claro y directo; las frases largas y técnicas le cuestan, como a cualquiera. <mark class="clave">Que se entienda a la primera.</mark></p>`,
     type: 'compose', enviaA: 'renzo', para: 'Para: Renzo Farfán · Montacarguista', boton: 'Enviar el WhatsApp',
     prompt: 'Arma tu mensaje eligiendo una frase de cada parte.',
@@ -152,7 +152,7 @@ export const ESCENAS = [
     mirada: { ve: 'Atender bien a una persona con discapacidad muchas veces es tan simple como responder por el canal que usa, con frases claras. Esa misma claridad le sirve a cualquier trabajador que lee su boleta.' },
   },
   {
-    id: 'z4', t: '13:20', ch: 'documento', who: null, titulo: 'La carpeta del lunes', banner: 'assets/foto/mesa-papeles.webp', lugar: 'Sala de vidrio, con Carmen', show: ['cumplimiento', 'calidad', 'tiempo'],
+    id: 'z4', t: '13:20', ch: 'documento', who: 'carmen', titulo: 'La carpeta del lunes', banner: 'assets/foto/mesa-papeles.webp', lugar: 'Sala de vidrio, con Carmen', show: ['cumplimiento', 'calidad', 'tiempo'],
     body: (n, F) => `<p>Carmen llega con empanadas de la panadería de la esquina. El lunes a las nueve es la comparecencia. ${F.has('reintegros_en_marcha') ? 'Tienes las constancias de ayer.' : 'Los reintegros todavía no salieron.'} En la carpeta caben <mark class="clave">tres anexos</mark> además del expediente.</p>`,
     type: 'pick', n: 3, prompt: 'Elige los tres anexos que llevarás el lunes.', boton: 'Armar la carpeta', resumen: 'Llevarás',
     cols: ['Anexo', 'Qué demuestra'],

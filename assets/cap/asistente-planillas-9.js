@@ -48,8 +48,8 @@ export const CHATS = {
   wilder: { n: 'Wilder Pinto', sub: 'Cocinero · local Barranco', who: 'wilder' },
   ines: { n: 'Inés Quiroz', sub: 'Contadora general', who: 'contadora' },
   admins: { n: 'Administradores Sabor del Perú', sub: '14 locales', c: '#C05621' },
-  yesenia: { n: 'Yesenia Huamán', sub: 'Moza · local San Miguel', c: '#B83280' },
-  nelly: { n: 'Nelly Ccahuana', sub: 'Ex lavaplatos · local Miraflores', c: '#975A16' },
+  yesenia: { who: 'yesenia', n: 'Yesenia Huamán', sub: 'Moza · local San Miguel', c: '#B83280' },
+  nelly: { who: 'nelly', n: 'Nelly Ccahuana', sub: 'Ex lavaplatos · local Miraflores', c: '#975A16' },
 };
 
 export const WSP = [

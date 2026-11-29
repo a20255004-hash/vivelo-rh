@@ -49,7 +49,7 @@ export const CHATS = {
   jorge: { n: 'Q. F. Jorge Lázaro', sub: 'Facilitador', who: 'facilitador' },
   grupo1: { n: 'Escuela de cajeros · Grupos 1 y 2', sub: '40 participantes', c: '#2F6B3F' },
   grupo3: { n: 'Escuela de cajeros · Grupos 3 y 4', sub: '40 participantes', c: '#2C7A7B' },
-  yanet: { n: 'Yanet Chávez', sub: 'Participante · Grupo 1', c: '#B83280' },
+  yanet: { who: 'yanet', n: 'Yanet Chávez', sub: 'Participante · Grupo 1', c: '#B83280' },
 };
 
 export const WSP = [

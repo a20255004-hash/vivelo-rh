@@ -45,9 +45,9 @@ export const CHATS = {
   valeria: { n: 'Valeria Núñez', sub: 'Head of Talent', who: 'valeria-ta' },
   leonardo: { n: 'Leonardo Vega', sub: 'CTO', who: 'cto' },
   camila: { n: 'Camila Torres', sub: 'Backend · candidata', who: 'dev' },
-  renzo: { n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
-  diego: { n: 'Diego Mamani', sub: 'Backend senior · candidato', c: '#6B3FA0' },
-  joaquin: { n: 'Joaquín Bedoya', sub: 'Marketing', c: '#B8860B' },
+  renzo: { who: 'renzo', n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
+  diego: { who: 'diego', n: 'Diego Mamani', sub: 'Backend senior · candidato', c: '#6B3FA0' },
+  joaquin: { who: 'joaquin', n: 'Joaquín Bedoya', sub: 'Marketing', c: '#B8860B' },
 };
 
 export const WSP = [
@@ -103,7 +103,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'g2', t: '10:05', ch: 'llamada', who: null, titulo: 'La idea de Joaquín', banner: 'assets/foto2/callcenter.webp', show: ['etica', 'confianza'],
+    id: 'g2', t: '10:05', ch: 'llamada', who: 'joaquin', titulo: 'La idea de Joaquín', banner: 'assets/foto2/callcenter.webp', show: ['etica', 'confianza'],
     body: () => `<p>Joaquín Bedoya, de Marketing, llama entusiasmado. Tiene 27 años, mil ideas por minuto y buena intención.</p><p>«Fácil: les pedimos a 30 personas del equipo que publiquen reseñas de cinco estrellas esta semana. <mark class="clave">Voluntario, ah, pero con un vale de consumo</mark> para quien lo haga. En una semana estamos en 4,5.»</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -251,7 +251,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'g7', t: '17:20', ch: 'llamada', who: null, titulo: 'La decisión de Diego', banner: 'assets/foto2/caminan.webp', show: ['confianza', 'personas'],
+    id: 'g7', t: '17:20', ch: 'llamada', who: 'diego', titulo: 'La decisión de Diego', banner: 'assets/foto2/caminan.webp', show: ['confianza', 'personas'],
     body: (n, F) => `<p>Diego te llama, como prometió. ${F.has('diego_paquete') ? '«Lo conversamos con mi esposa. Lo de EsSalud para mi hija y los beneficios pesaron más que los dólares. Acepto.»' : F.has('diego_promesa') ? '«Me dijiste que iban a igualar los dólares. Rocío me mandó la oferta y es el tope de la banda, no los dólares. ¿Qué pasó?»' : '«Te soy sincero: el ultimátum me incomodó. Firmé con Miami ayer.»'}</p><p><mark class="clave">Le respondes</mark>.</p>`,
     type: 'choice', cotidiano: true,
     choices: [

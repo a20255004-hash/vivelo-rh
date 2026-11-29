@@ -52,7 +52,7 @@ export const CHATS = {
   gabriela: { n: 'Gabriela Ruiz', sub: 'Frontend · aceptó', c: '#8E3B5E' },
   jhon: { n: 'Jhon Paucar', sub: 'Mobile · aceptó', c: '#3B6E8E' },
   ximena: { n: 'Ximena Flores', sub: 'Mobile · segunda finalista', c: '#5E8E3B' },
-  renzo: { n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
+  renzo: { who: 'renzo', n: 'Renzo Huanca', sub: 'Tech Lead Backend', c: '#0F2A3D' },
 };
 
 export const WSP = [

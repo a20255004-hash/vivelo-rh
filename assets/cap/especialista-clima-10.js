@@ -43,7 +43,7 @@ export const CHATS = {
   gonzalo: { n: 'Gonzalo Ferreyra', sub: 'Gerente de Siniestros', who: 'gerente' },
   lucia: { n: 'Lucía Ramos', sub: 'Analista de Siniestros', who: 'colaboradora' },
   comunicados: { n: 'Siniestros · Comunicados', sub: 'Grupo oficial del área (120)', c: '#1F4E79' },
-  renzo: { n: 'Renzo Quispe', sub: 'Practicante de Psicología', c: '#7A4E9C' },
+  renzo: { who: 'renzo', n: 'Renzo Quispe', sub: 'Practicante de Psicología', c: '#7A4E9C' },
 };
 
 export const WSP = [
@@ -168,7 +168,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'z4', t: '14:40', ch: 'correo', who: null, titulo: 'El ranking', banner: 'assets/foto2/tension.webp', show: ['etica', 'confianza', 'cumplimiento'],
+    id: 'z4', t: '14:40', ch: 'correo', who: 'olivera', titulo: 'El ranking', banner: 'assets/foto2/tension.webp', show: ['etica', 'confianza', 'cumplimiento'],
     mail: { from: 'Patricia Olivera · Gerencia General', to: 'Sofía Ledesma; Analista de Clima y Cultura', asunto: 'Siguiente paso: ranking de clima' },
     body: () => `<p>Felicitaciones por el plan de Siniestros. Desde el próximo año publicaremos un ranking de clima de las 12 gerencias en la intranet, y <mark class="clave">el 20 % del bono de cada gerente dependerá de su puntaje</mark>.</p><p>El lunes a las 9 me presentan cómo lo implementamos.</p><p>Patricia Olivera</p>`,
     type: 'choice', dilema: true,

@@ -43,7 +43,7 @@ export const CHATS = {
   sofia: { n: 'Sofía Ledesma', sub: 'Jefa de Cultura', who: 'sofia' },
   gonzalo: { n: 'Gonzalo Ferreyra', sub: 'Gerente de Siniestros', who: 'gerente' },
   lucia: { n: 'Lucía Ramos', sub: 'Analista de Siniestros', who: 'colaboradora' },
-  renzo: { n: 'Renzo Quispe', sub: 'Practicante de Psicología', c: '#7A4E9C' },
+  renzo: { who: 'renzo', n: 'Renzo Quispe', sub: 'Practicante de Psicología', c: '#7A4E9C' },
 };
 
 export const WSP = [
@@ -100,7 +100,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'k2', t: '10:50', ch: 'presencial', who: null, titulo: 'La idea de Renzo', banner: 'assets/foto2/celebra-laptop.webp', lugar: 'La mesa de Cultura', show: ['cumplimiento', 'tiempo', 'etica'],
+    id: 'k2', t: '10:50', ch: 'presencial', who: 'renzo', titulo: 'La idea de Renzo', banner: 'assets/foto2/celebra-laptop.webp', lugar: 'La mesa de Cultura', show: ['cumplimiento', 'tiempo', 'etica'],
     body: () => `<p>Renzo se acerca con su laptop personal y los ojos brillantes. «Encontré una página gratis que clasifica textos con inteligencia artificial. <mark class="clave">Subimos los 214 comentarios y en cinco minutos tenemos los temas</mark>. ¿Le damos?»</p><p>Son casi las once y todavía no almuerzas.</p>`,
     type: 'choice', cotidiano: true,
     choices: [
