@@ -38,7 +38,7 @@ export const FUTURO = {
 export const CHATS = {
   grupo: { n: 'ORH Municipalidad', sub: 'Marisol y el equipo', c: '#2F6B3F' },
   marisol: { n: 'Marisol Chávez', sub: 'Jefa de la ORH', who: 'marisol' },
-  liliana: { n: 'Liliana Sánchez', sub: 'Jefa de Planeamiento y Presupuesto', c: '#7A3E9D' },
+  liliana: { who: 'liliana', n: 'Liliana Sánchez', sub: 'Jefa de Planeamiento y Presupuesto', c: '#7A3E9D' },
   regidor: { n: 'Regidor Manuel Tello', sub: 'Regidor municipal', who: 'regidor' },
   eder: { n: 'Eder Rojas', sub: 'Postulante', who: 'eder' },
 };

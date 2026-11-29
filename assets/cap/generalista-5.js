@@ -50,7 +50,7 @@ export const CHATS = {
   chef: { n: 'Chef Rolando Huamán', sub: 'Jefe de cocina', who: 'chef' },
   wendy: { n: 'Wendy Condori', sub: 'Recepcionista bilingüe', who: 'wendy' },
   contador: { n: 'CPC Iván Mendoza', sub: 'Contador externo', who: 'contador' },
-  yaneth: { n: 'Yaneth Huallpa', sub: 'Recepcionista nocturna', c: '#6B5BA8' },
+  yaneth: { who: 'yaneth', n: 'Yaneth Huallpa', sub: 'Recepcionista nocturna', c: '#6B5BA8' },
   teofilo: { n: 'Teófilo Ayma', sub: 'Auditor nocturno · 9 años en el hotel', c: '#4B6B2E' },
 };
 

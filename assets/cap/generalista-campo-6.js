@@ -40,7 +40,7 @@ export const CHATS = {
   percy: { n: 'Percy Huillca', sub: 'Superintendente de RR.HH.', who: 'percy' },
   presidenta: { n: 'Doña Juana Huamán', sub: 'Presidenta de la comunidad', who: 'presidenta' },
   contratista: { n: 'Ing. Mario Salas', sub: 'Administrador de Movitierra', who: 'contratista' },
-  delegado: { n: 'Wilber Mamani', sub: 'Delegado de los operadores de mina', c: '#2F6B3F' },
+  delegado: { who: 'delegado', n: 'Wilber Mamani', sub: 'Delegado de los operadores de mina', c: '#2F6B3F' },
   yuri: { n: 'Yuri Ccorahua', sub: 'Operador de volquete', who: 'yuri' },
   lima: { n: 'Carla Rentería', sub: 'Comunicaciones Corporativas · Lima', c: '#4A5A8A' },
 };

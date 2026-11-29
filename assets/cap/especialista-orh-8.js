@@ -133,7 +133,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'h3', t: '11:40', ch: 'presencial', who: null, titulo: 'El gerente municipal', banner: 'assets/3d/scenes/municipalidad.webp', lugar: 'Gerencia Municipal', show: ['etica', 'cumplimiento', 'confianza'],
+    id: 'h3', t: '11:40', ch: 'presencial', who: 'zegarra', titulo: 'El gerente municipal', banner: 'assets/3d/scenes/municipalidad.webp', lugar: 'Gerencia Municipal', show: ['etica', 'cumplimiento', 'confianza'],
     body: () => `<p>El licenciado Zegarra te hace pasar con Marisol. Tiene la carta en la mano, subrayada con lapicero rojo. «Wílder trabaja bien. Tiene dos hijos. Ya firmó hace meses. Y la señora Cueva ni siquiera ha reclamado.»</p><p>«Díganme qué recomienda la ORH. <mark class="clave">Lo que ustedes digan, yo lo sostengo ante el alcalde</mark>.»</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -160,7 +160,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'h4', t: '14:00', ch: 'presencial', who: null, titulo: 'Wílder', banner: 'assets/foto2/acuerdo-manos.webp', lugar: 'Pasillo del segundo piso', show: ['personas', 'etica', 'confianza'],
+    id: 'h4', t: '14:00', ch: 'presencial', who: 'wilder', titulo: 'Wílder', banner: 'assets/foto2/acuerdo-manos.webp', lugar: 'Pasillo del segundo piso', show: ['personas', 'etica', 'confianza'],
     body: (n, F) => `<p>Wílder Chuquiruna te espera en el pasillo. Tiene 41 años, la camisa bien planchada y la credencial colgada del cuello. ${F.has('acceso_total') ? 'Ya sabe que su domicilio llegó a otro postulante, y ahora esto. ' : ''}Alguien le contó que «hay un problema con su concurso».</p><p>«Señorita, ¿me van a botar? <mark class="clave">Yo presenté lo que me pidieron</mark>. Me dijeron que mi constancia del Ejército sí contaba.»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

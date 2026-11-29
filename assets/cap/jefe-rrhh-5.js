@@ -71,7 +71,7 @@ const LEY = 'ley', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'i1', t: '07:45', ch: 'presencial', who: null, titulo: 'La inspectora en la puerta', banner: 'assets/foto2/caminan.webp', lugar: 'Puerta del terminal', show: ['cumplimiento', 'confianza', 'etica'],
+    id: 'i1', t: '07:45', ch: 'presencial', who: 'inspectora', titulo: 'La inspectora en la puerta', banner: 'assets/foto2/caminan.webp', lugar: 'Puerta del terminal', show: ['cumplimiento', 'confianza', 'etica'],
     body: () => `<p>La inspectora se presenta: Carmen Villanueva, de la Intendencia Regional de Junín. Viene por el accidente del bus 22. Quiere ver jornadas, descansos y capacitaciones.</p><p>Te vibra el celular. Es Gonzalo: «Dile que no estás. Que vuelva el lunes». <mark class="clave">La inspectora te está mirando</mark>.</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -93,7 +93,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'i2', t: '08:40', ch: 'presencial', who: null, titulo: 'Qué busca la inspectora', banner: 'assets/foto/entrevista.webp', lugar: 'Sala de reuniones', show: ['calidad', 'confianza'],
+    id: 'i2', t: '08:40', ch: 'presencial', who: 'inspectora', titulo: 'Qué busca la inspectora', banner: 'assets/foto/entrevista.webp', lugar: 'Sala de reuniones', show: ['calidad', 'confianza'],
     body: (n, F) => `<p>La inspectora abre su fólder. ${F.has('inspeccion_demora') ? 'Todavía tiene el ceño fruncido por la espera.' : 'Es directa pero cordial.'} Te dice que puedes preguntarle lo que necesites para entender la actuación.</p><p>Tienes tiempo para <mark class="clave">dos preguntas</mark>.</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para la inspectora.',
     opts: [

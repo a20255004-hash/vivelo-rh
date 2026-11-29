@@ -36,8 +36,8 @@ export const FUTURO = {
 export const CHATS = {
   grupo: { n: 'RR.HH. Puquio', sub: 'Percy y el equipo de campo', c: '#7A5200' },
   percy: { n: 'Percy Huillca', sub: 'Superintendente de RR.HH.', who: 'percy' },
-  delegado: { n: 'Wilber Mamani', sub: 'Delegado de los operadores de mina', c: '#2F6B3F' },
-  gladys: { n: 'Gladys Quispe', sub: 'Administradora del concesionario del comedor', c: '#C05621' },
+  delegado: { who: 'delegado', n: 'Wilber Mamani', sub: 'Delegado de los operadores de mina', c: '#2F6B3F' },
+  gladys: { who: 'gladys', n: 'Gladys Quispe', sub: 'Administradora del concesionario del comedor', c: '#C05621' },
   contratista: { n: 'Ing. Mario Salas', sub: 'Administrador de contratista', who: 'contratista' },
   yuri: { n: 'Yuri Ccorahua', sub: 'Operador de volquete', who: 'yuri' },
 };
@@ -91,7 +91,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'c2', t: '06:20', ch: 'presencial', who: null, titulo: 'Wilber, el delegado', banner: 'assets/foto2/tension.webp', lugar: 'Dentro del bus 3', show: ['personas', 'confianza'],
+    id: 'c2', t: '06:20', ch: 'presencial', who: 'delegado', titulo: 'Wilber, el delegado', banner: 'assets/foto2/tension.webp', lugar: 'Dentro del bus 3', show: ['personas', 'confianza'],
     body: () => `<p>Wilber Mamani tiene 48 años, es de Juliaca y lleva once años manejando palas. Habla bajito, pero todos callan cuando habla.</p><p>«Ingeniera, no es solo el arroz. <mark class="clave">Es que avisamos y nadie hace caso</mark>. ¿Qué quiere saber?»</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para Wilber.',
     opts: [

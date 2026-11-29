@@ -48,9 +48,9 @@ export const CHATS = {
   hector: { n: 'Don Héctor Llontop', sub: 'Operario de molienda', who: 'hector' },
   maribel: { n: 'Maribel Chapoñán', sub: 'Analista de laboratorio', who: 'maribel' },
   augusto: { n: 'Augusto Bravo', sub: 'Gerente de campo', who: 'augusto' },
-  milagros: { n: 'Milagros Puicón', sub: 'Operaria de campo · cuadrilla de semillero', c: '#C2185B' },
-  teodora: { n: 'Teodora Ñañez', sub: 'Operaria de semillero · 41 años', c: '#8D6E63' },
-  vera: { n: 'Dra. Rocío Vera', sub: 'Presidenta del comité de intervención', c: '#455A64' },
+  milagros: { who: 'milagros', n: 'Milagros Puicón', sub: 'Operaria de campo · cuadrilla de semillero', c: '#C2185B' },
+  teodora: { who: 'teodora', n: 'Teodora Ñañez', sub: 'Operaria de semillero · 41 años', c: '#8D6E63' },
+  vera: { who: 'vera', n: 'Dra. Rocío Vera', sub: 'Presidenta del comité de intervención', c: '#455A64' },
   supervisores: { n: 'Supervisores Sipán', sub: '40 participantes', c: '#386FA4' },
 };
 
@@ -80,7 +80,7 @@ const LEY = 'ley', POL = 'politica', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'd1', t: '07:10', ch: 'presencial', who: null, titulo: 'Doña Teodora toca la puerta', banner: 'assets/foto2/acuerdo-manos.webp', lugar: 'Puerta de Bienestar', show: ['personas', 'confianza'],
+    id: 'd1', t: '07:10', ch: 'presencial', who: 'teodora', titulo: 'Doña Teodora toca la puerta', banner: 'assets/foto2/acuerdo-manos.webp', lugar: 'Puerta de Bienestar', show: ['personas', 'confianza'],
     body: (n, F) => `<p>Doña Teodora tiene las botas con barro de semillero y un sombrero de paja en la mano. A su lado, Milagros Puicón, 26 años, de Cutervo, con la gorra de la empresa bien bajada. ${F.has('registro_cuidado') ? '«Le dije que aquí no se cuenta nada a nadie», dice Teodora.' : '«Ella tiene miedo, señorita. Dicen que lo de Bienestar lo ven los supervisores.»'}</p><p>La oficina es abierta: Wilmer entra a cada rato por la impresora. <mark class="clave">¿Dónde y cómo la escuchas?</mark></p>`,
     type: 'choice', cotidiano: true,
     choices: [
@@ -94,7 +94,7 @@ export const ESCENAS = [
     mirada: { ve: 'Para contar algo así, una persona necesita sentir que nadie más escucha. El lugar, la puerta cerrada y el silencio sin apuro son parte del protocolo, aunque no estén escritos.' },
   },
   {
-    id: 'd2', t: '07:25', ch: 'presencial', who: null, titulo: 'Lo que cuenta Milagros', banner: 'assets/esc/cerebro.webp', lugar: 'Salita de Bienestar', show: ['personas', 'etica', 'calidad'],
+    id: 'd2', t: '07:25', ch: 'presencial', who: 'milagros', titulo: 'Lo que cuenta Milagros', banner: 'assets/esc/cerebro.webp', lugar: 'Salita de Bienestar', show: ['personas', 'etica', 'calidad'],
     body: () => `<p>Milagros habla bajito. El ingeniero Ronald Mío, supervisor de cuadrillas de campo desde hace 18 años, le escribe de noche, le hace comentarios sobre su cuerpo delante de los demás y en la camioneta le tocó la cintura. Le ofreció pasarla a riego, «que es más suave y paga mejor», si salían un día.</p><p>Cuando ella dijo que no, la mandaron al fundo más lejano. <mark class="clave">Puedes hacerle dos preguntas</mark>. Cada pregunta también comunica algo.</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para Milagros.',
     opts: [
@@ -152,7 +152,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'd4', t: '09:30', ch: 'presencial', who: null, titulo: '«Que solo me cambien de cuadrilla»', banner: 'assets/foto/entrevista.webp', lugar: 'Salita de Bienestar', show: ['personas', 'etica', 'cumplimiento'],
+    id: 'd4', t: '09:30', ch: 'presencial', who: 'milagros', titulo: '«Que solo me cambien de cuadrilla»', banner: 'assets/foto/entrevista.webp', lugar: 'Salita de Bienestar', show: ['personas', 'etica', 'cumplimiento'],
     body: (n, F) => `<p>Milagros mira la hoja y se asusta. «¿Comité? ¿Investigación? Yo no quiero problemas, señorita. ${F.has('capturas_guardadas') ? 'Le doy las capturas, pero' : 'Solo'} quiero que me cambien de cuadrilla. Si esto se sabe, en enero no me renuevan.»</p><p>Doña Teodora niega con la cabeza: «Si no lo paras, lo va a hacer con otra». <mark class="clave">La decisión es de Milagros, pero la empresa ya lo sabe</mark>.</p>`,
     type: 'choice', dilema: true,
     choices: [

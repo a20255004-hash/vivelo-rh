@@ -41,7 +41,7 @@ export const CHATS = {
   marisol: { n: 'Marisol Chávez', sub: 'Jefa de la ORH', who: 'marisol' },
   regidor: { n: 'Regidor Manuel Tello', sub: 'Regidor municipal', who: 'regidor' },
   eder: { n: 'Eder Rojas', sub: 'Postulante', who: 'eder' },
-  terrones: { n: 'Ing. Lucio Terrones', sub: 'Gerente de Desarrollo Urbano', c: '#8C5A16' },
+  terrones: { who: 'terrones', n: 'Ing. Lucio Terrones', sub: 'Gerente de Desarrollo Urbano', c: '#8C5A16' },
 };
 
 export const WSP = [
@@ -125,7 +125,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'd3', t: '11:20', ch: 'presencial', who: null, titulo: 'Lo que cuenta Don Segundo', banner: 'assets/foto/mentora.webp', lugar: 'Junto al hervidor prohibido', show: ['personas', 'calidad', 'confianza'],
+    id: 'd3', t: '11:20', ch: 'presencial', who: 'segundo', titulo: 'Lo que cuenta Don Segundo', banner: 'assets/foto/mentora.webp', lugar: 'Junto al hervidor prohibido', show: ['personas', 'calidad', 'confianza'],
     body: () => `<p>Don Segundo Vásquez tiene 58 años, es de Celendín y lleva 31 en la municipalidad, nombrado. Ha visto pasar a todos los jefes de la ORH. Te sirve café en una taza con el escudo del Municipio y te mira por encima de los lentes.</p><p>«No se haga problema por el regidor, señorita. <mark class="clave">Siempre es así</mark>. ¿Quiere que le cuente cómo fue el año pasado?» Tienes tiempo para dos preguntas.</p>`,
     type: 'ask', max: 2, prompt: 'Elige las dos preguntas que le haces a Don Segundo.',
     opts: [

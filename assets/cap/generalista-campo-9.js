@@ -42,7 +42,7 @@ export const CHATS = {
   presidenta: { n: 'Doña Juana Huamán', sub: 'Presidenta de la comunidad', who: 'presidenta' },
   yuri: { n: 'Yuri Ccorahua', sub: 'Operador de volquete', who: 'yuri' },
   contratista: { n: 'Ing. Mario Salas', sub: 'Administrador de Movitierra', who: 'contratista' },
-  garro: { n: 'Dra. Inés Garro', sub: 'Gerente de Relaciones Comunitarias · Lima', c: '#4A5A8A' },
+  garro: { who: 'garro', n: 'Dra. Inés Garro', sub: 'Gerente de Relaciones Comunitarias · Lima', c: '#4A5A8A' },
   familias: { n: 'Familias Minera Puquio', sub: 'Grupo informativo · 612 participantes', c: '#2F6B3F' },
 };
 
@@ -68,7 +68,7 @@ const LEY = 'ley', POL = 'politica', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'j1', t: '07:50', ch: 'presencial', who: null, titulo: 'Diez minutos con Garro', banner: 'assets/3d/scenes/brujula.webp', lugar: 'Helipuerto del campamento', show: ['confianza', 'calidad'],
+    id: 'j1', t: '07:50', ch: 'presencial', who: 'garro', titulo: 'Diez minutos con Garro', banner: 'assets/3d/scenes/brujula.webp', lugar: 'Helipuerto del campamento', show: ['confianza', 'calidad'],
     body: (n, F) => `<p>La doctora Garro baja del helicóptero con una casaca roja de la empresa que se quita apenas te ve. «En la comunidad, esta casaca es un uniforme de guerra.»</p><p>${F.has('promesa_sin_respaldo') ? '«Ya sé lo del papel que firmaste. Lo vamos a arreglar. Pero ahora dime lo demás.»' : '«Dime lo que yo no sé desde Lima.»'} <mark class="clave">Tienes diez minutos</mark>.</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos cosas que le cuentas a Garro.',
     opts: [

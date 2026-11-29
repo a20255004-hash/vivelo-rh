@@ -41,8 +41,8 @@ export const FUTURO = {
 export const CHATS = {
   grupo: { n: 'ORH Municipalidad', sub: 'Marisol y el equipo', c: '#2F6B3F' },
   marisol: { n: 'Marisol Chávez', sub: 'Jefa de la ORH', who: 'marisol' },
-  terrones: { n: 'Ing. Lucio Terrones', sub: 'Gerente de Desarrollo Urbano', c: '#8C5A16' },
-  cabanillas: { n: 'Cmdte. (r) Wílber Cabanillas', sub: 'Subgerente de Serenazgo', c: '#1F4E79' },
+  terrones: { who: 'terrones', n: 'Ing. Lucio Terrones', sub: 'Gerente de Desarrollo Urbano', c: '#8C5A16' },
+  cabanillas: { who: 'cabanillas', n: 'Cmdte. (r) Wílber Cabanillas', sub: 'Subgerente de Serenazgo', c: '#1F4E79' },
   eder: { n: 'Eder Rojas', sub: 'Postulante', who: 'eder' },
 };
 
@@ -106,7 +106,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'f2', t: '10:10', ch: 'presencial', who: null, titulo: 'El ingeniero Terrones', banner: 'assets/foto/reunion-jefa.webp', lugar: 'Sala de reuniones del tercer piso', show: ['etica', 'confianza', 'personas'],
+    id: 'f2', t: '10:10', ch: 'presencial', who: 'terrones', titulo: 'El ingeniero Terrones', banner: 'assets/foto/reunion-jefa.webp', lugar: 'Sala de reuniones del tercer piso', show: ['etica', 'confianza', 'personas'],
     body: (n, F) => `<p>El comité se sienta alrededor de una mesa con mantel de plástico. El ingeniero Terrones llega con casco en la mano, directo de una obra. ${F.has('perfil_urbano_propio') ? 'Lo primero que dice: «Ese perfil que hicieron ustedes no es el mío, pero bueno».' : F.has('terrones_explicado') ? 'Te saluda con un gesto: «La del perfil».' : ''}</p><p>Le pasas la consulta que llegó por mesa de partes: Brayan Terrones Paredes. ${F.has('perfil_medida_visto') ? 'El nombre encaja con lo que dijo Don Segundo.' : ''} <mark class="clave">Tienes dos preguntas antes de que empiece la sesión</mark>.</p>`,
     type: 'ask', max: 2, prompt: 'Elige las dos preguntas que le haces al ingeniero, aparte.',
     opts: [

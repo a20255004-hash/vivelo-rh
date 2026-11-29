@@ -47,8 +47,8 @@ export const CHATS = {
   chef: { n: 'Chef Rolando Huamán', sub: 'Jefe de cocina', who: 'chef' },
   wendy: { n: 'Wendy Condori', sub: 'Recepcionista bilingüe', who: 'wendy' },
   contador: { n: 'CPC Iván Mendoza', sub: 'Contador externo', who: 'contador' },
-  haydee: { n: 'Haydée Mamani', sub: 'Gobernanta de housekeeping', c: '#9C2F5B' },
-  yaneth: { n: 'Yaneth Huallpa', sub: 'Recepcionista nocturna', c: '#6B5BA8' },
+  haydee: { who: 'haydee', n: 'Haydée Mamani', sub: 'Gobernanta de housekeeping', c: '#9C2F5B' },
+  yaneth: { who: 'yaneth', n: 'Yaneth Huallpa', sub: 'Recepcionista nocturna', c: '#6B5BA8' },
 };
 
 export const WSP = [
@@ -102,7 +102,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 't2', t: '08:30', ch: 'presencial', who: null, titulo: '«Ellas me lo pidieron»', banner: 'assets/foto2/mesa-mujeres.webp', lugar: 'Oficina de housekeeping', show: ['personas', 'cumplimiento', 'etica'],
+    id: 't2', t: '08:30', ch: 'presencial', who: 'haydee', titulo: '«Ellas me lo pidieron»', banner: 'assets/foto2/mesa-mujeres.webp', lugar: 'Oficina de housekeeping', show: ['personas', 'cumplimiento', 'etica'],
     body: () => `<p>Haydée Mamani es la gobernanta: 55 años, de Puno, habla aimara con su hermana por teléfono y lleva 20 años doblando sábanas en hoteles del Cusco.</p><p>«No es que yo las explote, hija. Ellas me pidieron trabajar los siete días para que les paguen más. Fortunata manda plata a su mamá en Juliaca; Rocío está pagando su mototaxi. <mark class="clave">Si les quito el domingo, se me van al hotel de enfrente</mark>.»</p>`,
     type: 'choice', dilema: true,
     choices: [

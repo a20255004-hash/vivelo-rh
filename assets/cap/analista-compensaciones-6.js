@@ -43,7 +43,7 @@ export const CHATS = {
   fiorella: { n: 'Fiorella Gamarra', sub: 'Gerenta de Gestión Humana', who: 'fiorella' },
   renzo: { n: 'Renzo Pacheco', sub: 'Gerente de Tecnología', who: 'renzo' },
   claudia: { n: 'Claudia Puma', sub: 'Ingeniera de redes', who: 'claudia' },
-  wilber: { n: 'Wilber Ccori', sub: 'Jefe de Operaciones de Campo', c: '#F2A900' },
+  wilber: { who: 'wilber', n: 'Wilber Ccori', sub: 'Jefe de Operaciones de Campo', c: '#F2A900' },
 };
 
 export const WSP = [
@@ -157,7 +157,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'f4', t: '13:15', ch: 'presencial', who: null, titulo: 'Una técnica en recepción', banner: 'assets/foto2/pasillo.webp', lugar: 'Recepción del piso 9', show: ['personas', 'tiempo'],
+    id: 'f4', t: '13:15', ch: 'presencial', who: 'yesenia', titulo: 'Una técnica en recepción', banner: 'assets/foto2/pasillo.webp', lugar: 'Recepción del piso 9', show: ['personas', 'tiempo'],
     body: () => `<p>Vas a almorzar cuando la recepcionista te llama: hay una técnica preguntando por ti. Es Yesenia Huamán, la de Ate, con el casco en la mano y el chaleco puesto.</p><p>«Disculpe, ingeniera. Necesito una constancia de mis ingresos para el banco, <mark class="clave">hoy cierra la evaluación de mi crédito</mark>. En Planillas me dijeron que en tres días.»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

@@ -48,8 +48,8 @@ export const CHATS = {
   hector: { n: 'Don Héctor Llontop', sub: 'Operario de molienda', who: 'hector' },
   maribel: { n: 'Maribel Chapoñán', sub: 'Analista de laboratorio', who: 'maribel' },
   augusto: { n: 'Augusto Bravo', sub: 'Gerente de campo', who: 'augusto' },
-  wilmer: { n: 'Wilmer Sandoval', sub: 'Analista de Planillas · 26 años en Sipán', c: '#5B6C8F' },
-  rosa: { n: 'Rosa Ñiquén', sub: 'Esposa de Don Héctor', c: '#B5651D' },
+  wilmer: { who: 'wilmer', n: 'Wilmer Sandoval', sub: 'Analista de Planillas · 26 años en Sipán', c: '#5B6C8F' },
+  rosa: { who: 'rosa', n: 'Rosa Ñiquén', sub: 'Esposa de Don Héctor', c: '#B5651D' },
 };
 
 export const WSP = [
@@ -130,7 +130,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 's3', t: '10:05', ch: 'presencial', who: null, titulo: 'Wilmer, de Planillas', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Oficina de Planillas', show: ['cumplimiento', 'confianza', 'personas'],
+    id: 's3', t: '10:05', ch: 'presencial', who: 'wilmer', titulo: 'Wilmer, de Planillas', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Oficina de Planillas', show: ['cumplimiento', 'confianza', 'personas'],
     body: (n, F) => `<p>Wilmer Sandoval tiene 58 años, es de Sullana y lleva 26 en Sipán. Tiene tres pantallas, un termo de café y una estampita del Señor Cautivo de Ayabaca pegada al monitor. ${F.has('error_visto') ? 'Le muestras la planilla impresa.' : 'Le preguntas por qué el subsidio no sale.'}</p><p>«Mire, señorita. El año pasado EsSalud nos observó once reembolsos y la empresa se los comió. Al jefe de Planillas lo jalonearon en el comité. Desde ahí <mark class="clave">pagamos cuando EsSalud devuelve</mark>. No es maldad, es que nadie quiere volver a perder esa plata».</p>`,
     type: 'choice', dilema: true,
     choices: [

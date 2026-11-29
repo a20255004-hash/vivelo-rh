@@ -47,8 +47,8 @@ export const CHATS = {
   chef: { n: 'Chef Rolando Huamán', sub: 'Jefe de cocina', who: 'chef' },
   wendy: { n: 'Wendy Condori', sub: 'Recepcionista bilingüe', who: 'wendy' },
   contador: { n: 'CPC Iván Mendoza', sub: 'Contador externo', who: 'contador' },
-  milagros: { n: 'Milagros Torres', sub: 'Recepcionista de la temporada', c: '#0E7C86' },
-  luz: { n: 'Luz Clarita Apaza', sub: 'Ayudante de cocina de la temporada', c: '#B45309' },
+  milagros: { who: 'milagros', n: 'Milagros Torres', sub: 'Recepcionista de la temporada', c: '#0E7C86' },
+  luz: { who: 'luz', n: 'Luz Clarita Apaza', sub: 'Ayudante de cocina de la temporada', c: '#B45309' },
 };
 
 export const WSP = [
@@ -134,7 +134,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'q3', t: '10:30', ch: 'presencial', who: null, titulo: 'Luz Clarita', banner: 'assets/foto/mentora.webp', lugar: 'Tu oficina, con la puerta entornada', show: ['personas', 'etica'],
+    id: 'q3', t: '10:30', ch: 'presencial', who: 'luz', titulo: 'Luz Clarita', banner: 'assets/foto/mentora.webp', lugar: 'Tu oficina, con la puerta entornada', show: ['personas', 'etica'],
     body: () => `<p>Luz Clarita tiene 21 años, es de Urubamba y llega con el gorro de cocina en la mano. Se sienta en la punta de la silla.</p><p>Es su conversación de la primera semana. <mark class="clave">Elige dos preguntas</mark>.</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para tu conversación con Luz Clarita.',
     opts: [
@@ -183,7 +183,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'q5', t: '14:30', ch: 'whatsapp', who: null, titulo: 'Milagros', banner: 'assets/foto2/pasillo.webp', show: ['personas', 'calidad'],
+    id: 'q5', t: '14:30', ch: 'whatsapp', who: 'milagros', titulo: 'Milagros', banner: 'assets/foto2/pasillo.webp', show: ['personas', 'calidad'],
     body: (n, F) => `<p>Wendy te cuenta que Milagros es buenísima con los huéspedes, pero llegó tarde tres veces esta semana: 7:05, 7:12 y 7:08.${F.has('milagros_recibo') ? ' Y sigue con recibo por honorarios, aunque tiene horario fijo.' : ''} Milagros está en su descanso y le escribes.</p>`,
     chat: ['Hola 😊 Wendy me dijo que querías hablar conmigo. ¿Hice algo mal?'],
     type: 'compose', enviaA: 'milagros', para: 'Para: Milagros Torres · Recepcionista', boton: 'Enviar el WhatsApp',

@@ -40,7 +40,7 @@ export const CHATS = {
   presidenta: { n: 'Doña Juana Huamán', sub: 'Presidenta de la comunidad', who: 'presidenta' },
   yuri: { n: 'Yuri Ccorahua', sub: 'Operador de volquete', who: 'yuri' },
   contratista: { n: 'Ing. Mario Salas', sub: 'Administrador de Movitierra', who: 'contratista' },
-  delegado: { n: 'Wilber Mamani', sub: 'Delegado de los operadores de mina', c: '#2F6B3F' },
+  delegado: { who: 'delegado', n: 'Wilber Mamani', sub: 'Delegado de los operadores de mina', c: '#2F6B3F' },
   walter: { n: 'Wálter Ccahua', sub: 'Ayudante de Movitierra · en recuperación', c: '#C05621' },
 };
 

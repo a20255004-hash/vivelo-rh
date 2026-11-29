@@ -43,8 +43,8 @@ export const CHATS = {
   gonzalo: { n: 'Gonzalo Rojas', sub: 'Gerente de Operaciones', who: 'gonzalo' },
   patty: { n: 'Patty Ñaupari', sub: 'Asistente de RR.HH.', who: 'patty' },
   nestor: { n: 'Néstor Poma', sub: 'Conductor', who: 'nestor' },
-  mariela: { n: 'Mariela Rojas', sub: 'Gerente de Administración y Finanzas · hija', c: '#2E7D6B' },
-  ruben: { n: 'Rubén Rojas', sub: 'Jefe Comercial · hijo menor', c: '#C0392B' },
+  mariela: { who: 'mariela', n: 'Mariela Rojas', sub: 'Gerente de Administración y Finanzas · hija', c: '#2E7D6B' },
+  ruben: { who: 'ruben', n: 'Rubén Rojas', sub: 'Jefe Comercial · hijo menor', c: '#C0392B' },
 };
 
 export const WSP = [

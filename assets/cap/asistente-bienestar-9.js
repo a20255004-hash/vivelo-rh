@@ -47,9 +47,9 @@ export const CHATS = {
   hector: { n: 'Don Héctor Llontop', sub: 'Instructor de molienda', who: 'hector' },
   maribel: { n: 'Maribel Chapoñán', sub: 'Analista de laboratorio', who: 'maribel' },
   augusto: { n: 'Augusto Bravo', sub: 'Gerente de campo', who: 'augusto' },
-  milagros: { n: 'Milagros Puicón', sub: 'Operaria de campo · cuadrilla de semillero', c: '#C2185B' },
-  yesenia: { n: 'Yesenia Huamán', sub: 'Operaria de envasado · turno noche', c: '#9B4F96' },
-  rosa: { n: 'Rosa Ñiquén', sub: 'Esposa de Don Héctor', c: '#B5651D' },
+  milagros: { who: 'milagros', n: 'Milagros Puicón', sub: 'Operaria de campo · cuadrilla de semillero', c: '#C2185B' },
+  yesenia: { who: 'yesenia', n: 'Yesenia Huamán', sub: 'Operaria de envasado · turno noche', c: '#9B4F96' },
+  rosa: { who: 'rosa', n: 'Rosa Ñiquén', sub: 'Esposa de Don Héctor', c: '#B5651D' },
 };
 
 export const WSP = [
@@ -141,7 +141,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'a3', t: '11:00', ch: 'presencial', who: null, titulo: '«Me quiero desistir»', banner: 'assets/foto2/pasillo.webp', lugar: 'Salita de Bienestar', show: ['personas', 'etica', 'confianza'],
+    id: 'a3', t: '11:00', ch: 'presencial', who: 'milagros', titulo: '«Me quiero desistir»', banner: 'assets/foto2/pasillo.webp', lugar: 'Salita de Bienestar', show: ['personas', 'etica', 'confianza'],
     body: (n, F) => `<p>Milagros llega con los ojos hinchados. El Ing. Mío presentó su descargo: dice que ella «le seguía el juego» y adjuntó capturas de sus respuestas con «jajaja» de hace tres meses. ${F.has('gladys_expuesta') ? 'Y anoche la mamá de la esposa de Mío la esperó en el paradero para gritarle.' : ''}</p><p>«Señorita, quiero retirar todo. Me da vergüenza. <mark class="clave">Que quede así nomás</mark>.»</p>`,
     type: 'choice', dilema: true,
     choices: [

@@ -48,9 +48,9 @@ export const CHATS = {
   hector: { n: 'Don Héctor Llontop', sub: 'Operario de molienda', who: 'hector' },
   maribel: { n: 'Maribel Chapoñán', sub: 'Analista de laboratorio', who: 'maribel' },
   augusto: { n: 'Augusto Bravo', sub: 'Gerente de campo', who: 'augusto' },
-  milagros: { n: 'Milagros Puicón', sub: 'Operaria de campo · cuadrilla de semillero', c: '#C2185B' },
-  teodora: { n: 'Teodora Ñañez', sub: 'Operaria de semillero', c: '#8D6E63' },
-  vera: { n: 'Dra. Rocío Vera', sub: 'Presidenta del comité de intervención', c: '#455A64' },
+  milagros: { who: 'milagros', n: 'Milagros Puicón', sub: 'Operaria de campo · cuadrilla de semillero', c: '#C2185B' },
+  teodora: { who: 'teodora', n: 'Teodora Ñañez', sub: 'Operaria de semillero', c: '#8D6E63' },
+  vera: { who: 'vera', n: 'Dra. Rocío Vera', sub: 'Presidenta del comité de intervención', c: '#455A64' },
 };
 
 export const WSP = [

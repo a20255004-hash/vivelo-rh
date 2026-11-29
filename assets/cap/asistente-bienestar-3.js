@@ -46,8 +46,8 @@ export const CHATS = {
   hector: { n: 'Don Héctor Llontop', sub: 'Operario de molienda', who: 'hector' },
   maribel: { n: 'Maribel Chapoñán', sub: 'Analista de laboratorio', who: 'maribel' },
   augusto: { n: 'Augusto Bravo', sub: 'Gerente de campo', who: 'augusto' },
-  wilmer: { n: 'Wilmer Sandoval', sub: 'Analista de Planillas', c: '#5B6C8F' },
-  rosa: { n: 'Rosa Ñiquén', sub: 'Esposa de Don Héctor', c: '#B5651D' },
+  wilmer: { who: 'wilmer', n: 'Wilmer Sandoval', sub: 'Analista de Planillas', c: '#5B6C8F' },
+  rosa: { who: 'rosa', n: 'Rosa Ñiquén', sub: 'Esposa de Don Héctor', c: '#B5651D' },
   brayan: { n: 'Brayan Llontop', sub: 'Hijo de Don Héctor · 20 años', c: '#2E86AB' },
 };
 

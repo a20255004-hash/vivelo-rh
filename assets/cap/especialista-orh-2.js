@@ -39,7 +39,7 @@ export const FUTURO = {
 export const CHATS = {
   grupo: { n: 'ORH Municipalidad', sub: 'Marisol y el equipo', c: '#2F6B3F' },
   marisol: { n: 'Marisol Chávez', sub: 'Jefa de la ORH', who: 'marisol' },
-  cabanillas: { n: 'Cmdte. (r) Wílber Cabanillas', sub: 'Subgerente de Serenazgo', c: '#1F4E79' },
+  cabanillas: { who: 'cabanillas', n: 'Cmdte. (r) Wílber Cabanillas', sub: 'Subgerente de Serenazgo', c: '#1F4E79' },
   eder: { n: 'Eder Rojas', sub: 'Postulante', who: 'eder' },
 };
 
@@ -97,7 +97,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'b2', t: '09:45', ch: 'presencial', who: null, titulo: 'El comandante de serenazgo', banner: 'assets/foto/entrevista.webp', lugar: 'Tu escritorio en la ORH', show: ['personas', 'calidad', 'confianza'],
+    id: 'b2', t: '09:45', ch: 'presencial', who: 'cabanillas', titulo: 'El comandante de serenazgo', banner: 'assets/foto/entrevista.webp', lugar: 'Tu escritorio en la ORH', show: ['personas', 'calidad', 'confianza'],
     body: () => `<p>El comandante (r) Wílber Cabanillas entra sin tocar, con su casaca azul de serenazgo y el walkie-talkie prendido. Tiene 61 años, treinta en el Ejército y seis cuidando las calles de Cajamarca.</p><p>«Me dicen que usted quiere sacar lo de varones. Señorita, <mark class="clave">mis serenos salen a las dos de la mañana a separar borrachos en la Vía de Evitamiento</mark>.» Tienes tiempo para dos preguntas.</p>`,
     type: 'ask', max: 2, prompt: 'Elige las dos preguntas que le haces al comandante.',
     opts: [

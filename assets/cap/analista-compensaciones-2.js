@@ -41,8 +41,8 @@ export const CHATS = {
   grupo: { n: 'Compensaciones AndesTel', sub: 'Gustavo y tú', c: '#7CC6EA' },
   gustavo: { n: 'Gustavo Herrera', sub: 'Jefe de Compensaciones', who: 'gustavo' },
   fiorella: { n: 'Fiorella Gamarra', sub: 'Gerenta de Gestión Humana', who: 'fiorella' },
-  wilber: { n: 'Wilber Ccori', sub: 'Jefe de Operaciones de Campo', c: '#F2A900' },
-  patricia: { n: 'Patricia Lozada', sub: 'Analista de Finanzas · Presupuesto', c: '#E4572E' },
+  wilber: { who: 'wilber', n: 'Wilber Ccori', sub: 'Jefe de Operaciones de Campo', c: '#F2A900' },
+  patricia: { who: 'patricia', n: 'Patricia Lozada', sub: 'Analista de Finanzas · Presupuesto', c: '#E4572E' },
 };
 
 export const WSP = [
@@ -155,7 +155,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'e4', t: '13:15', ch: 'whatsapp', who: null, titulo: '«Rapidito, antes de las 3»', banner: 'assets/esc/dudas.webp', lugar: 'Un menú en la calle Las Begonias', show: ['etica', 'cumplimiento', 'confianza'],
+    id: 'e4', t: '13:15', ch: 'whatsapp', who: 'patricia', titulo: '«Rapidito, antes de las 3»', banner: 'assets/esc/dudas.webp', lugar: 'Un menú en la calle Las Begonias', show: ['etica', 'cumplimiento', 'confianza'],
     body: () => `<p>Estás a la mitad de un ají de gallina de S/ 16 cuando vibra el celular. Es Patricia, de Presupuesto: te pide <mark class="clave">los sueldos de todo Tecnología</mark>, nombre por nombre, «rapidito».</p><p>Ella es amable, siempre ayuda a todos y de verdad tiene que cuadrar el presupuesto 2027 hoy. Tú tienes el Excel abierto en el celular.</p>`,
     type: 'choice', cotidiano: true,
     choices: [
@@ -223,7 +223,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'e6', t: '16:15', ch: 'presencial', who: null, titulo: '«Dígame algo para los chicos»', banner: 'assets/foto2/pasillo.webp', lugar: 'Pasillo del piso 2, junto a la máquina de café', show: ['personas', 'etica', 'confianza'],
+    id: 'e6', t: '16:15', ch: 'presencial', who: 'wilber', titulo: '«Dígame algo para los chicos»', banner: 'assets/foto2/pasillo.webp', lugar: 'Pasillo del piso 2, junto a la máquina de café', show: ['personas', 'etica', 'confianza'],
     body: () => `<p>Wilber llega con el chaleco naranja todavía puesto y polvo de obra en las botas. Habla bajito, junto a la máquina de café que solo da café aguado.</p><p>«Ingeniera, mañana tengo reunión con los técnicos a las seis de la mañana. <mark class="clave">Si les digo que viene un aumento, se me quedan</mark>. ¿Les puedo decir que sí?»</p><p>La revisión no está aprobada. Nadie sabe todavía cuánto tocará a los técnicos.</p>`,
     type: 'choice', dilema: true,
     choices: [

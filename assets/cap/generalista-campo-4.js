@@ -40,7 +40,7 @@ export const CHATS = {
   presidenta: { n: 'Doña Juana Huamán', sub: 'Presidenta de la comunidad', who: 'presidenta' },
   yuri: { n: 'Yuri Ccorahua', sub: 'Operador de volquete', who: 'yuri' },
   contratista: { n: 'Ing. Mario Salas', sub: 'Administrador de Movitierra', who: 'contratista' },
-  valdivia: { n: 'Ing. Rodrigo Valdivia', sub: 'Superintendente de Operaciones Mina', c: '#4A5A8A' },
+  valdivia: { who: 'valdivia', n: 'Ing. Rodrigo Valdivia', sub: 'Superintendente de Operaciones Mina', c: '#4A5A8A' },
 };
 
 export const WSP = [

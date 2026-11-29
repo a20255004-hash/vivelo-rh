@@ -42,8 +42,8 @@ export const CHATS = {
   andrea: { n: 'Andrea Salazar', sub: 'Gerenta de Gestión Humana', who: 'andrea' },
   mauricio: { n: 'Mauricio Lerner', sub: 'Gerente Comercial', who: 'mauricio' },
   kenji: { n: 'Kenji Tamashiro', sub: 'Vendedor de ruta', who: 'kenji' },
-  gonzalo: { n: 'Gonzalo Arce', sub: 'Analista de Compensaciones', c: '#2E7D6B' },
-  fiorella: { n: 'Fiorella Campos', sub: 'Relaciones Laborales', c: '#8E44AD' },
+  gonzalo: { who: 'gonzalo', n: 'Gonzalo Arce', sub: 'Analista de Compensaciones', c: '#2E7D6B' },
+  fiorella: { who: 'fiorella', n: 'Fiorella Campos', sub: 'Relaciones Laborales', c: '#8E44AD' },
 };
 
 export const WSP = [
@@ -214,7 +214,7 @@ export const ESCENAS = [
     mirada: { ve: 'Las etiquetas laborales no se eligen por conveniencia. Ayer viste que el papel y la calle no coincidían; hoy tienes la oportunidad de que el nuevo rol nazca sin esa trampa.' },
   },
   {
-    id: 'n6', t: '17:20', ch: 'llamada', who: null, titulo: 'Don Teo', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Llamada desde Chosica', show: ['personas', 'etica', 'confianza'],
+    id: 'n6', t: '17:20', ch: 'llamada', who: 'teo', titulo: 'Don Teo', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Llamada desde Chosica', show: ['personas', 'etica', 'confianza'],
     body: (n, F) => `<p>Te llama Teodoro Quispe, el supervisor de Chosica. ${F.has('teo_conocido') ? 'Te acuerdas de lo que dijo Andrea: la zona con menos rotación de Lima.' : 'En el Excel aparecía como el supervisor de más edad.'} Te saluda con un «allillanchu» y se ríe.</p><p>«Señorita, tengo 61 años. Dicen que los supervisores se acaban y que los viejos primero. <mark class="clave">¿Me voy preparando?</mark>»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

@@ -43,7 +43,7 @@ export const CHATS = {
   yuri: { n: 'Yuri Ccorahua', sub: 'Operador de volquete', who: 'yuri' },
   contratista: { n: 'Ing. Mario Salas', sub: 'Administrador de Movitierra', who: 'contratista' },
   familias: { n: 'Familias Minera Puquio', sub: 'Grupo informativo · 612 participantes', c: '#2F6B3F' },
-  valdivia: { n: 'Ing. Rodrigo Valdivia', sub: 'Superintendente de Operaciones Mina', c: '#4A5A8A' },
+  valdivia: { who: 'valdivia', n: 'Ing. Rodrigo Valdivia', sub: 'Superintendente de Operaciones Mina', c: '#4A5A8A' },
 };
 
 export const WSP = [

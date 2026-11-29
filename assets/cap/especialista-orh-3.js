@@ -39,8 +39,8 @@ export const FUTURO = {
 export const CHATS = {
   grupo: { n: 'ORH Municipalidad', sub: 'Marisol y el equipo', c: '#2F6B3F' },
   marisol: { n: 'Marisol Chávez', sub: 'Jefa de la ORH', who: 'marisol' },
-  liliana: { n: 'Liliana Sánchez', sub: 'Jefa de Planeamiento y Presupuesto', c: '#7A3E9D' },
-  terrones: { n: 'Ing. Lucio Terrones', sub: 'Gerente de Desarrollo Urbano', c: '#8C5A16' },
+  liliana: { who: 'liliana', n: 'Liliana Sánchez', sub: 'Jefa de Planeamiento y Presupuesto', c: '#7A3E9D' },
+  terrones: { who: 'terrones', n: 'Ing. Lucio Terrones', sub: 'Gerente de Desarrollo Urbano', c: '#8C5A16' },
   regidor: { n: 'Regidor Manuel Tello', sub: 'Regidor municipal', who: 'regidor' },
 };
 
@@ -105,7 +105,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'c2', t: '09:35', ch: 'presencial', who: null, titulo: 'La oficina de Presupuesto', banner: 'assets/foto/cafe.webp', lugar: 'Planeamiento y Presupuesto, primer piso', show: ['tiempo', 'cumplimiento', 'confianza'],
+    id: 'c2', t: '09:35', ch: 'presencial', who: 'liliana', titulo: 'La oficina de Presupuesto', banner: 'assets/foto/cafe.webp', lugar: 'Planeamiento y Presupuesto, primer piso', show: ['tiempo', 'cumplimiento', 'confianza'],
     body: (n, F) => `<p>Liliana Sánchez, jefa de Presupuesto, trabaja con dos pantallas y un rosario colgado del monitor. Lleva 22 años en la municipalidad y ha visto pasar a seis alcaldes.</p><p>${F.has('presupuesto_primero') ? '«Como me lo pediste el lunes, adelanté lo tuyo. <mark class="clave">Tus 12 plazas tienen certificación</mark>: aquí está la nota, con número y firma.»' : '«Recién ayer me llegó tu pedido. Certificar 12 plazas me toma cinco días hábiles. <mark class="clave">No llegas a publicar el jueves</mark>, salvo que me ayudes con todo completo hoy.»'} Le das el café de la máquina. Ella sonríe por primera vez.</p>`,
     type: 'choice', cotidiano: true,
     choices: [
@@ -127,7 +127,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'c3', t: '11:00', ch: 'presencial', who: null, titulo: 'Tres plazas más', banner: 'assets/3d/scenes/municipalidad.webp', lugar: 'Gerencia Municipal, segundo piso', show: ['cumplimiento', 'etica', 'confianza'],
+    id: 'c3', t: '11:00', ch: 'presencial', who: 'zegarra', titulo: 'Tres plazas más', banner: 'assets/3d/scenes/municipalidad.webp', lugar: 'Gerencia Municipal, segundo piso', show: ['cumplimiento', 'etica', 'confianza'],
     body: (n, F) => `<p>El licenciado Óscar Zegarra, gerente municipal, es de Chota, fue profesor de secundaria y todavía corrige la ortografía de los informes con lapicero rojo. ${F.has('residencia_quitada') ? 'Lo primero que te dice: «¿Por qué sacaron lo de residir en el distrito? Eso me lo van a sacar en cara en el concejo».' : 'Tiene tu borrador de bases sobre el escritorio.'}</p><p>«Lo de las tres plazas de serenazgo no es capricho. En diciembre la ciudad se llena y no tengo gente para la noche. <mark class="clave">Métalas en este concurso y la certificación la regularizamos</mark>.»</p>`,
     type: 'choice', dilema: true,
     choices: [

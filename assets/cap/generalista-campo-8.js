@@ -42,8 +42,8 @@ export const CHATS = {
   yuri: { n: 'Yuri Ccorahua', sub: 'Operador de volquete', who: 'yuri' },
   contratista: { n: 'Ing. Mario Salas', sub: 'Administrador de Movitierra', who: 'contratista' },
   familias: { n: 'Familias Minera Puquio', sub: 'Grupo informativo · 612 participantes', c: '#2F6B3F' },
-  garro: { n: 'Dra. Inés Garro', sub: 'Gerente de Relaciones Comunitarias · Lima', c: '#4A5A8A' },
-  delegado: { n: 'Wilber Mamani', sub: 'Delegado de los operadores de mina', c: '#7A4A2E' },
+  garro: { who: 'garro', n: 'Dra. Inés Garro', sub: 'Gerente de Relaciones Comunitarias · Lima', c: '#4A5A8A' },
+  delegado: { who: 'delegado', n: 'Wilber Mamani', sub: 'Delegado de los operadores de mina', c: '#7A4A2E' },
 };
 
 export const WSP = [

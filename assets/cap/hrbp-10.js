@@ -41,7 +41,7 @@ export const CHATS = {
   mauricio: { n: 'Mauricio Lerner', sub: 'Gerente Comercial', who: 'mauricio' },
   susana: { n: 'Susana Vargas', sub: 'Supervisora de ventas', who: 'susana' },
   kenji: { n: 'Kenji Tamashiro', sub: 'Vendedor de ruta', who: 'kenji' },
-  fiorella: { n: 'Fiorella Campos', sub: 'Relaciones Laborales', c: '#8E44AD' },
+  fiorella: { who: 'fiorella', n: 'Fiorella Campos', sub: 'Relaciones Laborales', c: '#8E44AD' },
 };
 
 export const WSP = [

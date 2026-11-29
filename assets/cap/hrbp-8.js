@@ -42,7 +42,7 @@ export const CHATS = {
   mauricio: { n: 'Mauricio Lerner', sub: 'Gerente Comercial', who: 'mauricio' },
   susana: { n: 'Susana Vargas', sub: 'Supervisora de ventas', who: 'susana' },
   kenji: { n: 'Kenji Tamashiro', sub: 'Vendedor de ruta', who: 'kenji' },
-  fiorella: { n: 'Fiorella Campos', sub: 'Relaciones Laborales', c: '#8E44AD' },
+  fiorella: { who: 'fiorella', n: 'Fiorella Campos', sub: 'Relaciones Laborales', c: '#8E44AD' },
 };
 
 export const WSP = [
@@ -228,7 +228,7 @@ export const ESCENAS = [
     mirada: { ve: 'Cuando algo sale mal en un día así, la tentación es encontrar a quién culpar. Pero quien filtró no quería hacer daño: la información estaba donde no debía. Cambiar el proceso protege a la próxima persona.' },
   },
   {
-    id: 'a7', t: '18:40', ch: 'presencial', who: null, titulo: 'Patricia vuelve', banner: 'assets/foto2/pasillo.webp', lugar: 'Puerta de Gestión Humana', show: ['personas', 'etica'],
+    id: 'a7', t: '18:40', ch: 'presencial', who: 'patricia', titulo: 'Patricia vuelve', banner: 'assets/foto2/pasillo.webp', lugar: 'Puerta de Gestión Humana', show: ['personas', 'etica'],
     body: (n, F) => `<p>Cuando ya te ibas, Patricia toca la puerta. Tiene los ojos hinchados pero la voz firme. ${F.has('salida_forzada') ? '«Me dijeron que si no firmaba esta semana me iban a evaluar el desempeño. ¿Eso es verdad?»' : '«Leí el convenio con mi hermano. Está claro. Todavía no decido.»'}</p><p>«Solo quiero pedirte algo: <mark class="clave">una carta que diga lo que hice aquí</mark>. Para buscar trabajo.»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

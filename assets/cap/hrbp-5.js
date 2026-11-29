@@ -47,7 +47,7 @@ export const CHATS = {
   mauricio: { n: 'Mauricio Lerner', sub: 'Gerente Comercial', who: 'mauricio' },
   susana: { n: 'Susana Vargas', sub: 'Supervisora de ventas', who: 'susana' },
   kenji: { n: 'Kenji Tamashiro', sub: 'Vendedor de ruta', who: 'kenji' },
-  rocio: { n: 'Rocío Huamán', sub: 'Supervisora de Comas', c: '#D35400' },
+  rocio: { who: 'rocio', n: 'Rocío Huamán', sub: 'Supervisora de Comas', c: '#D35400' },
 };
 
 export const WSP = [
@@ -212,7 +212,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 't6', t: '16:40', ch: 'whatsapp', who: null, titulo: 'Rocío pregunta', banner: 'assets/foto2/pasillo.webp', show: ['personas', 'etica', 'cumplimiento'],
+    id: 't6', t: '16:40', ch: 'whatsapp', who: 'rocio', titulo: 'Rocío pregunta', banner: 'assets/foto2/pasillo.webp', show: ['personas', 'etica', 'cumplimiento'],
     body: (n, F) => `<p>Recién ves el mensaje de Rocío de las 11:15. ${F.has('rocio_excluida') ? 'Lo lees con un nudo en el estómago: hoy quedó fuera de la terna.' : 'Hoy fue evaluada como todos.'}</p><p>No puedes contarle el resultado: se comunica el miércoles. <mark class="clave">Pero no puedes dejarla en visto</mark>.</p>`,
     type: 'compose', enviaA: 'rocio', para: 'Para: Rocío Huamán · Supervisora de Comas', boton: 'Enviar el WhatsApp',
     prompt: 'Arma tu respuesta eligiendo una frase de cada parte.',

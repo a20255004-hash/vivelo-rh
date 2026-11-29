@@ -100,7 +100,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'r2', t: '06:55', ch: 'presencial', who: null, titulo: 'La formación de las siete', banner: 'assets/foto2/grito.webp', lugar: 'Patio del almacén', show: ['personas', 'etica', 'confianza'],
+    id: 'r2', t: '06:55', ch: 'presencial', who: 'jhon', titulo: 'La formación de las siete', banner: 'assets/foto2/grito.webp', lugar: 'Patio del almacén', show: ['personas', 'etica', 'confianza'],
     body: (n, F) => `<p>Jhon Ruiz pone a los 22 vendedores en fila. ${F.has('nombres_entregados') ? 'Te mira un segundo de más: sabe que alguien habló de él.' : 'Te saluda con un apretón fuerte: «Bienvenida a la mejor zona de Lima».'} Lee los resultados de ayer en voz alta.</p><p>Cuando llega a Kenji: «Tamashiro, 19 de 48. ¿Viniste a pasear? <mark class="clave">Con japonesitos así no llegamos a nada</mark>». Algunos se ríen. Kenji mira el piso.</p>`,
     type: 'choice', dilema: true,
     choices: [

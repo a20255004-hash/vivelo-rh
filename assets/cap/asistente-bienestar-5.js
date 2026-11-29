@@ -46,7 +46,7 @@ export const CHATS = {
   hector: { n: 'Don Héctor Llontop', sub: 'Operario de molienda', who: 'hector' },
   maribel: { n: 'Maribel Chapoñán', sub: 'Analista de laboratorio', who: 'maribel' },
   augusto: { n: 'Augusto Bravo', sub: 'Gerente de campo', who: 'augusto' },
-  yesenia: { n: 'Yesenia Huamán', sub: 'Operaria de envasado · turno noche', c: '#9B4F96' },
+  yesenia: { who: 'yesenia', n: 'Yesenia Huamán', sub: 'Operaria de envasado · turno noche', c: '#9B4F96' },
   pisfil: { n: 'Ing. Pisfil', sub: 'Secretario del comité de SST', c: '#6A994E' },
   supervisores: { n: 'Supervisores Sipán', sub: '40 participantes', c: '#386FA4' },
 };

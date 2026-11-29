@@ -45,8 +45,8 @@ export const CHATS = {
   chef: { n: 'Chef Rolando Huamán', sub: 'Jefe de cocina', who: 'chef' },
   wendy: { n: 'Wendy Condori', sub: 'Recepcionista bilingüe', who: 'wendy' },
   contador: { n: 'CPC Iván Mendoza', sub: 'Contador externo', who: 'contador' },
-  haydee: { n: 'Haydée Mamani', sub: 'Gobernanta de housekeeping', c: '#9C2F5B' },
-  milagros: { n: 'Milagros Torres', sub: 'Recepcionista de la temporada', c: '#0E7C86' },
+  haydee: { who: 'haydee', n: 'Haydée Mamani', sub: 'Gobernanta de housekeeping', c: '#9C2F5B' },
+  milagros: { who: 'milagros', n: 'Milagros Torres', sub: 'Recepcionista de la temporada', c: '#0E7C86' },
 };
 
 export const WSP = [

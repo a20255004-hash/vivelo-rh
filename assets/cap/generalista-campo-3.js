@@ -36,7 +36,7 @@ export const CHATS = {
   grupo: { n: 'RR.HH. Puquio', sub: 'Percy y el equipo de campo', c: '#7A5200' },
   percy: { n: 'Percy Huillca', sub: 'Superintendente de RR.HH.', who: 'percy' },
   contratista: { n: 'Ing. Mario Salas', sub: 'Administrador de Movitierra', who: 'contratista' },
-  elmer: { n: 'Elmer Taipe', sub: 'Ayudante de Movitierra · vocero de su cuadrilla', c: '#2F6B3F' },
+  elmer: { who: 'elmer', n: 'Elmer Taipe', sub: 'Ayudante de Movitierra · vocero de su cuadrilla', c: '#2F6B3F' },
   finanzas: { n: 'Lucía Benavides', sub: 'Analista de Cuentas por Pagar · Lima', c: '#4A5A8A' },
   yuri: { n: 'Yuri Ccorahua', sub: 'Operador de volquete', who: 'yuri' },
 };
@@ -125,7 +125,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'd3', t: '09:50', ch: 'presencial', who: null, titulo: 'Elmer y su cuadrilla', banner: 'assets/foto2/mesa-mujeres.webp', lugar: 'Contenedor de RR.HH.', show: ['personas', 'etica', 'cumplimiento'],
+    id: 'd3', t: '09:50', ch: 'presencial', who: 'elmer', titulo: 'Elmer y su cuadrilla', banner: 'assets/foto2/mesa-mujeres.webp', lugar: 'Contenedor de RR.HH.', show: ['personas', 'etica', 'cumplimiento'],
     body: () => `<p>Elmer Taipe, de Andahuaylas, entra con dos compañeros. Tiene 31 años, dos hijos y un celular con la pantalla rota donde guarda las fotos de sus boletas.</p><p>«Señorita, mi señora no tiene para la pensión del colegio. Nos dicen que la minera no le paga a Movitierra. <mark class="clave">¿Es verdad? ¿Quién nos paga?</mark>»</p>`,
     type: 'choice', dilema: true,
     choices: [

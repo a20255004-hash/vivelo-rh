@@ -39,9 +39,9 @@ export const CHATS = {
   grupo: { n: 'RR.HH. Puquio', sub: 'Percy y el equipo de campo', c: '#7A5200' },
   percy: { n: 'Percy Huillca', sub: 'Superintendente de RR.HH.', who: 'percy' },
   presidenta: { n: 'Doña Juana Huamán', sub: 'Presidenta de la comunidad', who: 'presidenta' },
-  ayala: { n: 'Dr. Néstor Ayala', sub: 'Médico ocupacional de la unidad', c: '#2F6B3F' },
-  delegado: { n: 'Wilber Mamani', sub: 'Delegado de los operadores de mina', c: '#7A4A2E' },
-  elmer: { n: 'Elmer Taipe', sub: 'Ayudante de Movitierra', c: '#C05621' },
+  ayala: { who: 'ayala', n: 'Dr. Néstor Ayala', sub: 'Médico ocupacional de la unidad', c: '#2F6B3F' },
+  delegado: { who: 'delegado', n: 'Wilber Mamani', sub: 'Delegado de los operadores de mina', c: '#7A4A2E' },
+  elmer: { who: 'elmer', n: 'Elmer Taipe', sub: 'Ayudante de Movitierra', c: '#C05621' },
   yuri: { n: 'Yuri Ccorahua', sub: 'Operador de volquete', who: 'yuri' },
 };
 
@@ -96,7 +96,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'f2', t: '10:30', ch: 'presencial', who: null, titulo: 'El doctor Ayala', banner: 'assets/foto/mentora.webp', lugar: 'Tópico médico de la unidad', show: ['calidad', 'personas'],
+    id: 'f2', t: '10:30', ch: 'presencial', who: 'ayala', titulo: 'El doctor Ayala', banner: 'assets/foto/mentora.webp', lugar: 'Tópico médico de la unidad', show: ['calidad', 'personas'],
     body: () => `<p>El doctor Ayala es de Huancayo y lleva veinte años en minas. Sale del consultorio con el estetoscopio colgado y cara de cansado.</p><p>«Vamos por la mitad y ya veo la tendencia: <mark class="clave">casi la mitad no va a pasar hoy</mark>. Pregúntame lo que necesites, pero sin nombres.»</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para el doctor Ayala.',
     opts: [
@@ -117,7 +117,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'f3', t: '12:00', ch: 'presencial', who: null, titulo: 'Wilber y el acta', banner: 'assets/3d/scenes/planta.webp', lugar: 'Comedor central', show: ['confianza', 'cumplimiento'],
+    id: 'f3', t: '12:00', ch: 'presencial', who: 'delegado', titulo: 'Wilber y el acta', banner: 'assets/3d/scenes/planta.webp', lugar: 'Comedor central', show: ['confianza', 'cumplimiento'],
     body: (n, F) => `<p>A las 12 en punto, como dice el acta, entras al comedor con Wilber. ${F.has('comedor_acta') ? 'Lleva la copia doblada en el bolsillo de la casaca.' : 'No hubo acta clara, pero él vino igual.'} La marmita nueva brilla en la cocina. El cocinero del turno noche llegó ayer de Cusco.</p><p>Wilber prueba la sopa. «Mejor. Pero <mark class="clave">el bus de bajada sigue saliendo tarde</mark>. ¿Eso entra?»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

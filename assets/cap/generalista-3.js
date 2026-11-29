@@ -46,8 +46,8 @@ export const CHATS = {
   veronica: { n: 'Verónica Quispe', sub: 'Gerenta general', who: 'veronica' },
   chef: { n: 'Chef Rolando Huamán', sub: 'Jefe de cocina', who: 'chef' },
   wendy: { n: 'Wendy Condori', sub: 'Recepcionista bilingüe', who: 'wendy' },
-  marleny: { n: 'Marleny Ccahuana', sub: 'Cocinera de línea · 16 años en el hotel', c: '#8A5A2B' },
-  joel: { n: 'Joel Pumacahua', sub: 'Steward · se comunica por escrito y en lengua de señas', c: '#2E7D6B' },
+  marleny: { who: 'marleny', n: 'Marleny Ccahuana', sub: 'Cocinera de línea · 16 años en el hotel', c: '#8A5A2B' },
+  joel: { who: 'joel', n: 'Joel Pumacahua', sub: 'Steward · se comunica por escrito y en lengua de señas', c: '#2E7D6B' },
 };
 
 export const WSP = [
