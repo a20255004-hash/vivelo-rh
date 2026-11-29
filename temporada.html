@@ -88,6 +88,12 @@ h2{font-size:clamp(36px,5vw,72px);line-height:.95}
 .docs dl{margin:0;padding:14px 0 18px;display:grid;gap:10px}
 .docs dt{font:500 12px/1 var(--f-mono);letter-spacing:.06em;color:var(--ink-2)}
 .docs dd{margin:4px 0 0}
+.docs__sub{font:800 20px/1.2 var(--f-display);margin:22px 0 4px}
+.docs__dl{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--azafran);text-decoration:none;color:inherit;transition:transform .2s}
+.docs__dl:hover{transform:translateY(-2px)}
+.docs__dl span{display:grid;gap:4px;min-width:0}
+.docs__dl small{color:var(--ink-2);font-size:14px}
+.docs__dl em{font:600 14px/1 var(--f-body);font-style:normal;white-space:nowrap;background:var(--azafran);color:#0F2A3D;padding:10px 14px;border-radius:999px}
 @media (max-width:860px){.docs{grid-template-columns:1fr}}
 .piel__head p{color:var(--ink-2);max-width:36ch;margin:18px 0 0}
 .verdades{list-style:none;margin:0;padding:0}
@@ -331,10 +337,14 @@ $('fuente').textContent = P.fuentesPiel;
 const M = P.mercado;
 $('mercado').innerHTML = [['Qué tan común', M.comun], ['Otros nombres', M.nombres], ['Formación', M.formacion], ['Dónde trabaja', M.donde], ['Sueldo', M.sueldo]].map(([t, d]) => `<dt>${t}</dt><dd>${esc(d)}</dd>`).join('');
 
-// Documentos del puesto
-if (Array.isArray(P.documentos) && P.documentos.length) {
+// Documentos del puesto y plantillas descargables
+const docs = Array.isArray(P.documentos) ? P.documentos : [];
+let plantillas = [];
+try { const m = await import('./assets/plantillas/indice.js'); plantillas = (m.POR_PUESTO[pid] || []).map(k => m.PLANTILLAS[k]).filter(Boolean); } catch {}
+if (docs.length || plantillas.length) {
   $('documentos').hidden = false;
-  $('docsLista').innerHTML = P.documentos.map(d => `<details><summary>${esc(d.n)}${d.cuando ? `<small>${esc(d.cuando)}</small>` : ''}</summary><dl><div><dt>Qué es</dt><dd>${esc(d.que)}</dd></div><div><dt>Para qué sirve</dt><dd>${esc(d.para)}</dd></div>${d.norma ? `<div><dt>Base legal</dt><dd>${esc(d.norma)}</dd></div>` : ''}</dl></details>`).join('');
+  $('docsLista').innerHTML = docs.map(d => `<details><summary>${esc(d.n)}${d.cuando ? `<small>${esc(d.cuando)}</small>` : ''}</summary><dl><div><dt>Qué es</dt><dd>${esc(d.que)}</dd></div><div><dt>Para qué sirve</dt><dd>${esc(d.para)}</dd></div>${d.norma ? `<div><dt>Base legal</dt><dd>${esc(d.norma)}</dd></div>` : ''}</dl></details>`).join('')
+    + (plantillas.length ? `<h3 class="docs__sub">Plantillas para descargar</h3>` + plantillas.map(p => `<a class="docs__dl" href="${p.archivo}" download><span><b>${esc(p.n)}</b><small>${esc(p.d)}</small></span><em>Excel ↓</em></a>`).join('') : '');
 }
 
 // Gente
