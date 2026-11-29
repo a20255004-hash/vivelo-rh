@@ -57,7 +57,7 @@ export const CHATS = {
   julio: { n: 'Don Julio Cutipa', sub: 'Almacén', who: 'julio' },
   kelly: { n: 'Kelly Ramos', sub: 'Planillas', who: 'kelly' },
   nuevo: { n: 'Supervisión de almacén', sub: 'Ingresó el miércoles', c: '#C2703D' },
-  wilber: { n: 'Wilber Mamani', sub: 'Operario', c: '#B5838D' },
+  wilber: { n: 'Wilber Mamani', sub: 'Operario', who: 'wilber' },
 };
 
 export const CORREOS = [

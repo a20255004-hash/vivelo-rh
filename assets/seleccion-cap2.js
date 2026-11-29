@@ -47,7 +47,7 @@ export const CHATS = {
   grupo: { n: 'RR.HH. Pacífico Sur', sub: 'Rocío, Kelly y tú', c: '#2F6B3F' },
   rocio: { n: 'Rocío Mamani', sub: 'Jefa de RR.HH.', who: 'rocio' },
   fernando: { n: 'Fernando Salas', sub: 'Gerente Comercial', who: 'fernando' },
-  yesenia: { n: 'Yesenia Apaza', sub: 'Postulante a operaria', c: '#7CC6EA' },
+  yesenia: { n: 'Yesenia Apaza', sub: 'Postulante a operaria', who: 'yesenia' },
   walter: { n: 'Walter Quispe', sub: 'Jefe de Operaciones', who: 'walter' },
 };
 
@@ -224,7 +224,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'p5', t: '12:30', ch: 'correo', who: null, titulo: 'Gina pregunta', banner: 'assets/foto/reunion-jefa.webp', show: ['confianza', 'tiempo', 'calidad'],
+    id: 'p5', t: '12:30', ch: 'correo', who: 'gina', titulo: 'Gina pregunta', banner: 'assets/foto/reunion-jefa.webp', show: ['confianza', 'tiempo', 'calidad'],
     mail: { from: 'Gina Velásquez · Contadora general', to: 'Analista de Selección', cc: 'Rocío Mamani', asunto: 'RE: Asistente contable' },
     body: (n, F) => F.has('foco_contable')
       ? `<p>Hola. Gracias por escribirme el lunes. Sí, el puesto sigue. Pero ahora necesito que sepa <mark class="clave">PLAME y conciliaciones bancarias</mark>: la anterior asistente no sabía y yo terminaba haciéndolo todo.</p><p>¿Cuándo podemos conversar?</p><p>Gina</p>`
@@ -337,7 +337,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'p8b', t: '18:45', ch: 'whatsapp', who: null, titulo: 'Un mensaje antes de salir', banner: 'assets/foto/llamada.webp', no: 'filtro_sexo', show: ['personas', 'tiempo', 'confianza'],
+    id: 'p8b', t: '18:45', ch: 'whatsapp', who: 'yesenia', titulo: 'Un mensaje antes de salir', banner: 'assets/foto/llamada.webp', no: 'filtro_sexo', show: ['personas', 'tiempo', 'confianza'],
     body: (n, F) => F.has('wsp_operarios')
       ? `<p>Yesenia, la postulante a operaria que te respondió ayer, te escribe sobre su entrevista de mañana.</p>${F.has('elmer_tarde') ? '<p>Recuerdas que Elmer llegó tarde esta mañana por no saber la dirección.</p>' : ''}<div class="chat" aria-label="Mensaje de WhatsApp"><p>Buenas tardes señorita 🙏 mañana es mi entrevista, ¿a qué hora era? y ¿llevo algo más aparte de mi DNI?</p></div>`
       : `<p>Antes de salir, te escribe Rocío.</p><div class="chat" aria-label="Mensaje de WhatsApp"><p>Walter me escribió: «la nueva sabe». Viniendo de él, es un premio 👏</p></div>`,

@@ -43,7 +43,7 @@ export const CHATS = {
   rocio: { n: 'Rocío Mamani', sub: 'Jefa de RR.HH.', who: 'rocio' },
   milagros: { n: 'Milagros Barrios', sub: 'Exanalista de Selección', c: '#B5838D' },
   fernando: { n: 'Fernando Salas', sub: 'Gerente Comercial', who: 'fernando' },
-  yesenia: { n: 'Yesenia Apaza', sub: 'Postulante a operaria', c: '#7CC6EA' },
+  yesenia: { n: 'Yesenia Apaza', sub: 'Postulante a operaria', who: 'yesenia' },
   elmer: { n: 'Elmer Choque', sub: 'Postulante a operario', c: '#F2A900' },
   jhon: { n: 'Jhon Quispe', sub: 'Postulante a operario', c: '#8A6D3B' },
 };

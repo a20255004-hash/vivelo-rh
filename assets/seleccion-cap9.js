@@ -59,9 +59,9 @@ export const CHATS = {
   kelly: { n: 'Kelly Ramos', sub: 'Planillas', who: 'kelly' },
   walter: { n: 'Walter Quispe', sub: 'Jefe de Operaciones', who: 'walter' },
   nuevo: { n: 'Supervisión de almacén', sub: 'Ingresó ayer', c: '#C2703D' },
-  wilber: { n: 'Wilber Mamani', sub: 'Operario nuevo', c: '#B5838D' },
-  yesenia: { n: 'Yesenia Apaza', sub: 'Operaria nueva', c: '#7CC6EA' },
-  gina: { n: 'Gina Velásquez', sub: 'Contadora general', c: '#6D597A' },
+  wilber: { n: 'Wilber Mamani', sub: 'Operario nuevo', who: 'wilber' },
+  yesenia: { n: 'Yesenia Apaza', sub: 'Operaria nueva', who: 'yesenia' },
+  gina: { n: 'Gina Velásquez', sub: 'Contadora general', who: 'gina' },
 };
 
 export const CORREOS = [
@@ -90,7 +90,7 @@ const LEY = 'ley', POL = 'politica', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'k1', t: '08:10', ch: 'llamada', who: null, titulo: 'Las llamadas del segundo día', banner: 'assets/foto/llamada.webp', show: ['personas', 'calidad', 'confianza'],
+    id: 'k1', t: '08:10', ch: 'llamada', who: 'yesenia', titulo: 'Las llamadas del segundo día', banner: 'assets/foto/llamada.webp', show: ['personas', 'calidad', 'confianza'],
     body: (n, F) => `<p>Rocío tiene una regla: al día siguiente de un ingreso, se llama a cada persona nueva. Cinco minutos, para preguntar cómo le fue.</p><p>${F.has('bienvenida_expuesta') ? 'Todavía se comenta en el comedor lo que se publicó en el grupo ayer. ' : ''}Empiezas por los operarios, antes de que entren al turno.</p>`,
     type: 'calls',
     calls: [['Elmer Choque', 'Contesta, le interesa seguir: «Todo bien, señorita. Don Julio me enseñó el lector»', 'Todo bien, señorita. Don Julio me enseñó a usar el lector. Ya me ubico.'], ['Yesenia Apaza', 'Contesta: «Me pusieron en el turno noche. En la entrevista me dijeron mañana»', 'Señorita, me pusieron en el turno noche. En la entrevista me dijeron que era de mañana, y yo dejo a mi hijo en el jardín a las siete.'], ['Rosa Ccama · vendedora', 'Contesta, le interesa seguir: «Ya tengo mi ruta en Ciudad Nueva»', 'Ya tengo mi ruta en Ciudad Nueva, señorita. Contenta.']],

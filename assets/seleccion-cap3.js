@@ -60,7 +60,7 @@ export const CHATS = {
   kelly: { n: 'Kelly Ramos', sub: 'Planillas', who: 'kelly' },
   rocio: { n: 'Rocío Mamani', sub: 'Jefa de RR.HH.', who: 'rocio' },
   walter: { n: 'Walter Quispe', sub: 'Jefe de Operaciones', who: 'walter' },
-  jhonatan: { n: 'Jhonatan Mendoza', sub: 'Asistente de Operaciones', c: '#C2703D' },
+  jhonatan: { n: 'Jhonatan Mendoza', sub: 'Asistente de Operaciones', who: 'jhonatan' },
   todos: { n: 'Pacífico Sur · Comunicados', sub: '176 participantes', c: '#0F5F8C' },
   fernando: { n: 'Fernando Salas', sub: 'Gerente Comercial', who: 'fernando' },
 };

@@ -69,7 +69,7 @@ export const CHATS = {
   kelly: { n: 'Kelly Ramos', sub: 'Planillas', who: 'kelly' },
   walter: { n: 'Walter Quispe', sub: 'Jefe de Operaciones', who: 'walter' },
   todos: { n: 'Pacífico Sur · Comunicados', sub: '184 participantes', c: '#0F5F8C' },
-  wilber: { n: 'Wilber Mamani', sub: 'Operario nuevo', c: '#B5838D' },
+  wilber: { n: 'Wilber Mamani', sub: 'Operario nuevo', who: 'wilber' },
   jhon: { n: 'Jhon Quispe', sub: 'Postulante a operario', c: '#8A6D3B' },
   nuevo: { n: 'Supervisión de almacén', sub: 'La persona que hoy ingresa', c: '#C2703D' },
 };
@@ -264,7 +264,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'h6', t: '13:05', ch: 'whatsapp', who: null, titulo: 'Wilber aparece', banner: 'assets/esc/pendulo.webp', show: ['personas', 'etica', 'tiempo'],
+    id: 'h6', t: '13:05', ch: 'whatsapp', who: 'wilber', titulo: 'Wilber aparece', banner: 'assets/esc/pendulo.webp', show: ['personas', 'etica', 'tiempo'],
     body: (n, F) => `<p>Estás a medio almuerzo cuando vibra el celular. Es Wilber.</p>${F.has('alta_fantasma') ? '<p>Kelly ya tuvo que corregir el alta que registraron esta mañana a su nombre.</p>' : ''}`,
     chat: ['Señorita disculpe 🙏 mi mamá se puso mal en Candarave y viajé de madrugada. Allá no hay señal. Recién bajo a Tacna. ¿Todavía tengo el trabajo?'],
     type: 'choice', dilema: true,
