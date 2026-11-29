@@ -421,6 +421,19 @@ h2 em{color:var(--accent)}
 .yo__txt em{color:var(--accent)}
 @media (max-width:860px){.yo{grid-template-columns:1fr}.yo__foto{max-width:340px}}
 
+/* ---------- Empresas ---------- */
+.corp{background:var(--noche);color:#EEF7FC;padding:clamp(80px,10vw,140px) var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:start}
+.corp h2{font-size:clamp(40px,6vw,92px);color:#EEF7FC}
+.corp h2 em{color:var(--azafran)}
+.corp__head>p:not(.eyebrow):not(.corp__nota){font:400 clamp(18px,1.8vw,23px)/1.45 var(--f-voice);color:#C9DCE8;max-width:40ch;margin:20px 0 28px}
+.corp__wa{background:#25D366;color:#0F2A3D}
+.corp__nota{font-size:14px;color:#A9C3D4;margin:14px 0 0}
+.corp__lista{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:c}
+.corp__lista li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;padding:22px 0;border-top:1px solid rgba(238,247,252,.18);counter-increment:c}
+.corp__lista li::before{content:counter(c,decimal-leading-zero);grid-row:span 2;font:500 14px/1.6 var(--f-mono);color:var(--azafran)}
+.corp__lista b{font:800 clamp(20px,2vw,26px)/1.15 var(--f-display);letter-spacing:-.02em}
+.corp__lista span{color:#C9DCE8;line-height:1.5}
+@media (max-width:860px){.corp{grid-template-columns:1fr}}
 /* ---------- Pase ---------- */
 .pase{background:var(--azafran);color:var(--noche);padding:clamp(80px,10vw,140px) var(--gut);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:end}
 .pase h2{font-size:clamp(44px,7vw,110px)}
@@ -657,7 +670,7 @@ h2 em{color:var(--accent)}
   </div>
 </section>
 
-<section class="semana" id="semana" aria-labelledby="st" data-kusi="sorpresa|¡Mira! Cada semana trae algo nuevo. La tercera suele ponerse movida…">
+<section class="semana" id="semana" aria-labelledby="st" data-kusi="sorpresa|¡Mira! Cada día trae algo nuevo. La segunda semana suele ponerse movida…">
   <div class="semana__pin">
     <div class="semana__head">
       <div><p class="eyebrow" style="color:var(--celeste)">Así es una temporada</p><h2 id="st">Dos semanas, <em>diez días</em></h2></div>
@@ -686,8 +699,24 @@ h2 em{color:var(--accent)}
     <li><span>Día 1 de los 30 puestos</span><b>Gratis</b></li>
     <li><span>Un puesto completo, para siempre</span><b id="precioPuesto">S/ 20</b></li>
     <li><span>Todos los puestos durante 30 días</span><b id="precioPase">S/ 49</b></li>
-    <li><span>Para empresas y universidades</span><b>A medida</b></li>
+    <li><span><a href="#empresas" style="color:inherit">Para empresas y universidades</a></span><b>Plan mensual</b></li>
   </ul>
+</section>
+
+<section class="corp" id="empresas" aria-labelledby="et" data-kusi="feliz|¿Tu equipo es nuevo en RR.HH.? Que lo viva antes de que le toque de verdad.">
+  <div class="corp__head">
+    <p class="eyebrow" style="color:var(--azafran)">Para empresas y universidades</p>
+    <h2 id="et">Que tu equipo lo <em>viva</em> antes de que le toque.</h2>
+    <p>Un plan mensual para que tus analistas, practicantes o estudiantes practiquen los 30 puestos de Recursos Humanos con casos peruanos, normas verificadas y decisiones con consecuencias.</p>
+    <a class="btn btn--go corp__wa" href="https://wa.me/51916973788?text=Hola%20Luzmila%2C%20quiero%20informaci%C3%B3n%20del%20plan%20mensual%20de%20V%C3%8DVELO%20RH%20para%20mi%20empresa%20o%20universidad." target="_blank" rel="noopener">Coordinar por WhatsApp</a>
+    <p class="corp__nota">Te respondo personalmente y armamos el plan según el tamaño de tu grupo.</p>
+  </div>
+  <ol class="corp__lista">
+    <li><b>Inducción de nuevos analistas</b><span>Diez días de práctica en el puesto que van a ocupar, antes de tocar una planilla o un proceso real.</span></li>
+    <li><b>Cursos y talleres de gestión humana</b><span>Para universidades e institutos: casos completos para clase, con la brújula de cada estudiante.</span></li>
+    <li><b>Todos los puestos, todo el mes</b><span>Acceso a los 30 puestos y a los días nuevos que se publiquen mientras dure el plan.</span></li>
+    <li><b>Plantillas y documentos</b><span>Matriz IPERC, boleta de pago, gratificación, CTS y liquidación, listas para practicar.</span></li>
+  </ol>
 </section>
 
 <section class="caso glow glow--claro" id="caso" aria-labelledby="ct" data-kusi="curioso|Tómate tu tiempo. No hay respuesta perfecta, hay criterio.">
@@ -787,7 +816,7 @@ h2 em{color:var(--accent)}
   <div class="pie__marca"><a class="logo" href="#"><svg aria-hidden="true"><use href="#marca"/></svg><b>VÍVELO RH</b></a><p>Vive el trabajo antes de elegirlo.</p></div>
   <nav class="pie__nav" aria-label="Pie de página">
     <div><b>Explora</b><a href="#temporadas">Puestos</a><a href="#semana">Temporadas</a><a href="laboratorio.html#academia">Academia</a><a href="laboratorio.html#retos">Retos</a><a href="laboratorio.html#quiz">Quiz</a><a href="laboratorio.html#mapa">Mapa</a><a href="laboratorio.html#empresas">Empresas</a></div>
-    <div><b>VÍVELO RH</b><a href="#kusi">Conoce a Kusi</a><a href="quien-soy.html">Quién soy</a><a href="quien-soy.html#servicios">Servicios</a><a href="#faq">Preguntas frecuentes</a><a href="precios.html">Precios</a><a href="legal.html">Términos y privacidad</a><a href="legal.html#reclamaciones">Libro de Reclamaciones</a></div>
+    <div><b>VÍVELO RH</b><a href="#kusi">Conoce a Kusi</a><a href="quien-soy.html">Quién soy</a><a href="quien-soy.html#servicios">Servicios</a><a href="#faq">Preguntas frecuentes</a><a href="#precios">Precios</a><a href="#empresas">Empresas y universidades</a><a href="legal.html">Términos y privacidad</a><a href="legal.html#reclamaciones">Libro de Reclamaciones</a></div>
     <div><b>Legal</b><a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Libro de reclamaciones</a></div>
   </nav>
   <p class="pie__fin">Empresas, personas y casos ficticios · Las normas se resumen con fines educativos.</p>
