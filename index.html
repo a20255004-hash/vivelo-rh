@@ -193,6 +193,14 @@ h2 em{color:var(--accent)}
 @media (max-width:860px){.pasos{grid-template-columns:1fr}.paso:nth-child(n){margin-top:0}.paso__img{aspect-ratio:16/11}}
 
 /* ---------- Manifiesto ---------- */
+.cifras{max-width:1320px;margin:0 auto;padding:clamp(28px,4vw,48px) var(--gut) clamp(10px,2vw,20px)}
+.cifras dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-block:1px solid var(--line)}
+.cifras dl>div{padding:clamp(18px,2.4vw,30px) clamp(12px,2vw,28px);border-left:1px solid var(--line);min-width:0}
+.cifras dl>div:first-child{border-left:0;padding-left:0}
+.cifras dt{font:800 clamp(40px,5vw,72px)/1 var(--f-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cifras dd{margin:10px 0 0;font:400 clamp(15px,1.2vw,18px)/1.35 var(--f-voice);max-width:22ch}
+.cifras>p{margin:16px 0 0;font-size:14px;line-height:1.5;opacity:.78;max-width:70ch}
+@media (max-width:760px){.cifras dl{grid-template-columns:1fr 1fr}.cifras dl>div:nth-child(3){border-left:0;padding-left:0}.cifras dl>div:nth-child(n+3){border-top:1px solid var(--line)}}
 .manifiesto{padding:clamp(50px,6vw,90px) var(--gut);max-width:1100px;margin:0 auto}
 .manifiesto #man{font:800 clamp(26px,3.4vw,50px)/1.12 var(--f-display);letter-spacing:-.025em;margin:0}
 .manifiesto .word{opacity:.14;transition:opacity .2s}
@@ -605,6 +613,16 @@ h2 em{color:var(--accent)}
   </ol>
 </section>
 
+<section class="cifras" aria-label="VÍVELO RH en cifras">
+  <dl>
+    <div><dt>30</dt><dd>puestos de RR.HH., de practicante a gerencia</dd></div>
+    <div><dt>300</dt><dd>días de trabajo escritos, diez por puesto</dd></div>
+    <div><dt>302</dt><dd>personajes con historia propia</dd></div>
+    <div><dt>237</dt><dd>documentos laborales explicados con ejemplos</dd></div>
+  </dl>
+  <p>Las normas laborales que citamos provienen de fuentes oficiales del Estado peruano y se contrastan con su texto vigente.</p>
+</section>
+
 <section class="manifiesto" aria-label="Qué es VÍVELO RH" data-kusi="curioso|Aquí lo vives antes de decidir. Yo te acompaño en cada paso.">
   <p class="eyebrow">Por qué existe</p>
   <p id="man">Nadie debería elegir una carrera sin haberla <em>vivido.</em> Aquí trabajas dos semanas reales de Recursos Humanos: con personas, plazos, planillas y decisiones que <span class="hl">importan.</span></p>
@@ -674,14 +692,14 @@ h2 em{color:var(--accent)}
   <div class="semana__pin">
     <div class="semana__head">
       <div><p class="eyebrow" style="color:var(--celeste)">Así es una temporada</p><h2 id="st">Dos semanas, <em>diez días</em></h2></div>
-      <p class="semana__clock" id="sclock">SEMANA 1</p>
+      <p class="semana__clock" id="sclock">DÍAS 1–2</p>
     </div>
     <div style="display:flex;align-items:center;overflow:hidden"><div class="semana__track" id="strack">
-      <article class="dia"><img src="assets/d-lunes.webp" alt="Personas entrando a un edificio de oficinas por la mañana" loading="lazy"><div class="dia__t"><b>SEMANA 1</b><strong>Llegas</strong><span>Procesos heredados, accesos que no funcionan y un jefe apurado.</span></div></article>
-      <article class="dia"><img src="assets/d-martes.webp" alt="Oficina con personas trabajando en sus escritorios" loading="lazy"><div class="dia__t"><b>SEMANA 1</b><strong>Conoces</strong><span>A tu gente, sus urgencias y lo que nadie te dijo.</span></div></article>
-      <article class="dia"><img src="assets/d-miercoles.webp" alt="Persona cargando muchos documentos en un pasillo" loading="lazy"><div class="dia__t"><b>SEMANA 1</b><strong>Se complica</strong><span>Plazos, presiones y un dilema sin respuesta obvia.</span></div></article>
-      <article class="dia"><img src="assets/d-jueves.webp" alt="Reunión de cuatro personas con luz cálida de tarde" loading="lazy"><div class="dia__t"><b>SEMANA 2</b><strong>Decides</strong><span>Lo que elegiste el primer día vuelve a buscarte.</span></div></article>
-      <article class="dia"><img src="assets/d-viernes.webp" alt="Mujer celebrando frente a su laptop" loading="lazy"><div class="dia__t"><b>SEMANA 2</b><strong>Cierras</strong><span>Tu balance de las dos semanas y una pregunta: ¿te ves en este puesto?</span></div></article>
+      <article class="dia"><img src="assets/d-lunes.webp" alt="Personas entrando a un edificio de oficinas por la mañana" loading="lazy"><div class="dia__t"><b>DÍAS 1–2</b><strong>Llegas</strong><span>Procesos heredados, accesos que no funcionan y un jefe apurado.</span></div></article>
+      <article class="dia"><img src="assets/d-martes.webp" alt="Oficina con personas trabajando en sus escritorios" loading="lazy"><div class="dia__t"><b>DÍAS 3–4</b><strong>Conoces</strong><span>A tu gente, sus urgencias y lo que nadie te dijo.</span></div></article>
+      <article class="dia"><img src="assets/d-miercoles.webp" alt="Persona cargando muchos documentos en un pasillo" loading="lazy"><div class="dia__t"><b>DÍAS 5–6</b><strong>Se complica</strong><span>Plazos, presiones y un dilema sin respuesta obvia.</span></div></article>
+      <article class="dia"><img src="assets/d-jueves.webp" alt="Reunión de cuatro personas con luz cálida de tarde" loading="lazy"><div class="dia__t"><b>DÍAS 7–8</b><strong>Decides</strong><span>Lo que elegiste el primer día vuelve a buscarte.</span></div></article>
+      <article class="dia"><img src="assets/d-viernes.webp" alt="Mujer celebrando frente a su laptop" loading="lazy"><div class="dia__t"><b>DÍAS 9–10</b><strong>Cierras</strong><span>Tu balance de las dos semanas y una pregunta: ¿te ves en este puesto?</span></div></article>
       <article class="dia dia--fin"><div><p>¿Y si este fuera tu trabajo?</p><a class="chip" href="#caso" style="color:var(--noche)">Probar un encargo</a></div></article>
     </div></div>
     <div class="semana__bar"><i id="sbar"></i></div>
@@ -751,7 +769,7 @@ h2 em{color:var(--accent)}
     <figure class="pieza"><img src="assets/c-rompecabezas.webp" alt="" loading="lazy"></figure>
     <div class="clima__q" id="clt">
       <p>Cuando el clima laboral es bueno, <em>qué bacán</em> es trabajar.</p>
-      <small>Luzmila · creadora de VÍVELO RH · texto provisional</small>
+      <small>Luzmila · creadora de VÍVELO RH</small>
     </div>
   </div>
 </section>
@@ -766,7 +784,7 @@ h2 em{color:var(--accent)}
     <li><a href="#temporadas" data-img="assets/foto2/collage.webp"><span class="reune__n">02</span><span class="reune__t">30 puestos, 30 historias</span><span class="reune__d">Qué hace cada cargo de verdad, un día típico y lo que nadie te cuenta.</span></a></li>
     <li><a href="#que-es" data-img="assets/r-brujula.webp"><span class="reune__n">03</span><span class="reune__t">Tu brújula</span><span class="reune__d">Registra qué te entusiasma y qué te desgasta para orientarte con experiencia, no con suposiciones.</span></a></li>
     <li><a href="laboratorio.html#mapa" data-img="assets/c-escaleras.webp"><span class="reune__n">04</span><span class="reune__t">Mapa de 26 especialidades</span><span class="reune__d">Selección, compensaciones, clima, SST, analytics… y cómo se conectan entre sí.</span></a></li>
-    <li><a href="#kusi" data-img="assets/cargos/analista-capacitacion.webp"><span class="reune__n">05</span><span class="reune__t">Glosario vivo</span><span class="reune__d">Más de 40 términos con ejemplos de las historias. Los descubres mientras juegas.</span></a></li>
+    <li><a href="#kusi" data-img="assets/cargos/analista-capacitacion.webp"><span class="reune__n">05</span><span class="reune__t">Glosario vivo</span><span class="reune__d">48 términos explicados con ejemplos de las propias historias. Los descubres mientras juegas.</span></a></li>
     <li><a href="laboratorio.html#retos" data-img="assets/foto2/tablet-equipo.webp"><span class="reune__n">06</span><span class="reune__t">Quiz y retos</span><span class="reune__d">Preguntas tipo Kahoot y desafíos por niveles sobre planillas, normas y casos reales.</span></a></li>
     <li><a href="laboratorio.html#empresas" data-img="assets/foto2/acuerdo-manos.webp"><span class="reune__n">07</span><span class="reune__t">Empresas y Estado</span><span class="reune__d">Sector privado y público, pymes, corporaciones y municipalidades, con normativa peruana verificada.</span></a></li>
     <li><a href="#temporadas" data-img="assets/cargos/talent-acquisition.webp"><span class="reune__n">08</span><span class="reune__t">Dónde buscar oportunidades</span><span class="reune__d">Un directorio de fuentes oficiales y privadas para tus prácticas y tu primer empleo.</span></a></li>
@@ -785,7 +803,7 @@ h2 em{color:var(--accent)}
     <ol class="lab__list">
       <li><a href="laboratorio.html#quiz"><span class="lab__piso">P-1</span><img src="assets/foto2/celebra-laptop.webp" alt="" loading="lazy" width="64" height="48"><span class="lab__t"><b>Quiz</b><span>Preguntas con tiempo, rachas y puntos, al estilo Kahoot.</span></span><span class="lab__n">94 preguntas</span></a></li>
       <li><a href="laboratorio.html#retos"><span class="lab__piso">P-2</span><img src="assets/esc/meta.webp" alt="" loading="lazy" width="64" height="48"><span class="lab__t"><b>Retos</b><span>Desafíos por niveles, de los fundamentos a los casos difíciles.</span></span><span class="lab__n">6 retos</span></a></li>
-      <li><a href="laboratorio.html#academia"><span class="lab__piso">P-3</span><img src="assets/foto/capacitacion.webp" alt="" loading="lazy" width="64" height="48"><span class="lab__t"><b>Academia</b><span>Conceptos clave, en simple o en técnico, paso a paso.</span></span><span class="lab__n">22 conceptos</span></a></li>
+      <li><a href="laboratorio.html#academia"><span class="lab__piso">P-3</span><img src="assets/foto/capacitacion.webp" alt="" loading="lazy" width="64" height="48"><span class="lab__t"><b>Academia</b><span>Conceptos clave, en simple o en técnico, paso a paso.</span></span><span class="lab__n">27 conceptos</span></a></li>
       <li><a href="laboratorio.html#mapa"><span class="lab__piso">P-4</span><img src="assets/c-rompecabezas.webp" alt="" loading="lazy" width="64" height="48"><span class="lab__t"><b>Mapa</b><span>Las especialidades de RR.HH. y cómo se crece en ellas.</span></span><span class="lab__n">26 especialidades</span></a></li>
       <li><a href="laboratorio.html#empresas"><span class="lab__piso">P-5</span><img src="assets/foto2/acuerdo-manos.webp" alt="" loading="lazy" width="64" height="48"><span class="lab__t"><b>Empresas</b><span>Organizaciones del Perú reconocidas por cómo tratan a su gente.</span></span><span class="lab__n">16 empresas</span></a></li>
       <li><a href="laboratorio.html#sectores"><span class="lab__piso">P-6</span><img src="assets/c-oficina.webp" alt="" loading="lazy" width="64" height="48"><span class="lab__t"><b>Sectores</b><span>Empresa privada y Estado: qué cambia y por qué.</span></span><span class="lab__n">Privado y público</span></a></li>
@@ -800,6 +818,9 @@ h2 em{color:var(--accent)}
   <details><summary>¿Sirve si estudio otra carrera?</summary><p>Sí. Es útil para Administración, Psicología, Derecho, Ingeniería Industrial o cualquier persona curiosa por el mundo de las personas en el trabajo.</p></details>
   <details><summary>¿Se guarda mi progreso?</summary><p>Sí. Como invitada o invitado se guarda en tu dispositivo. Si entras con Google o con tu correo, se guarda en tu cuenta y lo continúas en cualquier dispositivo.</p></details>
   <details><summary>¿Los casos son reales?</summary><p>Están inspirados en situaciones reales del Perú y en la normativa vigente, pero las personas y empresas son ficticias, y siempre lo decimos.</p></details>
+  <details><summary>¿Qué incluye el día gratis?</summary><p>El primer día completo de cualquiera de los 30 puestos, con sus personajes, decisiones y documentos. No necesitas tarjeta para jugarlo.</p></details>
+  <details><summary>¿El pase de todos los puestos se renueva solo?</summary><p>No. El pase dura 30 días y vence sin cobros automáticos. Si quieres continuar, lo vuelves a comprar cuando lo decidas.</p></details>
+  <details><summary>¿Cómo funciona el plan para empresas y universidades?</summary><p>Es un plan mensual para grupos. Escríbenos por WhatsApp desde la sección <a href="#empresas">Empresas y universidades</a> y lo armamos según el número de participantes y los puestos que necesites.</p></details>
 </section>
 
 <section class="yo glow glow--claro" id="sobre-mi" aria-labelledby="ym" data-kusi="feliz|Ella es Luzmila, quien me creó. ¡Te va a caer bacán!">
@@ -816,8 +837,8 @@ h2 em{color:var(--accent)}
   <div class="pie__marca"><a class="logo" href="#"><svg aria-hidden="true"><use href="#marca"/></svg><b>VÍVELO RH</b></a><p>Vive el trabajo antes de elegirlo.</p></div>
   <nav class="pie__nav" aria-label="Pie de página">
     <div><b>Explora</b><a href="#temporadas">Puestos</a><a href="#semana">Temporadas</a><a href="laboratorio.html#academia">Academia</a><a href="laboratorio.html#retos">Retos</a><a href="laboratorio.html#quiz">Quiz</a><a href="laboratorio.html#mapa">Mapa</a><a href="laboratorio.html#empresas">Empresas</a></div>
-    <div><b>VÍVELO RH</b><a href="#kusi">Conoce a Kusi</a><a href="quien-soy.html">Quién soy</a><a href="quien-soy.html#servicios">Servicios</a><a href="#faq">Preguntas frecuentes</a><a href="#precios">Precios</a><a href="#empresas">Empresas y universidades</a><a href="legal.html">Términos y privacidad</a><a href="legal.html#reclamaciones">Libro de Reclamaciones</a></div>
-    <div><b>Legal</b><a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Libro de reclamaciones</a></div>
+    <div><b>VÍVELO RH</b><a href="#kusi">Conoce a Kusi</a><a href="quien-soy.html">Quién soy</a><a href="quien-soy.html#servicios">Servicios</a><a href="#faq">Preguntas frecuentes</a><a href="#precios">Precios</a><a href="#empresas">Empresas y universidades</a></div>
+    <div><b>Legal</b><a href="legal.html">Términos de uso</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#devoluciones">Devoluciones</a><a href="legal.html#reclamaciones">Libro de Reclamaciones</a></div>
   </nav>
   <p class="pie__fin">Empresas, personas y casos ficticios · Las normas se resumen con fines educativos.</p>
 </footer>
@@ -1168,9 +1189,9 @@ function abrirFicha(c, from) {
   document.getElementById('fHard').textContent = c.hard || '';
   document.getElementById('fKusiImg').src = KUSI(c.free ? 'celebra' : 'curioso');
   document.getElementById('fKusi').textContent = c.free
-    ? '¡Este puesto tiene su mes completo! Te acompaño las cuatro semanas.'
+    ? '¡Este puesto está abierto completo! Te acompaño sus diez días.'
     : 'Vive su primer día conmigo. Si te engancha, seguimos juntas el resto de las dos semanas.';
-  document.getElementById('fCta').innerHTML = `<a class="btn btn--go" href="temporada.html#${c.id}">Ver sus dos semanas <span aria-hidden="true">→</span></a><p class="ficha__note">${c.free ? 'Mes completo: nueve capítulos con su propia historia.' : 'Diez días con su propia historia. El primero es gratis.'}</p>`;
+  document.getElementById('fCta').innerHTML = `<a class="btn btn--go" href="temporada.html#${c.id}">Ver sus dos semanas <span aria-hidden="true">→</span></a><p class="ficha__note">${c.free ? 'Abierto completo: diez días con su propia historia.' : 'Diez días con su propia historia. El primero es gratis.'}</p>`;
   document.querySelectorAll('#fCta [data-close]').forEach(a => a.addEventListener('click', () => ficha.close()));
   ficha.showModal();
 }
@@ -1324,7 +1345,7 @@ if (!reduced) {
     const orbita = document.getElementById('orbita'), letra = document.getElementById('ot');
     scroll(p => { orbScroll = p; letra.style.transform = `scale(${(0.7 + p * 0.45).toFixed(3)}) rotate(${((p - 0.5) * -8).toFixed(2)}deg)`; }, { target: orbita, offset: ['start end', 'end start'] });
     const semana = document.getElementById('semana'), track = document.getElementById('strack'), sbar = document.getElementById('sbar'), sclock = document.getElementById('sclock');
-    const days = ['SEMANA 1', 'SEMANA 1', 'SEMANA 2', 'SEMANA 3', 'SEMANA 4'];
+    const days = ['DÍAS 1–2', 'DÍAS 3–4', 'DÍAS 5–6', 'DÍAS 7–8', 'DÍAS 9–10'];
     scroll(p => {
       const dist = track.scrollWidth - innerWidth + 2 * parseFloat(getComputedStyle(track).paddingLeft || 0);
       track.style.transform = `translateX(${-Math.max(0, dist) * p}px)`;
