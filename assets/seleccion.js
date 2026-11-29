@@ -12,7 +12,7 @@ export const PUESTO = {
   fin: { hora: '07:52', titulo: 'Tu primer día empieza ya', txt: 'Rocío te espera en la oficina de RR.HH., al fondo del almacén. Lleva prisa: a las nueve tiene comité.' },
   sinopsis: 'Llegas como analista nueva a una distribuidora de Tacna. Heredas siete procesos a medias, un jefe de almacén que perdió la paciencia y un gerente con «favorcitos». Tienes dos semanas para cubrir al supervisor que falta antes del inventario, sin perder a las personas en el camino.',
   escenario: 'Distribuidora Pacífico Sur S.A.C. (ficticia) · Parque Industrial de Tacna · 180 trabajadores · régimen laboral general',
-  duracion: 'Dos semanas en la historia, diez capítulos (uno por día hábil) y unas cuatro horas para vivirlo, a tu ritmo.',
+  duracion: 'Dos semanas en la historia, diez días hábiles y unas cuatro horas para vivirlo, a tu ritmo.',
   piel: [
     ['Nunca llevas una sola vacante.', 'Lo normal es tener varias abiertas a la vez, cada una en una etapa distinta y con un jefe que cree que la suya es la urgente.'],
     ['La mayor parte del día es coordinar.', 'Llamar, escribir, reprogramar, actualizar el seguimiento y perseguir a los jefes para que den su opinión.'],
@@ -29,7 +29,7 @@ export const PUESTO = {
     nombres: 'Analista de Reclutamiento y Selección · Analista de Atracción de Talento · Reclutador/a',
     formacion: 'Psicología, Administración, Relaciones Industriales o Ingeniería Industrial.',
     donde: 'Empresas medianas y grandes, consultoras de selección, retail y centros de contacto (estos últimos con mucho reclutamiento masivo).',
-    sueldo: 'Varía mucho según ciudad y empresa. En reclutamiento masivo hay avisos con sueldo básico desde S/ 1,500 más bonos por metas. Lo verificaremos por ciudad antes de publicar.',
+    sueldo: 'Varía mucho según ciudad y empresa. En reclutamiento masivo hay avisos con sueldo básico desde S/ 1,500 más bonos por metas.',
   },
   capitulos: [
     { n: 1, semana: 1, dia: 'Semana 1, lunes', titulo: 'Primer día', comp: 'Entender el proceso y tu cartera', resumen: 'Inducción con Rocío, accesos que no funcionan, siete procesos heredados y el correo molesto de Walter.' },

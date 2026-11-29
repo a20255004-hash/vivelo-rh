@@ -2,7 +2,7 @@
 // «desde»: capítulo en que esa persona entra a la historia.
 
 const S = (n, semana, dia, titulo, comp, resumen) => ({ n, semana, dia, titulo, comp, resumen });
-const MES = { duracion: 'Dos semanas, diez capítulos (uno por día hábil) y unas cuatro horas para vivirlo, a tu ritmo.' };
+const MES = { duracion: 'Dos semanas, diez días hábiles y unas cuatro horas para vivirlo, a tu ritmo.' };
 
 export const DATOS = {
 
@@ -20,7 +20,7 @@ export const DATOS = {
         ['Es la puerta de entrada a Selección.', 'Muchas analistas empezaron como asistentes.'],
       ],
       fuentesPiel: 'Basado en avisos de asistentes de selección publicados en portales de empleo peruanos.',
-      mercado: { comun: 'Común: aparece con frecuencia en portales de empleo peruanos.', nombres: 'Asistente de Selección · Asistente de Reclutamiento · Asistente de Atracción de Talento', formacion: 'Psicología, Administración, Relaciones Industriales o carreras técnicas afines.', donde: 'Clínicas, retail, consultoras de selección y empresas de servicios.', sueldo: 'Lo verificaremos por ciudad antes de publicar.' },
+      mercado: { comun: 'Común: aparece con frecuencia en portales de empleo peruanos.', nombres: 'Asistente de Selección · Asistente de Reclutamiento · Asistente de Atracción de Talento', formacion: 'Psicología, Administración, Relaciones Industriales o carreras técnicas afines.', donde: 'Clínicas, retail, consultoras de selección y empresas de servicios.', sueldo: 'Varía según el tamaño de la empresa, el sector y la ciudad.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'Sesenta técnicas', 'Entender el pedido', 'Milena te explica el plan: 60 ingresos en dos semanas para el piso nuevo.'),
         S(2, 1, 'Semana 1, martes', 'El aviso', 'Atraer al público correcto', 'Escribes el aviso, eliges dónde publicarlo y el portal empieza a llenarse de postulaciones que no cumplen lo básico.'),
@@ -75,7 +75,7 @@ export const DATOS = {
         ['Un error se nota al día siguiente.', 'En la cola de tu escritorio.'],
       ],
       fuentesPiel: 'Basado en avisos de asistentes de planillas en portales de empleo peruanos.',
-      mercado: { comun: 'Muy común en todo tipo de empresas.', nombres: 'Asistente de Planillas · Asistente de Remuneraciones · Auxiliar de Planillas', formacion: 'Contabilidad, Administración o carreras técnicas.', donde: 'Retail, restaurantes, servicios, industria y estudios contables.', sueldo: 'Lo verificaremos por ciudad antes de publicar.' },
+      mercado: { comun: 'Muy común en todo tipo de empresas.', nombres: 'Asistente de Planillas · Asistente de Remuneraciones · Auxiliar de Planillas', formacion: 'Contabilidad, Administración o carreras técnicas.', donde: 'Retail, restaurantes, servicios, industria y estudios contables.', sueldo: 'Varía según el tamaño de la empresa, el sector y la ciudad.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'Diciembre', 'Entender el ciclo', 'Hugo te muestra el calendario: gratificación, horas extra, el cierre de un local y la PLAME.'),
         S(2, 1, 'Semana 1, martes', 'Las horas extra', 'Calcular con exactitud', 'Catorce locales mandan sus horas extra y las de Barranco no cuadran con el reloj.'),
@@ -131,7 +131,7 @@ export const DATOS = {
         ['Explicas números a no especialistas.', 'Gerentes, jefes y trabajadores.'],
       ],
       fuentesPiel: 'Basado en avisos de analistas de planillas en Lima publicados en portales de empleo.',
-      mercado: { comun: 'Común en empresas medianas y grandes.', nombres: 'Analista de Planillas · Analista de Remuneraciones · Analista de Nómina', formacion: 'Contabilidad, Administración, Economía o Relaciones Industriales.', donde: 'Logística, minería, retail, banca y servicios.', sueldo: 'Lo verificaremos antes de publicar.' },
+      mercado: { comun: 'Común en empresas medianas y grandes.', nombres: 'Analista de Planillas · Analista de Remuneraciones · Analista de Nómina', formacion: 'Contabilidad, Administración, Economía o Relaciones Industriales.', donde: 'Logística, minería, retail, banca y servicios.', sueldo: 'Varía según el tamaño de la empresa, el sector y la ciudad.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'Migrar', 'Planificar un cambio', 'El sistema nuevo paga su primera planilla real el viernes de la próxima semana.'),
         S(2, 1, 'Semana 1, martes', 'Los conceptos', 'Configurar con criterio', 'Hay 140 conceptos de pago y nadie sabe para qué sirven 30.'),
@@ -187,7 +187,7 @@ export const DATOS = {
         ['Mides lo que pasó.', 'Asistencia, notas y encuestas.'],
       ],
       fuentesPiel: 'Basado en avisos de asistentes de capacitación en portales de empleo peruanos.',
-      mercado: { comun: 'Común en empresas con muchos puntos de venta o plantas.', nombres: 'Asistente de Capacitación · Asistente de Formación · Asistente de Desarrollo', formacion: 'Administración, Psicología, Educación o carreras técnicas.', donde: 'Retail, farmacias, banca y centros de contacto.', sueldo: 'Lo verificaremos antes de publicar.' },
+      mercado: { comun: 'Común en empresas con muchos puntos de venta o plantas.', nombres: 'Asistente de Capacitación · Asistente de Formación · Asistente de Desarrollo', formacion: 'Administración, Psicología, Educación o carreras técnicas.', donde: 'Retail, farmacias, banca y centros de contacto.', sueldo: 'Varía según el tamaño de la empresa, el sector y la ciudad.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'La escuela de cajeros', 'Planificar una capacitación', '120 personas, seis grupos y un aula que se inunda.'),
         S(2, 1, 'Semana 1, martes', 'La plataforma', 'Gestionar lo virtual', 'La mitad de los primeros grupos no puede entrar a AulaNorte.'),
@@ -297,7 +297,7 @@ export const DATOS = {
         ['Mides todo.', 'Tiempo de cobertura, fuentes y tasa de aceptación.'],
       ],
       fuentesPiel: 'Basado en avisos de Talent Acquisition en Perú (empresas de tecnología y servicios) publicados en LinkedIn y portales de empleo.',
-      mercado: { comun: 'Común en empresas de tecnología, consultoras y multinacionales.', nombres: 'Talent Acquisition Partner · IT Recruiter · Especialista de Atracción de Talento', formacion: 'Psicología, Administración o afines; inglés suele ser requisito.', donde: 'Tecnología, banca, consultoras y multinacionales.', sueldo: 'Lo verificaremos antes de publicar.' },
+      mercado: { comun: 'Común en empresas de tecnología, consultoras y multinacionales.', nombres: 'Talent Acquisition Partner · IT Recruiter · Especialista de Atracción de Talento', formacion: 'Psicología, Administración o afines; inglés suele ser requisito.', donde: 'Tecnología, banca, consultoras y multinacionales.', sueldo: 'Varía según el tamaño de la empresa, el sector y la ciudad.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'Doce en dos semanas', 'Entender el negocio', 'Leonardo, el CTO, te pide 12 desarrolladores «buenos y ya» para un cliente de Bogotá.'),
         S(2, 1, 'Semana 1, martes', 'El perfil técnico', 'Traducir lo técnico', '¿Qué es un backend senior? Te toca entenderlo y escribir un aviso que no espante a nadie.'),
@@ -352,7 +352,7 @@ export const DATOS = {
         ['No es organizar fiestas.', 'Aunque a veces te pidan eso.'],
       ],
       fuentesPiel: 'Basado en avisos de analistas de clima y cultura publicados en portales de empleo peruanos.',
-      mercado: { comun: 'Presente en empresas medianas y grandes.', nombres: 'Analista de Clima y Cultura · Analista de Experiencia del Colaborador', formacion: 'Psicología, Administración o afines.', donde: 'Banca, seguros, retail y servicios.', sueldo: 'Lo verificaremos antes de publicar.' },
+      mercado: { comun: 'Presente en empresas medianas y grandes.', nombres: 'Analista de Clima y Cultura · Analista de Experiencia del Colaborador', formacion: 'Psicología, Administración o afines.', donde: 'Banca, seguros, retail y servicios.', sueldo: 'Varía según el tamaño de la empresa, el sector y la ciudad.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'Los resultados', 'Leer datos con cuidado', 'El área de Siniestros saca 42 % de favorabilidad y su gerente ya pide la base.'),
         S(2, 1, 'Semana 1, martes', 'Los comentarios', 'Analizar lo cualitativo', 'Doscientos comentarios abiertos, y algunos mencionan nombres.'),

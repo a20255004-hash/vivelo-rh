@@ -1,7 +1,7 @@
 // Temporadas de VÍVELO RH · grupo D (puestos intermedios y senior). Empresas, personas y casos ficticios.
 
 const S = (n, semana, dia, titulo, comp, resumen) => ({ n, semana, dia, titulo, comp, resumen });
-const MES = { duracion: 'Dos semanas, diez capítulos (uno por día hábil) y unas cuatro horas para vivirlo, a tu ritmo.' };
+const MES = { duracion: 'Dos semanas, diez días hábiles y unas cuatro horas para vivirlo, a tu ritmo.' };
 
 export const DATOS = {
 
@@ -19,7 +19,7 @@ export const DATOS = {
         ['Tu trabajo tarda en verse.', 'Y casi siempre se nota cuando falta.'],
       ],
       fuentesPiel: 'Basado en avisos de analistas de desarrollo organizacional en Lima y regiones.',
-      mercado: { comun: 'Presente en empresas medianas y grandes.', nombres: 'Analista de Desarrollo Organizacional · Analista de Organización y Procesos', formacion: 'Psicología, Ingeniería Industrial, Administración o afines.', donde: 'Banca, cooperativas, retail y empresas en crecimiento.', sueldo: 'Lo verificaremos antes de publicar.' },
+      mercado: { comun: 'Presente en empresas medianas y grandes.', nombres: 'Analista de Desarrollo Organizacional · Analista de Organización y Procesos', formacion: 'Psicología, Ingeniería Industrial, Administración o afines.', donde: 'Banca, cooperativas, retail y empresas en crecimiento.', sueldo: 'Varía según el tamaño de la empresa, el sector y la ciudad.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'La fusión', 'Entender el cambio', 'El anuncio fue el viernes. El lunes nadie sabe a quién reporta.'),
         S(2, 1, 'Semana 1, martes', 'Los duplicados', 'Analizar la estructura', 'Hay dos jefes de créditos y solo un puesto.'),
@@ -73,7 +73,7 @@ export const DATOS = {
         ['Conectas con bonos y ascensos.', 'Por eso todo el mundo mira tus resultados.'],
       ],
       fuentesPiel: 'Basado en avisos de analistas de desempeño y talento en empresas peruanas.',
-      mercado: { comun: 'Presente en empresas medianas y grandes.', nombres: 'Analista de Desempeño · Analista de Gestión del Talento', formacion: 'Psicología, Administración o Ingeniería Industrial.', donde: 'Consumo masivo, banca y multinacionales.', sueldo: 'Lo verificaremos antes de publicar.' },
+      mercado: { comun: 'Presente en empresas medianas y grandes.', nombres: 'Analista de Desempeño · Analista de Gestión del Talento', formacion: 'Psicología, Administración o Ingeniería Industrial.', donde: 'Consumo masivo, banca y multinacionales.', sueldo: 'Varía según el tamaño de la empresa, el sector y la ciudad.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'El 80 %', 'Leer resultados', 'El 80 % de la empresa salió «sobresaliente».'),
         S(2, 1, 'Semana 1, martes', 'Los rezagados', 'Hacer seguimiento', 'Faltan 300 evaluaciones y el plazo vence el viernes.'),
@@ -128,7 +128,7 @@ export const DATOS = {
         ['Usas Excel, SQL o Power BI.', 'Según la empresa.'],
       ],
       fuentesPiel: 'Basado en avisos de HR Analytics y People Analytics en Lima y en comunidades de analistas.',
-      mercado: { comun: 'Creciente en empresas grandes; aún poco frecuente en pymes.', nombres: 'Analista de People Analytics · Analista de HR Analytics · Analista de Información de RR.HH.', formacion: 'Ingeniería Industrial, Estadística, Economía o Administración.', donde: 'Retail, banca, consumo masivo y multinacionales.', sueldo: 'Lo verificaremos antes de publicar.' },
+      mercado: { comun: 'Creciente en empresas grandes; aún poco frecuente en pymes.', nombres: 'Analista de People Analytics · Analista de HR Analytics · Analista de Información de RR.HH.', formacion: 'Ingeniería Industrial, Estadística, Economía o Administración.', donde: 'Retail, banca, consumo masivo y multinacionales.', sueldo: 'Varía según el tamaño de la empresa, el sector y la ciudad.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'Sesenta por ciento', 'Entender la pregunta', 'La gerencia quiere saber en dos semanas por qué se van los vendedores.'),
         S(2, 1, 'Semana 1, martes', 'Los datos sucios', 'Limpiar y unir datos', 'Tres bases, tres formatos y ninguna llave común.'),
@@ -183,7 +183,7 @@ export const DATOS = {
         ['Investigas para aprender.', 'No para buscar culpables.'],
       ],
       fuentesPiel: 'Basado en avisos de supervisores de SST en industria y pesca en el Perú.',
-      mercado: { comun: 'Muy común en industria, pesca, minería y construcción.', nombres: 'Supervisor/a SSOMA · Supervisor/a de Seguridad · Jefe/a de SST', formacion: 'Ingeniería Industrial, de Seguridad o Ambiental, con especialización en SST.', donde: 'Industria, pesca, minería, construcción y energía.', sueldo: 'Lo verificaremos por región antes de publicar.' },
+      mercado: { comun: 'Muy común en industria, pesca, minería y construcción.', nombres: 'Supervisor/a SSOMA · Supervisor/a de Seguridad · Jefe/a de SST', formacion: 'Ingeniería Industrial, de Seguridad o Ambiental, con especialización en SST.', donde: 'Industria, pesca, minería, construcción y energía.', sueldo: 'Varía según el tamaño de la empresa, el sector y la ciudad.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'El año pasado', 'Diagnosticar', 'Revisas el accidente grave del año pasado y lo que cambió desde entonces.'),
         S(2, 1, 'Semana 1, martes', 'Los registros', 'Cumplir la ley', 'El tablero dice 212 días sin accidentes. Los registros dicen otra cosa.'),
@@ -238,7 +238,7 @@ export const DATOS = {
         ['Hay momentos delicados.', 'Despidos, cambios y crisis también se comunican.'],
       ],
       fuentesPiel: 'Basado en avisos de comunicación interna y experiencia del colaborador en Lima.',
-      mercado: { comun: 'Presente en empresas grandes y multinacionales.', nombres: 'Analista de Comunicación Interna · Analista de Employer Branding · People Experience Analyst', formacion: 'Comunicaciones, Marketing, Psicología o Administración.', donde: 'Banca, retail, consumo masivo y tecnología.', sueldo: 'Lo verificaremos antes de publicar.' },
+      mercado: { comun: 'Presente en empresas grandes y multinacionales.', nombres: 'Analista de Comunicación Interna · Analista de Employer Branding · People Experience Analyst', formacion: 'Comunicaciones, Marketing, Psicología o Administración.', donde: 'Banca, retail, consumo masivo y tecnología.', sueldo: 'Varía según el tamaño de la empresa, el sector y la ciudad.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'Las reseñas', 'Diagnosticar la marca', 'Las reseñas en internet hablan de horarios imposibles.'),
         S(2, 1, 'Semana 1, martes', 'El boletín', 'Escribir para todos', 'Nadie lee el boletín interno.'),
@@ -293,7 +293,7 @@ export const DATOS = {
         ['Viajas entre sedes.', 'Lo que pasa en una planta no siempre llega a la otra.'],
       ],
       fuentesPiel: 'Basado en avisos de coordinadores de Gestión Humana publicados en regiones del Perú, como Juliaca y Arequipa.',
-      mercado: { comun: 'Común en empresas medianas de regiones.', nombres: 'Coordinador/a de Gestión Humana · Coordinador/a de RR.HH. · Coordinador/a de Gestión y Desarrollo Humano', formacion: 'Administración, Psicología, Relaciones Industriales o afines, con experiencia previa.', donde: 'Industria, agroindustria, educación y salud en regiones.', sueldo: 'Lo verificaremos por región antes de publicar.' },
+      mercado: { comun: 'Común en empresas medianas de regiones.', nombres: 'Coordinador/a de Gestión Humana · Coordinador/a de RR.HH. · Coordinador/a de Gestión y Desarrollo Humano', formacion: 'Administración, Psicología, Relaciones Industriales o afines, con experiencia previa.', donde: 'Industria, agroindustria, educación y salud en regiones.', sueldo: 'Varía según el tamaño de la empresa, el sector y la ciudad.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'Dos plantas', 'Diagnosticar un área', 'Tus asistentes trabajan cada una a su manera: una en Excel, la otra en un cuaderno.'),
         S(2, 1, 'Semana 1, martes', 'Delegar', 'Organizar a tu equipo', 'Todo pasa por ti y no das abasto.'),
@@ -348,7 +348,7 @@ export const DATOS = {
         ['Rindes cuentas por todo.', 'Costos, clima, cumplimiento y reputación.'],
       ],
       fuentesPiel: 'Basado en avisos de gerencias de RR.HH. en el Perú publicados por empresas y consultoras de búsqueda ejecutiva.',
-      mercado: { comun: 'Pocas vacantes y mucha competencia.', nombres: 'Gerente/a de Gestión Humana · Gerente/a de Recursos Humanos · Gerente/a de Personas', formacion: 'Profesional con maestría o amplia experiencia en RR.HH.', donde: 'Empresas grandes de todos los sectores.', sueldo: 'Muy variable según tamaño. Lo verificaremos antes de publicar.' },
+      mercado: { comun: 'Pocas vacantes y mucha competencia.', nombres: 'Gerente/a de Gestión Humana · Gerente/a de Recursos Humanos · Gerente/a de Personas', formacion: 'Profesional con maestría o amplia experiencia en RR.HH.', donde: 'Empresas grandes de todos los sectores.', sueldo: 'Muy variable según tamaño.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'El diez por ciento', 'Leer la estrategia', 'El directorio pide recortar costos un 10 % y quiere la propuesta en diez días.'),
         S(2, 1, 'Semana 1, martes', 'Tu equipo', 'Liderar líderes', 'Tus jefaturas tienen visiones opuestas y alguien filtró el correo.'),
@@ -403,7 +403,7 @@ export const DATOS = {
         ['Manejas crisis.', 'Una huelga cambia todo en horas.'],
       ],
       fuentesPiel: 'Basado en avisos de jefaturas de relaciones laborales en minería e industria en el Perú.',
-      mercado: { comun: 'Común en empresas grandes con sindicatos: minería, industria y pesca.', nombres: 'Jefe/a de Relaciones Laborales · Superintendente de Relaciones Laborales', formacion: 'Derecho, Relaciones Industriales o Administración, con experiencia en negociación colectiva.', donde: 'Minería, industria, pesca y energía.', sueldo: 'Lo verificaremos antes de publicar.' },
+      mercado: { comun: 'Común en empresas grandes con sindicatos: minería, industria y pesca.', nombres: 'Jefe/a de Relaciones Laborales · Superintendente de Relaciones Laborales', formacion: 'Derecho, Relaciones Industriales o Administración, con experiencia en negociación colectiva.', donde: 'Minería, industria, pesca y energía.', sueldo: 'Varía según el tamaño de la empresa, el sector y la ciudad.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'El anuncio', 'Leer el conflicto', 'El sindicato comunica una huelga indefinida desde el martes de la semana 2 si no hay acuerdo.'),
         S(2, 1, 'Semana 1, martes', 'La estrategia', 'Definir límites', 'La gerencia quiere «mano dura». ¿Cuál es el margen real?'),

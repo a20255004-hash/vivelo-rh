@@ -12,7 +12,7 @@ export const DATOS = {
       completa: true, listos: 10, primero: 'carla', ciudad: 'Arequipa', nota: ['Arequipa', 'Planta textil de fibra de alpaca, 320 trabajadores.'], correo: 'practicas.rrhh@hilandandina.pe',
       sinopsis: 'Empiezas tus prácticas profesionales en una planta textil de Arequipa justo cuando llega el pedido más grande del año: chompas de alpaca para una tienda de Hamburgo. Hay que contratar e inducir a 40 operarias en dos semanas. Tú archivas, coordinas, das tu primera charla y aprendes que en RR.HH. hasta lo pequeño tiene consecuencias.',
       escenario: 'Hilandería Andina S.A.C. (ficticia) · Parque Industrial de Arequipa · 320 trabajadores · régimen laboral general',
-      duracion: 'Dos semanas, diez capítulos (uno por día hábil) y unas cuatro horas para vivirlo, a tu ritmo.',
+      duracion: 'Dos semanas, diez días hábiles y unas cuatro horas para vivirlo, a tu ritmo.',
       rel0: { carla: 0, teofilo: -1, rosa: 0, diego: 1 },
       piel: [
         ['Aprendes mirando… y haciendo lo que nadie quiere.', 'Archivar legajos, foliar, escanear y perseguir firmas es la puerta de entrada al oficio.'],
@@ -22,7 +22,7 @@ export const DATOS = {
         ['Estás cerca de la gente.', 'Muchas veces eres la primera cara de RR.HH. que ve una persona nueva.'],
       ],
       fuentesPiel: 'Basado en convocatorias de practicantes de RR.HH. en Perú y en lo que cuentan practicantes en foros y redes.',
-      mercado: { comun: 'Muy común: casi toda área de RR.HH. mediana o grande tiene practicantes.', nombres: 'Practicante de Gestión Humana · Practicante de Talento · Practicante profesional de RR.HH.', formacion: 'Administración, Psicología, Relaciones Industriales, Ingeniería Industrial o carreras técnicas afines.', donde: 'Industria, retail, banca, consultoras y Estado.', sueldo: 'La subvención no puede ser menor a la remuneración mínima vital cuando se cumple la jornada completa. Lo verificaremos antes de publicar.' },
+      mercado: { comun: 'Muy común: casi toda área de RR.HH. mediana o grande tiene practicantes.', nombres: 'Practicante de Gestión Humana · Practicante de Talento · Practicante profesional de RR.HH.', formacion: 'Administración, Psicología, Relaciones Industriales, Ingeniería Industrial o carreras técnicas afines.', donde: 'Industria, retail, banca, consultoras y Estado.', sueldo: 'La subvención no puede ser menor a la remuneración mínima vital cuando se cumple la jornada completa.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'Bienvenida a planta', 'Entender dónde estás', 'Tu convenio, tu credencial de practicante, el ruido de las máquinas y un archivo con 300 legajos desordenados.'),
         S(2, 1, 'Semana 1, martes', 'Los legajos', 'Cuidar los documentos y los datos', 'Faltan folios, hay DNI vencidos y alguien te pide «una copia del legajo de su vecina».'),
@@ -70,7 +70,7 @@ export const DATOS = {
       completa: true, listos: 10, primero: 'monica', ciudad: 'Ica', nota: ['Ica', 'Agroexportadora de uva de mesa, 1,200 trabajadores en campaña.'], correo: 'planillas@valleverde.pe',
       sinopsis: 'Llegas a una agroexportadora de Ica en plena campaña de uva. En dos semanas la planilla empieza a pasar de 300 a 1,200 personas. Tienes que dar de alta, pagar bien y a tiempo, liquidar a quienes se van y aguantar una inspección. Aquí un error no es un número: es el sueldo de una familia.',
       escenario: 'Agrícola Valle Verde S.A.C. (ficticia) · Valle de Ica · régimen agrario y general · 1,200 trabajadores en campaña',
-      duracion: 'Dos semanas, diez capítulos (uno por día hábil) y unas cuatro horas para vivirlo, a tu ritmo.',
+      duracion: 'Dos semanas, diez días hábiles y unas cuatro horas para vivirlo, a tu ritmo.',
       rel0: { monica: 0, raul: -1, yolanda: 0, joel: 0 },
       piel: [
         ['Tu calendario lo manda el cierre.', 'Todo gira alrededor del cierre de planilla, la PLAME y la fecha de pago.'],
@@ -80,7 +80,7 @@ export const DATOS = {
         ['La campaña lo cambia todo.', 'Altas y bajas masivas en pocos días, con gente que muchas veces no tiene cuenta bancaria.'],
       ],
       fuentesPiel: 'Basado en avisos de analistas de planillas y administración de personal en Perú y en foros de profesionales de planillas.',
-      mercado: { comun: 'Común: toda empresa con planilla propia necesita este rol.', nombres: 'Analista de Planillas · Analista de Compensaciones y Planillas · Asistente de Personal', formacion: 'Contabilidad, Administración, Relaciones Industriales o carreras técnicas afines.', donde: 'Agroindustria, minería, retail, servicios y Estado.', sueldo: 'Varía según ciudad y sector. Lo verificaremos por región antes de publicar.' },
+      mercado: { comun: 'Común: toda empresa con planilla propia necesita este rol.', nombres: 'Analista de Planillas · Analista de Compensaciones y Planillas · Asistente de Personal', formacion: 'Contabilidad, Administración, Relaciones Industriales o carreras técnicas afines.', donde: 'Agroindustria, minería, retail, servicios y Estado.', sueldo: 'Varía según ciudad y sector.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'De 300 a 1,200', 'Entender el ciclo de planilla', 'Mónica te muestra el calendario de la campaña: 900 ingresos en tres semanas.'),
         S(2, 1, 'Semana 1, martes', 'Altas en masa', 'Registrar ingresos a tiempo', '200 personas empiezan hoy y la mitad no tiene sus datos completos.'),
@@ -128,7 +128,7 @@ export const DATOS = {
       completa: true, listos: 10, primero: 'lorena', ciudad: 'Trujillo', nota: ['Trujillo', 'Financiera regional, 600 colaboradores en 40 agencias.'], correo: 'capacitacion@financierachimu.pe',
       sinopsis: 'Una financiera de Trujillo tiene un plan de capacitación que nadie cumple y una mora que crece. Te contratan para que la capacitación sirva de verdad: con poco presupuesto, gerentes que no sueltan a su gente y asesores que ven los cursos como castigo. En dos semanas, tienes que demostrar que aprender cambia resultados.',
       escenario: 'Financiera Chimú S.A. (ficticia) · Trujillo y agencias del norte · 600 colaboradores',
-      duracion: 'Dos semanas, diez capítulos (uno por día hábil) y unas cuatro horas para vivirlo, a tu ritmo.',
+      duracion: 'Dos semanas, diez días hábiles y unas cuatro horas para vivirlo, a tu ritmo.',
       rel0: { lorena: 0, victor: -1, sandra: 0, ronald: 0 },
       piel: [
         ['Capacitar no es dictar cursos.', 'Es detectar qué le falta a la gente para hacer bien su trabajo y comprobar que lo aprendió.'],
@@ -138,7 +138,7 @@ export const DATOS = {
         ['Medir es lo más difícil.', 'Que la gente diga que el curso «estuvo bonito» no prueba que haya aprendido.'],
       ],
       fuentesPiel: 'Basado en avisos de analistas de capacitación en Perú y en comunidades de profesionales de L&D.',
-      mercado: { comun: 'Común en empresas medianas y grandes, sobre todo banca, retail y minería.', nombres: 'Analista de Formación · Analista de Learning & Development · Analista de Desarrollo', formacion: 'Psicología, Educación, Administración o Relaciones Industriales.', donde: 'Banca, retail, centros de contacto, minería y Estado.', sueldo: 'Varía según sector y ciudad. Lo verificaremos por región antes de publicar.' },
+      mercado: { comun: 'Común en empresas medianas y grandes, sobre todo banca, retail y minería.', nombres: 'Analista de Formación · Analista de Learning & Development · Analista de Desarrollo', formacion: 'Psicología, Educación, Administración o Relaciones Industriales.', donde: 'Banca, retail, centros de contacto, minería y Estado.', sueldo: 'Varía según sector y ciudad.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'El plan que nadie cumple', 'Diagnosticar', 'Heredas un plan anual con 30 cursos programados y 8 dictados.'),
         S(2, 1, 'Semana 1, martes', '¿Qué les falta?', 'Detectar necesidades', 'Visitas una agencia y descubres que el problema no es lo que dice el plan.'),
@@ -186,7 +186,7 @@ export const DATOS = {
       completa: true, listos: 10, primero: 'arturo', ciudad: 'Chimbote', nota: ['Chimbote', 'Conservera de pescado, 450 trabajadores y un sindicato.'], correo: 'relaciones.laborales@conservaspacifico.pe',
       sinopsis: 'Llegas a una conservera de Chimbote el mismo día en que el sindicato presenta su pliego de reclamos. Durante dos semanas acompañas la negociación, manejas un caso disciplinario delicado y atiendes una inspección. Aprendes que en relaciones laborales la confianza vale tanto como la ley.',
       escenario: 'Conservas del Pacífico S.A.C. (ficticia) · Chimbote · 450 trabajadores · sindicato de empresa',
-      duracion: 'Dos semanas, diez capítulos (uno por día hábil) y unas cuatro horas para vivirlo, a tu ritmo.',
+      duracion: 'Dos semanas, diez días hábiles y unas cuatro horas para vivirlo, a tu ritmo.',
       rel0: { arturo: 0, lucho: -1, gladys: 0, valeria: 0 },
       piel: [
         ['Lees mucho y escribes con cuidado.', 'Cartas, actas y descargos: cada palabra puede terminar en un juzgado.'],
@@ -196,7 +196,7 @@ export const DATOS = {
         ['Hay días tranquilos y días de crisis.', 'Una paralización o un accidente cambian la agenda en minutos.'],
       ],
       fuentesPiel: 'Basado en avisos de analistas de relaciones laborales en Perú y en experiencias compartidas por profesionales del área.',
-      mercado: { comun: 'Común en empresas con sindicato: industria, minería, pesca y agroindustria.', nombres: 'Analista de Relaciones Laborales · Analista Legal Laboral · Especialista en Relaciones Laborales', formacion: 'Derecho, Relaciones Industriales o Administración.', donde: 'Industria, minería, pesca, construcción y servicios.', sueldo: 'Varía según sector y ciudad. Lo verificaremos por región antes de publicar.' },
+      mercado: { comun: 'Común en empresas con sindicato: industria, minería, pesca y agroindustria.', nombres: 'Analista de Relaciones Laborales · Analista Legal Laboral · Especialista en Relaciones Laborales', formacion: 'Derecho, Relaciones Industriales o Administración.', donde: 'Industria, minería, pesca, construcción y servicios.', sueldo: 'Varía según sector y ciudad.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'El pliego', 'Entender el conflicto', 'El sindicato entrega su pliego: 18 pedidos, desde el bono de producción hasta los uniformes.'),
         S(2, 1, 'Semana 1, martes', 'La falta', 'Investigar antes de sancionar', 'Un operario es acusado de dormir en su turno. La jefa de planta quiere despedirlo hoy.'),
@@ -244,7 +244,7 @@ export const DATOS = {
       completa: false, listos: 10, primero: 'betty', ciudad: 'Piura', nota: ['Piura', 'Cadena de supermercados del norte, 12 tiendas.'], correo: 'rrhh@supernorte.pe',
       sinopsis: 'Una cadena de supermercados de Piura abre su tienda 13 en menos de dos semanas. Eres la asistente de RR.HH. que hace que todo pase: contratos, exámenes médicos, uniformes, credenciales, inducción y la cola de dudas de 45 personas nuevas. Nadie ve tu trabajo hasta que algo falla.',
       escenario: 'Supermercados Norte S.A.C. (ficticia) · Piura · 12 tiendas · 900 colaboradores',
-      duracion: 'Dos semanas, diez capítulos (uno por día hábil) y unas cuatro horas para vivirlo, a tu ritmo.',
+      duracion: 'Dos semanas, diez días hábiles y unas cuatro horas para vivirlo, a tu ritmo.',
       rel0: { betty: 0, cesar: 0, karina: 0, wilmer: -1 },
       piel: [
         ['Eres la persona a la que todos le preguntan todo.', 'Vacaciones, boletas, constancias, uniformes y hasta el horario del bus.'],
@@ -254,7 +254,7 @@ export const DATOS = {
         ['Es una gran escuela.', 'Ves todos los procesos de RR.HH. y descubres cuál te gusta más.'],
       ],
       fuentesPiel: 'Basado en avisos de asistentes de RR.HH. en Perú y en experiencias compartidas en redes profesionales.',
-      mercado: { comun: 'Muy común: es uno de los puestos de entrada más frecuentes.', nombres: 'Asistente de Gestión Humana · Asistente de Personal · Auxiliar de RR.HH.', formacion: 'Administración, Relaciones Industriales, Psicología o carreras técnicas.', donde: 'Retail, servicios, industria y empresas de todo tamaño.', sueldo: 'Varía según ciudad y empresa. Lo verificaremos por región antes de publicar.' },
+      mercado: { comun: 'Muy común: es uno de los puestos de entrada más frecuentes.', nombres: 'Asistente de Gestión Humana · Asistente de Personal · Auxiliar de RR.HH.', formacion: 'Administración, Relaciones Industriales, Psicología o carreras técnicas.', donde: 'Retail, servicios, industria y empresas de todo tamaño.', sueldo: 'Varía según ciudad y empresa.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'Faltan 9 días', 'Planificar una apertura', 'Betty te entrega el cronograma de la tienda 13 y una lista de 45 ingresos.'),
         S(2, 1, 'Semana 1, martes', 'Los exámenes médicos', 'Coordinar con proveedores', 'La clínica solo puede atender a 10 personas por día.'),
@@ -302,7 +302,7 @@ export const DATOS = {
       completa: false, listos: 10, primero: 'jessica', ciudad: 'Lima', nota: ['Lima', 'Centro de contacto, 1,800 asesores.'], correo: 'reclutamiento@contactaperu.pe',
       sinopsis: 'Un centro de contacto de Lima gana una campaña nueva: necesita 120 asesores en tres semanas. Vives las dos primeras: reclutas, filtras, citas y vuelves a citar. Aprendes que en selección masiva los números mandan, pero detrás de cada número hay alguien que necesita trabajar.',
       escenario: 'Contacta Perú S.A.C. (ficticia) · Cercado de Lima · 1,800 asesores',
-      duracion: 'Dos semanas, diez capítulos (uno por día hábil) y unas cuatro horas para vivirlo, a tu ritmo.',
+      duracion: 'Dos semanas, diez días hábiles y unas cuatro horas para vivirlo, a tu ritmo.',
       rel0: { jessica: 0, bruno: -1, alexandra: 0, anthony: 0 },
       piel: [
         ['Vives de metas diarias.', 'Postulantes contactados, citados, evaluados y contratados: cada día se mide.'],
@@ -312,7 +312,7 @@ export const DATOS = {
         ['Se rota mucho.', 'Cuando una campaña termina, empieza otra.'],
       ],
       fuentesPiel: 'Basado en avisos de reclutadores masivos en Perú y en lo que cuentan reclutadores de centros de contacto.',
-      mercado: { comun: 'Muy común en centros de contacto, retail, cobranzas y agroindustria.', nombres: 'Reclutador/a Masivo · Analista de Reclutamiento Masivo · Ejecutivo/a de Atracción', formacion: 'Psicología, Administración o carreras técnicas.', donde: 'Centros de contacto, retail, logística y agroindustria.', sueldo: 'En muchos avisos hay un básico más bonos por metas. Lo verificaremos antes de publicar.' },
+      mercado: { comun: 'Muy común en centros de contacto, retail, cobranzas y agroindustria.', nombres: 'Reclutador/a Masivo · Analista de Reclutamiento Masivo · Ejecutivo/a de Atracción', formacion: 'Psicología, Administración o carreras técnicas.', donde: 'Centros de contacto, retail, logística y agroindustria.', sueldo: 'En muchos avisos hay un básico más bonos por metas.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', '120 en 21 días', 'Planificar con números', 'Jessica te da la meta y un embudo que no cierra.'),
         S(2, 1, 'Semana 1, martes', 'El aviso', 'Atraer al público correcto', 'Tu aviso trae 900 postulaciones… la mitad de otros distritos lejanos.'),
@@ -360,7 +360,7 @@ export const DATOS = {
       completa: false, listos: 10, primero: 'ingrid', ciudad: 'Chiclayo', nota: ['Chiclayo', 'Constructora: edificio de 14 pisos en obra.'], correo: 'sst@constructoralambayeque.pe',
       sinopsis: 'Una constructora de Chiclayo levanta un edificio de 14 pisos y en dos semanas vacía el piso doce. La presión por avanzar es enorme. Tú haces charlas, inspecciones, matrices y registros; y un día, un accidente leve pone a prueba todo lo que el papel decía.',
       escenario: 'Constructora Lambayeque S.A.C. (ficticia) · Chiclayo · 140 trabajadores en obra',
-      duracion: 'Dos semanas, diez capítulos (uno por día hábil) y unas cuatro horas para vivirlo, a tu ritmo.',
+      duracion: 'Dos semanas, diez días hábiles y unas cuatro horas para vivirlo, a tu ritmo.',
       rel0: { ingrid: 0, segundo: -1, jhonatan: 0, marleny: 0 },
       piel: [
         ['Empiezas antes que todos.', 'La charla de cinco minutos es a las 7:00 y tú ya revisaste los equipos.'],
@@ -370,7 +370,7 @@ export const DATOS = {
         ['Cuidas vidas.', 'Lo que haces evita que alguien no vuelva a su casa.'],
       ],
       fuentesPiel: 'Basado en avisos de asistentes de SST en construcción en Perú y en comunidades de prevencionistas.',
-      mercado: { comun: 'Muy común en construcción, minería, industria y logística.', nombres: 'Asistente SSOMA · Asistente de Prevención de Riesgos · Prevencionista', formacion: 'Ingeniería de Seguridad, Ingeniería Industrial, Ambiental o carreras técnicas en SST.', donde: 'Construcción, minería, industria, energía y logística.', sueldo: 'Varía según sector y región. Lo verificaremos antes de publicar.' },
+      mercado: { comun: 'Muy común en construcción, minería, industria y logística.', nombres: 'Asistente SSOMA · Asistente de Prevención de Riesgos · Prevencionista', formacion: 'Ingeniería de Seguridad, Ingeniería Industrial, Ambiental o carreras técnicas en SST.', donde: 'Construcción, minería, industria, energía y logística.', sueldo: 'Varía según sector y región.' },
       capitulos: [
         S(1, 1, 'Semana 1, lunes', 'La charla de las 7:00', 'Hablarle a una cuadrilla', 'Tu primera charla de cinco minutos frente a 60 obreros que quieren empezar ya.'),
         S(2, 1, 'Semana 1, martes', 'La matriz', 'Identificar peligros', 'Revisas la matriz IPERC y no menciona el trabajo en altura del piso 12.'),

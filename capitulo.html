@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Capítulo · Analista de Selección · VÍVELO RH</title>
+<title>Día · Analista de Selección · VÍVELO RH</title>
 <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icono-180.png">
 <meta name="theme-color" content="#0F2A3D">
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VÍVELO RH">
 <meta property="og:locale" content="es_PE">
-<meta property="og:title" content="Capítulo · VÍVELO RH">
+<meta property="og:title" content="Un día de trabajo · VÍVELO RH">
 <meta property="og:description" content="Un día de trabajo en Recursos Humanos: decide, conversa y aprende.">
 <meta property="og:url" content="https://a20255004-hash.github.io/vivelo-rh/capitulo.html">
 <meta property="og:image" content="https://a20255004-hash.github.io/vivelo-rh/assets/og.png">
@@ -573,7 +573,7 @@ try { const t = localStorage.getItem('vivelo-tema'); if (t) document.documentEle
 <div class="inicio" id="inicio" role="dialog" aria-modal="true" aria-labelledby="iniT">
   <img id="iniImg" src="assets/d-lunes.webp" alt="">
   <div class="inicio__in">
-    <p class="inicio__dia" id="iniDia">Capítulo</p>
+    <p class="inicio__dia" id="iniDia">Día</p>
     <h1 id="iniT">…</h1>
     <div class="inicio__reloj" id="iniReloj" aria-hidden="true">07:30</div>
     <p id="iniTxt"></p>
@@ -584,8 +584,8 @@ try { const t = localStorage.getItem('vivelo-tema'); if (t) document.documentEle
 
 <header class="bar">
   <div class="bar__izq">
-    <a class="salir" id="salir" href="temporada.html" aria-label="Salir del capítulo y volver a la temporada">Salir</a>
-    <p class="bar__cap" id="barCap">Capítulo</p>
+    <a class="salir" id="salir" href="temporada.html" aria-label="Salir del día y volver a la temporada">Salir</a>
+    <p class="bar__cap" id="barCap">Día</p>
   </div>
   <div class="reloj" aria-label="Reloj de la jornada">
     <time id="hora">07:30</time>
@@ -684,7 +684,7 @@ if (n <= LISTOS && !tieneAcceso(pid, n)) {
 let mod = null;
 if (n <= LISTOS) { try { mod = await import(REG.cap(n)); } catch (err) { console.error(err); } }
 if (!mod) {
-  document.body.innerHTML = `<div class="no-cap"><div><h1>Este capítulo se está escribiendo</h1><p>Muy pronto podrás vivirlo.</p><a class="btn" href="temporada.html#${pid}">Volver a la temporada</a></div></div>`;
+  document.body.innerHTML = `<div class="no-cap"><div><h1>Este día se está escribiendo</h1><p>Muy pronto podrás vivirlo.</p><a class="btn" href="temporada.html#${pid}">Volver a la temporada</a></div></div>`;
   throw new Error('capítulo no disponible');
 }
 const { CAP, ESCENAS, FUTURO = {}, WSP = [], CORREOS = [], QUIZ = [] } = mod;
@@ -1302,7 +1302,7 @@ function reto() {
     const prevBest = SEL.reto[n] || 0; const record = pts > prevBest;
     if (record) { SEL.reto[n] = pts; guardar(); }
     const msj = aciertos === preguntas.length ? '¡Qué divino! Todo correcto.' : aciertos >= preguntas.length - 1 ? '¡Qué bacán! Casi perfecto.' : aciertos >= preguntas.length / 2 ? 'Bien. Repasa las que fallaste y vuelve a intentarlo.' : 'Este día tuvo mucho. Vuelve a intentarlo: así se aprende.';
-    r.innerHTML = `<div class="reto__in"><div class="reto__fin"><img src="${aciertos >= preguntas.length - 1 ? azar(CELEBRA) : 'assets/esc/logro.webp'}" alt=""><h2>${esc(msj)}</h2><div class="grande">${pts}</div><p>${aciertos} de ${preguntas.length} correctas${record ? ' · tu mejor puntaje en este capítulo' : prevBest ? ` · tu récord es ${prevBest}` : ''}</p><div class="reto__acts"><button class="btn" type="button" id="rOtra">Intentarlo de nuevo</button><button class="btn btn--sec" type="button" id="rFin">Volver al resumen</button></div></div></div>`;
+    r.innerHTML = `<div class="reto__in"><div class="reto__fin"><img src="${aciertos >= preguntas.length - 1 ? azar(CELEBRA) : 'assets/esc/logro.webp'}" alt=""><h2>${esc(msj)}</h2><div class="grande">${pts}</div><p>${aciertos} de ${preguntas.length} correctas${record ? ' · tu mejor puntaje en este día' : prevBest ? ` · tu récord es ${prevBest}` : ''}</p><div class="reto__acts"><button class="btn" type="button" id="rOtra">Intentarlo de nuevo</button><button class="btn btn--sec" type="button" id="rFin">Volver al resumen</button></div></div></div>`;
     r.querySelector('#rOtra').addEventListener('click', () => { salir(); reto(); });
     r.querySelector('#rFin').addEventListener('click', salir); r.querySelector('#rFin').focus();
     if (aciertos === preguntas.length) chispas();
@@ -1384,7 +1384,7 @@ function cierre() {
     </div>
     <h2>Para ti</h2>
     <div class="reflex"><label for="refl" style="display:block;font:800 24px/1.2 var(--f-display);letter-spacing:-.02em;margin-bottom:12px">${esc(CAP.reflexion || '¿Qué fue lo que más te sorprendió de este día?')}</label><textarea id="refl" placeholder="Escribe con tus palabras. Solo lo ves tú.">${esc(refl)}</textarea><p class="err" id="reflOk" style="color:var(--verde)" aria-live="polite"></p><button class="btn btn--sec" type="button" id="guardar">Guardar mi respuesta</button></div>
-    ${sigN ? `<div class="sigue"><div><p style="font-weight:600">Capítulo ${sigN.n} · ${esc(sigN.dia)}</p><h3>${esc(sigN.titulo)}</h3><p>${bloqueado ? `Desbloquea el resto del puesto desde S/ ${PRECIOS.puesto}.`  : hay ? 'Tus decisiones, tus chats y tus correos de hoy viajan contigo.' : 'Este capítulo se está escribiendo. Pronto: más días, personajes y herramientas.'}</p></div><div class="sigue__acts">${hay && !bloqueado ? `<a class="btn" href="${linkCap(sigN.n)}">Empezar el capítulo ${sigN.n}</a>` : bloqueado ? `<a class="btn" href="${linkPrecios(pid)}">Ver precios</a>` : ''}<a class="btn ${hay && !bloqueado ? 'btn--sec' : ''}" href="temporada.html#${pid}">Volver a la temporada</a><button class="btn btn--sec" type="button" id="repetir">Repetir el día</button></div></div>` : ''}
+    ${sigN ? `<div class="sigue"><div><p style="font-weight:600">Día ${sigN.n} · ${esc(sigN.dia)}</p><h3>${esc(sigN.titulo)}</h3><p>${bloqueado ? `Desbloquea el resto del puesto desde S/ ${PRECIOS.puesto}.`  : hay ? 'Tus decisiones, tus chats y tus correos de hoy viajan contigo.' : 'Este día se está escribiendo. Pronto llegarán más días, personajes y herramientas.'}</p></div><div class="sigue__acts">${hay && !bloqueado ? `<a class="btn" href="${linkCap(sigN.n)}">Empezar el día ${sigN.n}</a>` : bloqueado ? `<a class="btn" href="${linkPrecios(pid)}">Ver precios</a>` : ''}<a class="btn ${hay && !bloqueado ? 'btn--sec' : ''}" href="temporada.html#${pid}">Volver a la temporada</a><button class="btn btn--sec" type="button" id="repetir">Repetir el día</button></div></div>` : ''}
   </div>`;
   $('cierre').classList.add('on'); $('cierre').scrollTop = 0; $('avisos').hidden = true; cerrarToast(); cerrarApp();
   pintarPrueba();
@@ -1405,12 +1405,12 @@ $('mLado').addEventListener('click', () => { const on = !$('lado').classList.con
 $('barCap').innerHTML = `${esc(CAP.titulo)}<span>${esc(P.nombre)}</span>`;
 $('relojFin').textContent = CAP.fin;
 $('iniImg').src = CAP.foto || 'assets/foto2/caminan.webp';
-$('iniDia').textContent = `${P.nombre} · Capítulo ${n} · ${CAP.dia}`;
+$('iniDia').textContent = `${P.nombre} · Día ${n} · ${CAP.dia}`;
 $('iniT').textContent = CAP.titulo;
 $('iniTxt').textContent = CAP.apertura || CAP.lugar;
 $('entrar').textContent = CAP.boton || 'Empezar el día';
-if (n > 1 && !prev) { $('iniAviso').hidden = false; $('iniAviso').textContent = `No encontramos tus decisiones del capítulo ${n - 1} en este dispositivo. Empezarás desde un punto neutral.`; }
-else if (prev) { $('iniAviso').hidden = false; $('iniAviso').textContent = `Tus decisiones del capítulo ${n - 1} vienen contigo: medidores, relaciones, chats y correos.`; }
+if (n > 1 && !prev) { $('iniAviso').hidden = false; $('iniAviso').textContent = `No encontramos tus decisiones del día ${n - 1} en este dispositivo. Empezarás desde un punto neutral.`; }
+else if (prev) { $('iniAviso').hidden = false; $('iniAviso').textContent = `Tus decisiones del día ${n - 1} vienen contigo: medidores, relaciones, chats y correos.`; }
 S.visitas = [ESCENAS.findIndex(cumple)];
 pintarCielo(M0); pintarCartera(); pintarPersonas(); pintarMeds(escenaDe(0).show); pintarBandeja(0); pintarEscena(); pintarBadges();
 const ini = $('inicio');

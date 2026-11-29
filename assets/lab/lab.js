@@ -38,7 +38,7 @@ const ESC = n => `assets/3d/scenes/${n}`;
 const PISOS = [
   { id: 'quiz', n: 'Quiz', img: ESC('reunion-sq.webp'), esc3: 'reunion', d: 'Juego rápido de repaso: tiempo, rachas, puntos y tu récord.', k: `${QUIZ.length} preguntas` },
   { id: 'retos', n: 'Retos', img: ESC('balanza-sq.webp'), esc3: 'balanza', d: 'Misiones por niveles sin reloj: desbloquea y gana insignias.', k: `${challenges.levels.flatMap(l => l.sets).length} retos` },
-  { id: 'academia', n: 'Academia', img: ESC('academia-sq.webp'), esc3: 'academia', d: 'Conceptos clave explicados simple o técnico, con pasos y errores comunes.', k: `${concepts.length} conceptos` },
+  { id: 'academia', n: 'Academia', img: ESC('academia-sq.webp'), esc3: 'academia', d: 'Conceptos clave en lenguaje simple o técnico, con pasos y errores comunes.', k: `${concepts.length} conceptos` },
   { id: 'mapa', n: 'Mapa', img: ESC('brujula-sq.webp'), esc3: 'brujula', d: 'Los 30 puestos conectados con las áreas de tu Brújula y su día a día.', k: '30 puestos' },
   { id: 'empresas', n: 'Empresas', img: ESC('corporativo-sq.webp'), esc3: 'corporativo', d: 'Organizaciones del Perú reconocidas por cómo tratan a su gente, con fuentes.', k: `${empresas.list.length} empresas` },
   { id: 'sectores', n: 'Sectores', img: ESC('municipalidad-sq.webp'), esc3: 'municipalidad', d: 'RR.HH. en una empresa privada y en el Estado: qué cambia y por qué.', k: 'Privado y público' },
