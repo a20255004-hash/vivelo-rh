@@ -442,7 +442,7 @@ h2 em{color:var(--accent)}
 .buddy.on{opacity:1;transform:none}
 .buddy__msg{pointer-events:auto;max-width:250px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px 18px 4px 18px;padding:12px 14px;margin:0;font:italic 400 17px/1.3 var(--f-voice);box-shadow:0 14px 34px rgba(15,42,61,.22);transition:opacity .3s,transform .3s var(--ease)}
 .buddy__msg.hide{opacity:0;transform:translateY(8px) scale(.96);pointer-events:none}
-.buddy__btn{pointer-events:auto;width:86px;height:86px;border:0;padding:0;background:none;cursor:pointer;flex:none}
+.buddy__btn{pointer-events:auto;width:132px;height:132px;border:0;padding:0;background:none;cursor:pointer;flex:none}
 .buddy__btn img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(15,42,61,.35));transition:transform .4s var(--spring)}
 .buddy__btn:hover img{transform:translateY(-6px) rotate(-4deg)}
 .buddy__btn.talk img{animation:talk .6s var(--spring)}
@@ -454,7 +454,7 @@ h2 em{color:var(--accent)}
   .title{white-space:normal}
   .caso__grid,.pase{grid-template-columns:1fr}
   .pieza{width:28vw}.pieza:nth-of-type(5),.pieza:nth-of-type(6){display:none}
-  .buddy__btn{width:64px;height:64px}
+  .buddy__btn{width:96px;height:96px}
   .buddy__msg{max-width:200px;font-size:15px}
   .top .logo b{display:none}
   .top nav{gap:6px}
@@ -673,6 +673,21 @@ h2 em{color:var(--accent)}
     </div></div>
     <div class="semana__bar"><i id="sbar"></i></div>
   </div>
+</section>
+
+<section class="pase" id="precios" aria-labelledby="pt" data-kusi="celebra|¡El primer día de cada puesto es gratis! Si te engancha, seguimos juntas.">
+  <div>
+    <p class="eyebrow" style="color:var(--noche)">Precios</p>
+    <h2 id="pt">Prueba gratis.<br>Sigue si te <em>engancha.</em></h2>
+    <p style="font:400 clamp(18px,1.8vw,24px)/1.4 var(--f-voice);max-width:34ch;margin:18px 0 26px">Vive el primer día de cualquier puesto sin pagar. Cuando quieras las dos semanas completas, elige cómo seguir.</p>
+    <p style="display:flex;gap:10px;flex-wrap:wrap;margin:0"><a class="btn btn--go" href="#temporadas" style="background:var(--noche);color:#EEF7FC">Empezar gratis</a><a class="chip" href="precios.html" style="min-height:52px;padding:0 22px">Ver planes y preguntas</a></p>
+  </div>
+  <ul aria-label="Planes">
+    <li><span>Día 1 de los 30 puestos</span><b>Gratis</b></li>
+    <li><span>Un puesto completo, para siempre</span><b id="precioPuesto">S/ 20</b></li>
+    <li><span>Todos los puestos durante 30 días</span><b id="precioPase">S/ 49</b></li>
+    <li><span>Para empresas y universidades</span><b>A medida</b></li>
+  </ul>
 </section>
 
 <section class="caso glow glow--claro" id="caso" aria-labelledby="ct" data-kusi="curioso|Tómate tu tiempo. No hay respuesta perfecta, hay criterio.">
@@ -1075,10 +1090,13 @@ const ficha = document.getElementById('ficha');
 const pauseBtn = document.getElementById('rPause');
 const giraSolo = () => !reduced && !pausaUser && !hover && !foco && !dragging && !ficha.open && visible && !tween;
 new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(rueda);
-rueda.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+// La rueda solo se detiene cuando el cursor está sobre una tarjeta, no sobre el espacio vacío.
+rueda.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') hover = !!e.target.closest('.cargo'); });
 rueda.addEventListener('pointerleave', () => (hover = false));
 const irA = dest => { tween = { from: angle, dest, t0: performance.now() }; };
 rueda.addEventListener('focusin', e => {
+  // Solo el foco con teclado detiene la rueda; el clic con mouse deja el foco puesto y la congelaba.
+  if (!e.target.matches(':focus-visible')) return;
   foco = true;
   const i = +e.target.dataset.i; if (Number.isNaN(i)) return;
   const d = ((-i * step - angle) % 360 + 540) % 360 - 180; irA(angle + d);
@@ -1299,5 +1317,6 @@ if (!reduced) {
   }
 }
 </script>
+<script type="module">import("./assets/acceso.js").then(async A=>{await A.cargarAccesos();const p=document.getElementById("precioPuesto"),q=document.getElementById("precioPase");if(p)p.textContent="S/ "+A.PRECIOS.puesto;if(q)q.textContent="S/ "+A.PRECIOS.pase;}).catch(()=>{});</script>
 </body>
 </html>
