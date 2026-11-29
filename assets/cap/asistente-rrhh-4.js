@@ -77,7 +77,7 @@ const LEY = 'ley', POL = 'politica', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'u1', t: '07:55', ch: 'presencial', who: null, titulo: 'Sobran las XL', banner: 'assets/3d/scenes/retail.webp', lugar: 'Almacén de la tienda 13', show: ['calidad', 'tiempo', 'personas'],
+    id: 'u1', t: '07:55', ch: 'presencial', who: 'martin', titulo: 'Sobran las XL', banner: 'assets/3d/scenes/retail.webp', lugar: 'Almacén de la tienda 13', show: ['calidad', 'tiempo', 'personas'],
     body: (n, F) => `<p>Martín Querevalú, de Logística, tiene 61 años y abre las cajas con un cúter que lleva desde que la cadena tenía dos tiendas. «Aquí está tu problema», dice: 20 polos XL y solo 6 S. ${F.has('copias_entregadas') ? 'Varias cajeras ya te preguntaron por WhatsApp si el uniforme se paga.' : ''}</p><p>Los uniformes se pidieron con las tallas de la tienda 12, porque <mark class="clave">nadie mandó las tallas de la gente nueva</mark>. Mañana es la inducción.</p>`,
     type: 'pick', n: 3, prompt: 'Elige las tres acciones con las que vas a resolver las tallas.', boton: 'Hacer esto', resumen: 'Decidiste',
     cols: ['Acción', 'Lo que implica'],

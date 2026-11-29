@@ -47,7 +47,7 @@ export const CHATS = {
   jessica: { n: 'Jessica Torres', sub: 'Coordinadora de Reclutamiento', who: 'jessica' },
   bruno: { n: 'Bruno Salinas', sub: 'Gerente de la campaña', who: 'bruno' },
   alexandra: { n: 'Alexandra Rivas', sub: 'Postulante', who: 'alexandra' },
-  mateo: { n: 'Mateo Huanca', sub: 'Postulante', c: '#1565C0' },
+  mateo: { n: 'Mateo Huanca', sub: 'Postulante', c: '#1565C0', who: 'mateo' },
 };
 
 export const WSP = [

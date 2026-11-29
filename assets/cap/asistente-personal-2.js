@@ -47,8 +47,8 @@ export const CHATS = {
   raul: { n: 'Ing. Raúl Cárdenas', sub: 'Jefe de fundo', who: 'raul' },
   joel: { n: 'Joel Ramírez', sub: 'Soporte de TI', who: 'joel' },
   yolanda: { n: 'Yolanda Quispe', sub: 'Cosechadora', who: 'yolanda' },
-  teresa: { n: 'Teresa Huamaní', sub: 'Caporala · cuadrilla 7', c: '#B5651D' },
-  wendy: { n: 'Wendy Paredes', sub: 'Practicante de Planillas', c: '#5B6FB5' },
+  teresa: { n: 'Teresa Huamaní', sub: 'Caporala · cuadrilla 7', c: '#B5651D', who: 'teresa' },
+  wendy: { n: 'Wendy Paredes', sub: 'Practicante de Planillas', c: '#5B6FB5', who: 'wendy' },
 };
 
 export const WSP = [
@@ -170,7 +170,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'c4', t: '11:30', ch: 'llamada', who: null, titulo: 'Una fecha «limpia»', banner: 'assets/foto2/tension.webp', show: ['etica', 'cumplimiento', 'confianza'],
+    id: 'c4', t: '11:30', ch: 'llamada', who: 'ricardo', titulo: 'Una fecha «limpia»', banner: 'assets/foto2/tension.webp', show: ['etica', 'cumplimiento', 'confianza'],
     body: (n, F) => `<p>Te llama Ricardo Benavides, gerente de Operaciones. Se oye el aire acondicionado de su oficina en Ica.</p><p>«${F.has('sin_alta') ? 'Los 60 que Raúl mandó directo al surco esta mañana no han firmado contrato. Regístrelos <mark class="clave">con fecha de mañana</mark>, cuando pasen por su mesa' : 'Me dicen que un caporal metió a 12 personas ayer, por la puerta de atrás, sin pasar por su mesa. Regístrelos <mark class="clave">con fecha de hoy</mark>'}. Si ponemos la fecha real, queda a la vista que trabajaron sin pasar por la mesa y SUNAFIL nos multa. Nadie se va a enterar: es un solo día, casi inducción.»</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -226,7 +226,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'c6', t: '16:20', ch: 'whatsapp', who: null, titulo: 'El papel de la AFP', banner: 'assets/foto2/mesa-mujeres.webp', show: ['personas', 'cumplimiento', 'confianza'],
+    id: 'c6', t: '16:20', ch: 'whatsapp', who: 'teresa', titulo: 'El papel de la AFP', banner: 'assets/foto2/mesa-mujeres.webp', show: ['personas', 'cumplimiento', 'confianza'],
     body: (n, F) => `<p>Teresa te escribe: «Señorita, mis chicas tienen miedo de firmar el papel de la AFP. Dicen que les van a quitar plata. ¿Qué les digo?».</p><p>${F.has('teresa_aliada') ? 'Ya la tienes como aliada desde esta mañana. ' : ''}Teresa tiene 58 años, viene de Huancavelica y lleva once campañas. Lo que ella diga en el bus de regreso <mark class="clave">es lo que la cuadrilla va a creer</mark>.</p>`,
     type: 'compose', enviaA: 'teresa', para: 'Para: Teresa Huamaní · Caporala, cuadrilla 7', boton: 'Enviar el WhatsApp',
     prompt: 'Arma tu respuesta eligiendo una frase de cada parte.',

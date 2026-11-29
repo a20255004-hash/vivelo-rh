@@ -50,8 +50,8 @@ export const CHATS = {
   jessica: { n: 'Jessica Torres', sub: 'Coordinadora de Reclutamiento', who: 'jessica' },
   bruno: { n: 'Bruno Salinas', sub: 'Gerente de la campaña', who: 'bruno' },
   alexandra: { n: 'Alexandra Rivas', sub: 'Postulante', who: 'alexandra' },
-  fiorella: { n: 'Fiorella Gamarra', sub: 'Postulante · no seleccionada', c: '#C2185B' },
-  mateo: { n: 'Mateo Huanca', sub: 'Postulante', c: '#1565C0' },
+  fiorella: { n: 'Fiorella Gamarra', sub: 'Postulante · no seleccionada', c: '#C2185B', who: 'fiorella' },
+  mateo: { n: 'Mateo Huanca', sub: 'Postulante', c: '#1565C0', who: 'mateo' },
 };
 
 export const WSP = [
@@ -144,7 +144,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'd3', t: '10:05', ch: 'presencial', who: null, titulo: 'Mateo en la recepción', banner: 'assets/foto2/pasillo.webp', lugar: 'Recepción del edificio · piso 1', show: ['etica', 'personas', 'cumplimiento'],
+    id: 'd3', t: '10:05', ch: 'presencial', who: 'mateo', titulo: 'Mateo en la recepción', banner: 'assets/foto2/pasillo.webp', lugar: 'Recepción del edificio · piso 1', show: ['etica', 'personas', 'cumplimiento'],
     body: () => `<p>Bajas los cuatro pisos. Mateo Huanca, de 27 años, está en su silla de ruedas junto al ascensor malogrado. Vino desde Comas en el Metropolitano y sabe de cobranzas: trabajó dos años en una cooperativa.</p><p>«No pasa nada, señorita, ya estoy acostumbrado.» Pero sí pasa: <mark class="clave">la evaluación es arriba y él está abajo</mark>.</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -232,7 +232,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'd6', t: '15:45', ch: 'whatsapp', who: null, titulo: 'El mensaje para Fiorella', banner: 'assets/foto/cv-mano.webp', show: ['personas', 'etica', 'confianza'],
+    id: 'd6', t: '15:45', ch: 'whatsapp', who: 'fiorella', titulo: 'El mensaje para Fiorella', banner: 'assets/foto/cv-mano.webp', show: ['personas', 'etica', 'confianza'],
     body: () => `<p>Tienes que avisar a los 16 que no pasaron. Empiezas por Fiorella, que te escribió dos veces: «¿Ya saben algo? 🙏». La plantilla de siempre decía: «Su perfil no se ajusta». <mark class="clave">Decides escribirle mejor</mark>.</p>`,
     type: 'compose', enviaA: 'fiorella', para: 'Para: Fiorella Gamarra · Postulante', boton: 'Enviar el mensaje',
     prompt: 'Arma el mensaje eligiendo una frase de cada parte.',

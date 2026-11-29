@@ -44,8 +44,8 @@ export const CHATS = {
   raul: { n: 'Ing. Raúl Cárdenas', sub: 'Jefe de fundo', who: 'raul' },
   joel: { n: 'Joel Ramírez', sub: 'Soporte de TI', who: 'joel' },
   yolanda: { n: 'Yolanda Quispe', sub: 'Cosechadora', who: 'yolanda' },
-  wendy: { n: 'Wendy Paredes', sub: 'Practicante de Planillas', c: '#5B6FB5' },
-  teresa: { n: 'Teresa Huamaní', sub: 'Caporala · cuadrilla 7', c: '#B5651D' },
+  wendy: { n: 'Wendy Paredes', sub: 'Practicante de Planillas', c: '#5B6FB5', who: 'wendy' },
+  teresa: { n: 'Teresa Huamaní', sub: 'Caporala · cuadrilla 7', c: '#B5651D', who: 'teresa' },
   cuadrilla5: { n: 'Cuadrilla 5 · avisos', sub: 'Grupo de la cuadrilla de Yolanda', c: '#0F766E' },
 };
 

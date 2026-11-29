@@ -48,8 +48,8 @@ export const CHATS = {
   bruno: { n: 'Bruno Salinas', sub: 'Gerente de la campaña', who: 'bruno' },
   alexandra: { n: 'Alexandra Rivas', sub: 'Postulante', who: 'alexandra' },
   asesores: { n: 'Asesores Contacta · Piso 3', sub: '212 participantes', c: '#00838F' },
-  walter: { n: 'Wálter Ccori', sub: 'Supervisor de piso', c: '#6D4C41' },
-  fiorella: { n: 'Fiorella Gamarra', sub: 'Postulante', c: '#C2185B' },
+  walter: { n: 'Wálter Ccori', sub: 'Supervisor de piso', c: '#6D4C41', who: 'walter' },
+  fiorella: { n: 'Fiorella Gamarra', sub: 'Postulante', c: '#C2185B', who: 'fiorella' },
 };
 
 export const WSP = [
@@ -137,7 +137,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'f3', t: '11:05', ch: 'presencial', who: null, titulo: 'Los seis de Wálter', banner: 'assets/foto2/acuerdo-manos.webp', lugar: 'Recepción del piso 4', show: ['calidad', 'personas', 'confianza'],
+    id: 'f3', t: '11:05', ch: 'presencial', who: 'walter', titulo: 'Los seis de Wálter', banner: 'assets/foto2/acuerdo-manos.webp', lugar: 'Recepción del piso 4', show: ['calidad', 'personas', 'confianza'],
     body: () => `<p>Wálter Ccori tiene 46 años, llegó de Huancavelica a los 19 y lleva doce años en Contacta. Su equipo es el que menos falta. Trae a seis personas con ropa de domingo. Mientras hablan, contesta una llamada de su mamá en quechua: «Allinmi, mamay».</p><p>«Señorita, estos chicos son mi familia y mis vecinos. Yo respondo por ellos. <mark class="clave">Pásalos directo a la capacitación</mark>: los de Facebook se van; los míos se quedan.»</p>`,
     type: 'choice', dilema: true,
     choices: [

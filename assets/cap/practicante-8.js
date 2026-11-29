@@ -47,7 +47,7 @@ export const CHATS = {
   diego: { n: 'Diego Paredes', sub: 'Practicante de Contabilidad', who: 'diego' },
   teofilo: { n: 'Don Teófilo', sub: 'Jefe de producción', who: 'teofilo' },
   rosa: { n: 'Rosa Huamaní', sub: 'Operaria · tejido', who: 'rosa' },
-  justina: { n: 'Sra. Justina Mamani', sub: 'Supervisora de urdido · turno día', c: '#9C6B30' },
+  justina: { n: 'Sra. Justina Mamani', sub: 'Supervisora de urdido · turno día', c: '#9C6B30', who: 'justina' },
 };
 
 export const WSP = [
@@ -253,7 +253,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'h7', t: '17:00', ch: 'presencial', who: null, titulo: 'Cinco minutos con la gerente', banner: 'assets/3d/scenes/corporativo.webp', lugar: 'Oficina de la Gerencia de Planta', show: ['confianza', 'calidad', 'tiempo'],
+    id: 'h7', t: '17:00', ch: 'presencial', who: 'patricia', titulo: 'Cinco minutos con la gerente', banner: 'assets/3d/scenes/corporativo.webp', lugar: 'Oficina de la Gerencia de Planta', show: ['confianza', 'calidad', 'tiempo'],
     body: () => `<p>La gerente de planta, la ingeniera Patricia Núñez, te recibe con el reloj a la vista y un informe de producción abierto. Carla se sienta a tu lado, sin hablar.</p><p>«Cinco minutos, señorita.» Te sudan las manos. <mark class="clave">El orden de lo que digas importa</mark>.</p>`,
     type: 'secuencia', prompt: 'Ordena tu presentación de cinco minutos. Usa las flechas.', boton: 'Presentar en este orden',
     items: [

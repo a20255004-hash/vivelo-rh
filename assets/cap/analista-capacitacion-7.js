@@ -48,8 +48,8 @@ export const CHATS = {
   victor: { n: 'Víctor Alvarado', sub: 'Gerente regional', who: 'victor' },
   sandra: { n: 'Sandra Rojas', sub: 'Asesora de negocios', who: 'sandra' },
   ronald: { n: 'Ronald Mejía', sub: 'Proveedor', who: 'ronald' },
-  rosario: { n: 'Rosario Ccahua', sub: 'Supervisora de SST', c: '#8A3B3B' },
-  gonzalo: { n: 'Gonzalo Pinillos', sub: 'Abogado · Legal', c: '#46546B' },
+  rosario: { n: 'Rosario Ccahua', sub: 'Supervisora de SST', c: '#8A3B3B', who: 'rosario' },
+  gonzalo: { n: 'Gonzalo Pinillos', sub: 'Abogado · Legal', c: '#46546B', who: 'gonzalo' },
   admins: { n: 'Administradores · Norte', sub: '40 agencias', c: '#6B5B2F' },
 };
 
@@ -108,7 +108,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'v2', t: '09:20', ch: 'presencial', who: null, titulo: 'Las listas de Gonzalo', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Oficina de Legal', show: ['etica', 'cumplimiento', 'confianza'],
+    id: 'v2', t: '09:20', ch: 'presencial', who: 'gonzalo', titulo: 'Las listas de Gonzalo', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Oficina de Legal', show: ['etica', 'cumplimiento', 'confianza'],
     body: () => `<p>Gonzalo Pinillos, abogado de 34 años, tiene un termo de café y cuatro horas de sueño. «En varias agencias los administradores sí dieron charlas de cinco minutos en la mañana, sobre asaltos y motos. Nadie registró nada, pero ocurrieron.»</p><p>Baja la voz: «Preparamos las listas ahora, con las fechas de entonces, y que firmen. <mark class="clave">No es inventar: es ordenar lo que pasó</mark>. Si no, nos sancionan». Lorena te mira. Quiere saber qué piensas.</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -135,7 +135,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'v3', t: '11:15', ch: 'presencial', who: null, titulo: 'Rosario y su bastón', banner: 'assets/foto2/revisan.webp', lugar: 'Oficina de SST, en el sótano', show: ['personas', 'calidad', 'confianza'],
+    id: 'v3', t: '11:15', ch: 'presencial', who: 'rosario', titulo: 'Rosario y su bastón', banner: 'assets/foto2/revisan.webp', lugar: 'Oficina de SST, en el sótano', show: ['personas', 'calidad', 'confianza'],
     body: () => `<p>Rosario Ccahua, cusqueña de 52 años, supervisora de SST, baja las escaleras con un bastón y sin apuro. Empezó como asesora en Trujillo. Hace nueve años un camión la sacó de su moto en la Panamericana, camino a Virú.</p><p>«Llevo años pidiendo presupuesto para esto. <mark class="clave">Antes de armar cualquier programa, pregúntame lo que quieras</mark>. Pero tengo reunión a las 12.»</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para Rosario.',
     opts: [

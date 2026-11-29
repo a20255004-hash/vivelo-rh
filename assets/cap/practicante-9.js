@@ -48,7 +48,7 @@ export const CHATS = {
   diego: { n: 'Diego Paredes', sub: 'Practicante de Contabilidad', who: 'diego' },
   teofilo: { n: 'Don Teófilo', sub: 'Jefe de producción', who: 'teofilo' },
   rosa: { n: 'Rosa Huamaní', sub: 'Operaria · tejido', who: 'rosa' },
-  justina: { n: 'Sra. Justina Mamani', sub: 'Supervisora de urdido · madrina', c: '#9C6B30' },
+  justina: { n: 'Sra. Justina Mamani', sub: 'Supervisora de urdido · madrina', c: '#9C6B30', who: 'justina' },
 };
 
 export const WSP = [
@@ -132,7 +132,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'j3', t: '10:40', ch: 'presencial', who: null, titulo: '«Me falta plata»', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Ventanilla de RR.HH.', show: ['personas', 'calidad', 'cumplimiento'],
+    id: 'j3', t: '10:40', ch: 'presencial', who: 'kiara', titulo: '«Me falta plata»', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Ventanilla de RR.HH.', show: ['personas', 'calidad', 'cumplimiento'],
     body: () => `<p>Ya se hizo el abono. En la ventanilla aparece Kiara, de 19 años, de la segunda convocatoria, con el celular en la mano y la app del banco abierta. Le tiembla la voz.</p><p>«Señorita, me depositaron menos de lo que me dijeron. <mark class="clave">Me falta plata</mark>.»</p>`,
     type: 'secuencia', prompt: 'Ordena cómo atiendes un reclamo de pago. Usa las flechas.', boton: 'Atender así',
     items: [

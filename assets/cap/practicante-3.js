@@ -201,7 +201,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'c5', t: '13:10', ch: 'presencial', who: null, titulo: 'Chochoca de miércoles', banner: 'assets/foto/cafe.webp', lugar: 'Comedor de la planta', show: ['personas', 'confianza'],
+    id: 'c5', t: '13:10', ch: 'presencial', who: 'justina', titulo: 'Chochoca de miércoles', banner: 'assets/foto/cafe.webp', lugar: 'Comedor de la planta', show: ['personas', 'confianza'],
     body: (n, F) => `<p>En el comedor huele a chochoca y a charqui frito. La señora Justina Mamani te hace espacio en su mesa${F.has('vecina_protegida') ? ': «Marleni me contó que le tuviste sus papeles listos. Eres derechita, hijita»' : ''}.</p><p>Te ve con los CV debajo del brazo. «¿Don Teófilo te está pidiendo chicas jóvenes? <mark class="clave">Ay, ese hombre</mark>… Desde que enviudó vive en la planta. Nadie lo reemplaza ni en vacaciones.»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

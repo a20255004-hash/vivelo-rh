@@ -46,11 +46,11 @@ export const CHATS = {
   raul: { n: 'Ing. Raúl Cárdenas', sub: 'Jefe de fundo', who: 'raul' },
   joel: { n: 'Joel Ramírez', sub: 'Soporte de TI', who: 'joel' },
   yolanda: { n: 'Yolanda Quispe', sub: 'Cosechadora', who: 'yolanda' },
-  ricardo: { n: 'Ricardo Benavides', sub: 'Gerente de Operaciones', c: '#334155' },
-  teresa: { n: 'Teresa Huamaní', sub: 'Caporala · cuadrilla 7', c: '#B5651D' },
+  ricardo: { n: 'Ricardo Benavides', sub: 'Gerente de Operaciones', c: '#334155', who: 'ricardo' },
+  teresa: { n: 'Teresa Huamaní', sub: 'Caporala · cuadrilla 7', c: '#B5651D', who: 'teresa' },
   fidel: { n: 'Fidel Choque', sub: 'Delegado · cuadrilla 12', c: '#7A3E9D' },
-  wendy: { n: 'Wendy Paredes', sub: 'Practicante de Planillas', c: '#5B6FB5' },
-  angel: { n: 'Ángel Paucar', sub: 'Supervisor · cuadrilla 12', c: '#92400E' },
+  wendy: { n: 'Wendy Paredes', sub: 'Practicante de Planillas', c: '#5B6FB5', who: 'wendy' },
+  angel: { n: 'Ángel Paucar', sub: 'Supervisor · cuadrilla 12', c: '#92400E', who: 'angel' },
   cuadrillas: { n: 'Avisos a cuadrillas', sub: 'Caporales y delegados', c: '#0F766E' },
 };
 

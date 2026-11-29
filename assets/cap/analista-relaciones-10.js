@@ -50,10 +50,10 @@ export const CHATS = {
   lucho: { n: 'Lucho Paredes', sub: 'Secretario general del sindicato', who: 'lucho' },
   gladys: { n: 'Gladys Ruiz', sub: 'Jefa de planta', who: 'gladys' },
   valeria: { n: 'Valeria Castro', sub: 'Abogada laboralista', who: 'valeria' },
-  marcos: { n: 'Marcos Huamán', sub: 'Operario · línea 2', c: '#5B4636' },
-  yenny: { n: 'Yenny Ríos', sub: 'Operaria · personal de la contratista', c: '#2E7D6B' },
+  marcos: { n: 'Marcos Huamán', sub: 'Operario · línea 2', c: '#5B4636', who: 'marcos' },
+  yenny: { n: 'Yenny Ríos', sub: 'Operaria · personal de la contratista', c: '#2E7D6B', who: 'yenny' },
   rosa: { n: 'Rosa Ipanaqué', sub: 'Operaria de envasado', c: '#B0563A' },
-  gerente: { n: 'Ing. Fernando Olaechea', sub: 'Gerente general', c: '#3B3B3B' },
+  gerente: { n: 'Ing. Fernando Olaechea', sub: 'Gerente general', c: '#3B3B3B', who: 'olaechea' },
 };
 
 export const WSP = [

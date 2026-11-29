@@ -42,7 +42,7 @@ export const CHATS = {
   jessica: { n: 'Jessica Torres', sub: 'Coordinadora de Reclutamiento', who: 'jessica' },
   bruno: { n: 'Bruno Salinas', sub: 'Gerente de la campaña', who: 'bruno' },
   aprobados: { n: 'Aprobados Feria SJL', sub: '28 participantes', c: '#00838F' },
-  walter: { n: 'Wálter Ccori', sub: 'Supervisor de piso', c: '#6D4C41' },
+  walter: { n: 'Wálter Ccori', sub: 'Supervisor de piso', c: '#6D4C41', who: 'walter' },
   luis: { n: 'Luis Paredes', sub: 'Postulante', c: '#455A64' },
   asesores: { n: 'Asesores Contacta · Piso 3', sub: '212 participantes', c: '#00838F' },
 };

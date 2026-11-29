@@ -129,7 +129,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'p3', t: '08:30', ch: 'documento', who: null, titulo: 'El permiso de Elmer', banner: 'assets/foto/mesa-papeles.webp', lugar: 'Piso 11', show: ['cumplimiento', 'calidad'],
+    id: 'p3', t: '08:30', ch: 'documento', who: 'elmer', titulo: 'El permiso de Elmer', banner: 'assets/foto/mesa-papeles.webp', lugar: 'Piso 11', show: ['cumplimiento', 'calidad'],
     body: (n, F) => `<p>Elmer te alcanza el formato, doblado en cuatro y con una mancha de café. ${F.has('permiso_firme') ? 'La cuadrilla espera sentada en el piso 11, mirando el reloj.' : 'La cuadrilla sigue trabajando arriba mientras lo lees.'}</p><p>Antes de poner tu firma, <mark class="clave">lees cada línea como si tu nombre dependiera de ella</mark>. Depende.</p>`,
     type: 'flag', prompt: 'Marca lo que impide firmar el permiso o lo que debe corregirse.',
     doc: { t: 'Permiso de trabajo en altura N.° 012', sub: 'Encofrados del Norte · Piso 12 · Edificio Los Algarrobos' },

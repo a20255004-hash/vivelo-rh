@@ -43,7 +43,7 @@ export const CHATS = {
   jessica: { n: 'Jessica Torres', sub: 'Coordinadora de Reclutamiento', who: 'jessica' },
   bruno: { n: 'Bruno Salinas', sub: 'Gerente de la campaña', who: 'bruno' },
   alexandra: { n: 'Alexandra Rivas', sub: 'Postulante', who: 'alexandra' },
-  gladys: { n: 'Gladys Quispe', sub: 'Postulante · 51 años', c: '#7A4E9C' },
+  gladys: { n: 'Gladys Quispe', sub: 'Postulante · 51 años', c: '#7A4E9C', who: 'gladys' },
   kenyi: { n: 'Kenyi · Marketing', sub: 'Redes de Contacta Perú', c: '#1F8A70' },
 };
 

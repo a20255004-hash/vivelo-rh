@@ -53,9 +53,9 @@ export const CHATS = {
   lucho: { n: 'Lucho Paredes', sub: 'Secretario general del sindicato', who: 'lucho' },
   gladys: { n: 'Gladys Ruiz', sub: 'Jefa de planta', who: 'gladys' },
   valeria: { n: 'Valeria Castro', sub: 'Abogada laboralista', who: 'valeria' },
-  patricia: { n: 'Patricia Salcedo', sub: 'Jefa de Finanzas', c: '#6B4E9B' },
-  milagros: { n: 'Milagros Chero', sub: 'Asistente de RR.HH. · asistencia y planillas', c: '#2F6B3F' },
-  yenny: { n: 'Yenny Ríos', sub: 'Operaria · personal de la contratista', c: '#2E7D6B' },
+  patricia: { n: 'Patricia Salcedo', sub: 'Jefa de Finanzas', c: '#6B4E9B', who: 'patricia' },
+  milagros: { n: 'Milagros Chero', sub: 'Asistente de RR.HH. · asistencia y planillas', c: '#2F6B3F', who: 'milagros' },
+  yenny: { n: 'Yenny Ríos', sub: 'Operaria · personal de la contratista', c: '#2E7D6B', who: 'yenny' },
 };
 
 export const WSP = [
@@ -160,7 +160,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'p3', t: '11:10', ch: 'presencial', who: null, titulo: '«Que firmen que no reclaman más»', banner: 'assets/foto2/reunion-circulos.webp', lugar: 'Oficina de gerencia', show: ['etica', 'cumplimiento', 'confianza'],
+    id: 'p3', t: '11:10', ch: 'presencial', who: 'olaechea', titulo: '«Que firmen que no reclaman más»', banner: 'assets/foto2/reunion-circulos.webp', lugar: 'Oficina de gerencia', show: ['etica', 'cumplimiento', 'confianza'],
     body: () => `<p>El ingeniero Olaechea aprueba la planilla adicional con un suspiro largo. Pero pone una condición: «Al recibir, que cada uno firme una hoja: <mark class="clave">“declaro que no tengo nada más que reclamar por ningún concepto”</mark>. Pago una vez y se acabó».</p><p>Valeria está en una llamada. La respuesta la tienes que dar tú.</p>`,
     type: 'choice', dilema: true,
     choices: [

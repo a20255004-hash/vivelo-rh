@@ -42,8 +42,8 @@ export const CHATS = {
   grupo: { n: 'SSOMA Obra Chiclayo', sub: 'Ingrid y tú', c: '#F2A900' },
   ingrid: { n: 'Ing. Ingrid Delgado', sub: 'Supervisora SSOMA', who: 'ingrid' },
   segundo: { n: 'Don Segundo Vílchez', sub: 'Maestro de obra', who: 'segundo' },
-  renzo: { n: 'Ing. Renzo Cáceres', sub: 'Residente de obra', c: '#3B6EA8' },
-  wilmer: { n: 'Wilmer Tantaleán', sub: 'Almacén de obra', c: '#7A5C3E' },
+  renzo: { n: 'Ing. Renzo Cáceres', sub: 'Residente de obra', c: '#3B6EA8', who: 'renzo' },
+  wilmer: { n: 'Wilmer Tantaleán', sub: 'Almacén de obra', c: '#7A5C3E', who: 'wilmer' },
 };
 
 export const WSP = [
@@ -70,7 +70,7 @@ const LEY = 'ley', POL = 'politica', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'a1', t: '06:45', ch: 'documento', who: null, titulo: 'Tu checklist', banner: 'assets/3d/scenes/almacen.webp', lugar: 'Almacén de obra', show: ['calidad', 'cumplimiento'],
+    id: 'a1', t: '06:45', ch: 'documento', who: 'wilmer', titulo: 'Tu checklist', banner: 'assets/3d/scenes/almacen.webp', lugar: 'Almacén de obra', show: ['calidad', 'cumplimiento'],
     body: (n, F) => `<p>El almacén huele a petróleo y a cartón mojado. Wilmer, 52 años, de Cutervo, prende el foco y te señala el fondo: los arneses cuelgan de un fierro, al lado de dos bidones.${F.has('arneses_alerta') ? ' «Ya le dije, ingeniera: unos están viejitos.»' : ' «¿Los va a revisar todos? Nadie los revisa desde que llegaron.»'}</p><p>Antes de tocar el primero, armas tu checklist. <mark class="clave">Lo que no está en la lista, no se revisa</mark>.</p>`,
     type: 'builder', prompt: 'Elige qué revisarás en cada parte del equipo.', boton: 'Empezar la inspección',
     bloques: [
@@ -134,7 +134,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'a3', t: '09:05', ch: 'presencial', who: null, titulo: 'La auditora', banner: 'assets/foto/reunion-jefa.webp', lugar: 'Oficina de obra', show: ['confianza', 'cumplimiento', 'etica'],
+    id: 'a3', t: '09:05', ch: 'presencial', who: 'salazar', titulo: 'La auditora', banner: 'assets/foto/reunion-jefa.webp', lugar: 'Oficina de obra', show: ['confianza', 'cumplimiento', 'etica'],
     body: (n, F) => `<p>La ingeniera Patricia Salazar, de la supervisión del cliente, llega puntual con un termo de café y una tablet. Tiene unos 50 años y fama de leer todo.${F.has('matriz_fecha') ? ' Pasa las hojas de la matriz y se detiene en la primera: «Dice octubre, pero solo llega al piso 8. ¿Me explican?». Renzo mira al techo.' : F.has('matriz_real') ? ' Pasa las hojas de la matriz y se detiene en las filas del piso 12: «Esto se nota hecho en obra. Bien».' : ''}</p><p>Luego te mira a ti: «¿Y el registro de inspección de arneses?». <mark class="clave">Lo tienes desde hace una hora, con tres equipos en rojo</mark>.</p>`,
     type: 'choice', cotidiano: true,
     choices: [

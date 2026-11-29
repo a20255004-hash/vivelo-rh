@@ -45,7 +45,7 @@ export const CHATS = {
   victor: { n: 'Víctor Alvarado', sub: 'Gerente regional', who: 'victor' },
   sandra: { n: 'Sandra Rojas', sub: 'Asesora de negocios', who: 'sandra' },
   ronald: { n: 'Ronald Mejía', sub: 'Proveedor', who: 'ronald' },
-  nando: { n: 'Nando Cruz', sub: 'Administrador · Agencia El Porvenir', c: '#8A5A2B' },
+  nando: { n: 'Nando Cruz', sub: 'Administrador · Agencia El Porvenir', c: '#8A5A2B', who: 'nando' },
 };
 
 export const WSP = [
@@ -91,7 +91,7 @@ export const ESCENAS = [
     mirada: { ve: 'Una analista de capacitación que llega a una agencia suele ser vista como alguien que viene a evaluar. Presentarse como aprendiz baja las defensas, y la gente cuenta lo que de verdad pasa.' },
   },
   {
-    id: 'q2', t: '08:10', ch: 'presencial', who: null, titulo: 'El comité de mora', banner: 'assets/foto/equipo-rojo.webp', lugar: 'Agencia El Porvenir · sala de reuniones', show: ['calidad', 'confianza', 'tiempo'],
+    id: 'q2', t: '08:10', ch: 'presencial', who: 'nando', titulo: 'El comité de mora', banner: 'assets/foto/equipo-rojo.webp', lugar: 'Agencia El Porvenir · sala de reuniones', show: ['calidad', 'confianza', 'tiempo'],
     body: () => `<p>Doce asesores de pie alrededor de una mesa. En la pared, un papelógrafo con la mora de cada uno en rojo. Nando, 38 años, camisa remangada, va nombre por nombre: «Kevin, ¿cuánto recuperaste?». Kevin baja la mirada.</p><p>Al terminar, Nando te da cinco minutos antes de abrir la agencia. <mark class="clave">Solo alcanzas a hacerle dos preguntas</mark>.</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para Nando.',
     opts: [
@@ -112,7 +112,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'q3', t: '09:40', ch: 'llamada', who: null, titulo: 'Kevin cobra', banner: 'assets/foto2/callcenter.webp', lugar: 'Escritorio de Kevin', show: ['cumplimiento', 'personas', 'calidad'],
+    id: 'q3', t: '09:40', ch: 'llamada', who: 'kevin', titulo: 'Kevin cobra', banner: 'assets/foto2/callcenter.webp', lugar: 'Escritorio de Kevin', show: ['cumplimiento', 'personas', 'calidad'],
     body: () => `<p>Kevin Paredes tiene 23 años, es de Otuzco y estudia Contabilidad de noche. Es su tercer mes. Te deja sentarte a su lado mientras hace sus llamadas de cobranza con el celular de la agencia.</p><p>Habla rápido y fuerte, como alguien que se aprendió un guion de memoria. <mark class="clave">Tú solo escuchas</mark>.</p>`,
     type: 'calls',
     calls: [['Sra. Rosa Huamán · taller de calzado · 12 días de atraso', 'Contesta, con máquinas de coser de fondo', 'Kevin: «Señora, si hoy no paga la reporto a la central de riesgo y no le van a prestar en ningún lado». Ella: «Joven, se me cayó el pedido para Lima. El sábado le pago algo». Kevin cuelga sin acordar monto ni día.'], ['Vecina de don Julio · número de referencia', 'Contesta la vecina', 'Kevin: «Dígale a don Julio que debe tres cuotas y que me llame urgente». La vecina responde: «Ya, yo le aviso… ¿tres cuotas, dice?».'], ['Don Julio Esquivel · bodega · 25 días de atraso', 'No contesta', 'Kevin anota en su cuaderno: «Volver a llamar 8:30 p. m., a esa hora sí está».']],
@@ -172,7 +172,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'q5', t: '13:15', ch: 'presencial', who: null, titulo: 'Lo que dijo Milagros', banner: 'assets/foto/cafe.webp', lugar: 'Puesto de menú en el mercado de El Porvenir', show: ['etica', 'personas', 'confianza'],
+    id: 'q5', t: '13:15', ch: 'presencial', who: 'milagros', titulo: 'Lo que dijo Milagros', banner: 'assets/foto/cafe.webp', lugar: 'Puesto de menú en el mercado de El Porvenir', show: ['etica', 'personas', 'confianza'],
     body: () => `<p>Menú de diez soles: sopa de trigo y seco de cabrito. Sandra se fue a otra visita. Milagros come rápido, mirando el celular: su hija sale del jardín a las dos.</p><p>De pronto baja la voz: «Señorita, ¿le digo algo? Nando nos pide que <mark class="clave">“redondeemos” las ventas en la evaluación para que el crédito pase el puntaje</mark>. Si no llego a la meta, no hay bono, y con el básico no me alcanza. Pero no diga que fui yo».</p>`,
     type: 'choice', dilema: true,
     choices: [

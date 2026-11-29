@@ -45,7 +45,7 @@ export const CHATS = {
   cesar: { n: 'César Chunga', sub: 'Analista de Planillas', who: 'cesar' },
   wilmer: { n: 'Wilmer Sosa', sub: 'Jefe de la tienda 13', who: 'wilmer' },
   karina: { n: 'Karina Zapata', sub: 'Cajera nueva', who: 'karina' },
-  pamela: { n: 'Pamela Ruesta', sub: 'Coordinadora · Clínica San Miguel', c: '#2B6CB0' },
+  pamela: { n: 'Pamela Ruesta', sub: 'Coordinadora · Clínica San Miguel', c: '#2B6CB0', who: 'pamela' },
 };
 
 export const WSP = [
@@ -204,7 +204,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'm5', t: '14:30', ch: 'presencial', who: null, titulo: 'Don Teodoro', banner: 'assets/foto/mentora.webp', lugar: 'Pasillo de la clínica', show: ['etica', 'personas', 'cumplimiento'],
+    id: 'm5', t: '14:30', ch: 'presencial', who: 'teodoro', titulo: 'Don Teodoro', banner: 'assets/foto/mentora.webp', lugar: 'Pasillo de la clínica', show: ['etica', 'personas', 'cumplimiento'],
     body: (n, F) => `<p>Teodoro Huamán tiene 54 años, viene de Ayabaca y lleva treinta haciendo pan. Lo contrataron como maestro panadero: el horno de la tienda 13 prende a las 3 de la mañana. Sale del consultorio con su certificado: <mark class="clave">apto con restricciones</mark>.</p><p>«Señorita, es la presión nomás. Tomo mi pastilla todos los días.» ${F.has('wilmer_sin_diagnosticos') ? 'Wilmer ya sabe que hay una restricción de turno, y te llama para decirte que mejor busquen «a alguien joven».' : 'Wilmer se entera por el grupo de supervisores y te llama: «Busquemos a alguien joven y ya».'}</p>`,
     type: 'choice', dilema: true,
     choices: [

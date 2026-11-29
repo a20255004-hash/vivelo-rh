@@ -44,7 +44,7 @@ export const CHATS = {
   diego: { n: 'Diego Paredes', sub: 'Practicante de Contabilidad', who: 'diego' },
   teofilo: { n: 'Don Teófilo', sub: 'Jefe de producción', who: 'teofilo' },
   rosa: { n: 'Rosa Huamaní', sub: 'Operaria nueva', who: 'rosa' },
-  hugo: { n: 'Hugo Llerena', sub: 'Mantenimiento · turno noche', c: '#7A4A2E' },
+  hugo: { n: 'Hugo Llerena', sub: 'Mantenimiento · turno noche', c: '#7A4A2E', who: 'hugo' },
 };
 
 export const WSP = [
@@ -155,7 +155,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'b4', t: '11:40', ch: 'presencial', who: null, titulo: '«Es para mi vecina»', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Ventanilla de RR.HH.', show: ['etica', 'cumplimiento', 'personas'],
+    id: 'b4', t: '11:40', ch: 'presencial', who: 'justina', titulo: '«Es para mi vecina»', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Ventanilla de RR.HH.', show: ['etica', 'cumplimiento', 'personas'],
     body: () => `<p>La señora Justina Mamani, urdidora con 22 años en la planta, se apoya en la ventanilla. Trae su credencial colgada y un táper de queso helado para Carla.</p><p>«Hijita, mi vecina Marleni trabaja en acabados y está en su turno. El banco le pide su contrato y sus boletas para un préstamo. <mark class="clave">Ella me mandó a recogerlos</mark>, mira, aquí tengo foto de su DNI en mi celular.»</p>`,
     type: 'choice', dilema: true,
     choices: [

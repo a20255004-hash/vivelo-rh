@@ -46,13 +46,13 @@ export const CHATS = {
   raul: { n: 'Ing. Raúl Cárdenas', sub: 'Jefe de fundo', who: 'raul' },
   joel: { n: 'Joel Ramírez', sub: 'Soporte de TI', who: 'joel' },
   yolanda: { n: 'Yolanda Quispe', sub: 'Cosechadora', who: 'yolanda' },
-  ricardo: { n: 'Ricardo Benavides', sub: 'Gerente de Operaciones', c: '#334155' },
-  wendy: { n: 'Wendy Paredes', sub: 'Practicante de Planillas', c: '#5B6FB5' },
-  hugo: { n: 'Don Hugo Arce', sub: 'Contador externo', c: '#57534E' },
+  ricardo: { n: 'Ricardo Benavides', sub: 'Gerente de Operaciones', c: '#334155', who: 'ricardo' },
+  wendy: { n: 'Wendy Paredes', sub: 'Practicante de Planillas', c: '#5B6FB5', who: 'wendy' },
+  hugo: { n: 'Don Hugo Arce', sub: 'Contador externo', c: '#57534E', who: 'hugo' },
   yusbely: { n: 'Yusbely Rangel', sub: 'Cosechadora · cuadrilla 3', c: '#BE185D' },
-  angel: { n: 'Ángel Paucar', sub: 'Exsupervisor · ya en Palpa', c: '#92400E' },
+  angel: { n: 'Ángel Paucar', sub: 'Exsupervisor · ya en Palpa', c: '#92400E', who: 'angel' },
   fidel: { n: 'Fidel Choque', sub: 'Supervisor · cuadrilla 12', c: '#7A3E9D' },
-  teresa: { n: 'Teresa Huamaní', sub: 'Caporala · cuadrilla 7', c: '#B5651D' },
+  teresa: { n: 'Teresa Huamaní', sub: 'Caporala · cuadrilla 7', c: '#B5651D', who: 'teresa' },
 };
 
 export const WSP = [

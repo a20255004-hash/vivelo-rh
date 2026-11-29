@@ -43,7 +43,7 @@ export const CHATS = {
   segundo: { n: 'Don Segundo Vílchez', sub: 'Maestro de obra', who: 'segundo' },
   jhonatan: { n: 'Jhonatan Ñique', sub: 'Ayudante de obra', who: 'jhonatan' },
   marleny: { n: 'Marleny Flores', sub: 'Representante en el comité', who: 'marleny' },
-  renzo: { n: 'Ing. Renzo Cáceres', sub: 'Residente de obra', c: '#3B6EA8' },
+  renzo: { n: 'Ing. Renzo Cáceres', sub: 'Residente de obra', c: '#3B6EA8', who: 'renzo' },
 };
 
 export const WSP = [
@@ -135,7 +135,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'f4', t: '12:30', ch: 'presencial', who: null, titulo: '«Hablemos de los números»', banner: 'assets/foto2/tension.webp', lugar: 'Oficina de obra', show: ['etica', 'cumplimiento', 'confianza'],
+    id: 'f4', t: '12:30', ch: 'presencial', who: 'renzo', titulo: '«Hablemos de los números»', banner: 'assets/foto2/tension.webp', lugar: 'Oficina de obra', show: ['etica', 'cumplimiento', 'confianza'],
     body: (n, F) => `<p>Renzo tiene tu informe impreso, con dos líneas marcadas en amarillo.${F.has('accidente_oculto') ? ' Una de ellas dice «accidente con descanso médico: 1». «Eso quedó como primeros auxilios, ¿te acuerdas?»' : ''}</p><p>«La gerencia compara obras. Con un accidente y un incidente, nos ponen en rojo y se cae el bono de todo el equipo, Segundo incluido. <mark class="clave">Pon “cero accidentes incapacitantes” y el incidente en un anexo</mark>. Es lo mismo, dicho de otra forma.»</p>`,
     type: 'choice', dilema: true,
     choices: [

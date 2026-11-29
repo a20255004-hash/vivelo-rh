@@ -47,8 +47,8 @@ export const CHATS = {
   lucho: { n: 'Lucho Paredes', sub: 'Secretario general del sindicato', who: 'lucho' },
   gladys: { n: 'Gladys Ruiz', sub: 'Jefa de planta', who: 'gladys' },
   valeria: { n: 'Valeria Castro', sub: 'Abogada laboralista', who: 'valeria' },
-  renzo: { n: 'Renzo Távara', sub: 'Supervisor del turno noche', c: '#7A4A2E' },
-  milagros: { n: 'Milagros Chero', sub: 'Asistente de RR.HH. · asistencia y planillas', c: '#2F6B3F' },
+  renzo: { n: 'Renzo Távara', sub: 'Supervisor del turno noche', c: '#7A4A2E', who: 'renzo' },
+  milagros: { n: 'Milagros Chero', sub: 'Asistente de RR.HH. · asistencia y planillas', c: '#2F6B3F', who: 'milagros' },
   rosa: { n: 'Rosa Ipanaqué', sub: 'Operaria de envasado', c: '#B0563A' },
 };
 
@@ -229,7 +229,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'f6', t: '16:10', ch: 'presencial', who: null, titulo: 'Marcos en la puerta', banner: 'assets/foto/entrevista.webp', lugar: 'Puerta de la oficina de Relaciones Laborales', show: ['personas', 'etica', 'confianza'],
+    id: 'f6', t: '16:10', ch: 'presencial', who: 'marcos', titulo: 'Marcos en la puerta', banner: 'assets/foto/entrevista.webp', lugar: 'Puerta de la oficina de Relaciones Laborales', show: ['personas', 'etica', 'confianza'],
     body: (n, F) => `<p>Alguien toca la puerta sin cita. Es Marcos Huamán: 34 años, de Caraz, con el uniforme todavía puesto y los ojos rojos. ${F.has('marcos_sin_pago') ? 'Trae en la mano la hoja de su suspensión.' : F.has('marcos_exonerado') ? 'Trae en la mano la carta de exoneración, doblada en cuatro.' : 'Nadie le ha dicho nada todavía.'}</p><p>«Señorita, yo no soy flojo. Mi mamá ya vio el video en el Facebook y me llamó llorando desde Caraz.» Se le quiebra la voz. «<mark class="clave">Déjeme explicarle ahorita</mark>.»</p>`,
     type: 'choice', dilema: true,
     choices: [

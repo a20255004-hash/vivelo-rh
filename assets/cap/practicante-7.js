@@ -50,7 +50,7 @@ export const CHATS = {
   diego: { n: 'Diego Paredes', sub: 'Practicante de Contabilidad', who: 'diego' },
   teofilo: { n: 'Don Teófilo', sub: 'Jefe de producción', who: 'teofilo' },
   rosa: { n: 'Rosa Huamaní', sub: 'Operaria · tejido', who: 'rosa' },
-  justina: { n: 'Sra. Justina Mamani', sub: 'Supervisora de urdido · turno día', c: '#9C6B30' },
+  justina: { n: 'Sra. Justina Mamani', sub: 'Supervisora de urdido · turno día', c: '#9C6B30', who: 'justina' },
 };
 
 export const WSP = [
@@ -194,7 +194,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'g5', t: '13:30', ch: 'presencial', who: null, titulo: 'El hallazgo', banner: 'assets/foto/plano-equipo.webp', lugar: 'Sala de reuniones', show: ['confianza', 'etica', 'cumplimiento'],
+    id: 'g5', t: '13:30', ch: 'presencial', who: 'salas', titulo: 'El hallazgo', banner: 'assets/foto/plano-equipo.webp', lugar: 'Sala de reuniones', show: ['confianza', 'etica', 'cumplimiento'],
     body: (n, F) => {
       const h = F.has('prueba_ignorada') ? 'En el legajo de Yesenia, la auditora encontró una prueba de embarazo archivada como «requisito de ingreso».'
         : F.has('registro_inflado') ? 'Dos trabajadoras del grupo 1 dijeron en la entrevista que nunca recibieron primeros auxilios, pero el registro que firmaste dice que sí.'
@@ -258,7 +258,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'g7', t: '17:40', ch: 'presencial', who: null, titulo: 'Marleni en la puerta', banner: 'assets/foto/oficina-abierta.webp', lugar: 'Ventanilla de RR.HH.', show: ['personas', 'etica'],
+    id: 'g7', t: '17:40', ch: 'presencial', who: 'marleni', titulo: 'Marleni en la puerta', banner: 'assets/foto/oficina-abierta.webp', lugar: 'Ventanilla de RR.HH.', show: ['personas', 'etica'],
     body: (n, F) => `<p>Terminó la reunión de cierre. Te duelen los hombros. En la ventanilla te espera Marleni, la vecina de la señora Justina, con el uniforme de acabados.</p>${F.has('vecina_copia') ? '<p>Tiene los ojos rojos. «Señorita, ¿usted le dio mis boletas a Justina? Ahora todo el barrio sabe lo del embargo de mi expareja.» <mark class="clave">Te mira esperando una respuesta</mark>.</p>' : '<p>«Señorita, me entrevistaron hoy. Les conté que cuando pedí mis papeles me los tuvieron listos y que nadie más los vio.» <mark class="clave">Sonríe, un poco tímida</mark>.</p>'}`,
     type: 'choice', cotidiano: true,
     choices: [

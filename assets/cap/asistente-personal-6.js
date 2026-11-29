@@ -47,10 +47,10 @@ export const CHATS = {
   raul: { n: 'Ing. Raúl Cárdenas', sub: 'Jefe de fundo', who: 'raul' },
   joel: { n: 'Joel Ramírez', sub: 'Soporte de TI', who: 'joel' },
   yolanda: { n: 'Yolanda Quispe', sub: 'Cosechadora', who: 'yolanda' },
-  angel: { n: 'Ángel Paucar', sub: 'Supervisor · cuadrilla 12', c: '#92400E' },
+  angel: { n: 'Ángel Paucar', sub: 'Supervisor · cuadrilla 12', c: '#92400E', who: 'angel' },
   fidel: { n: 'Fidel Choque', sub: 'Delegado · cuadrilla 12', c: '#7A3E9D' },
-  ricardo: { n: 'Ricardo Benavides', sub: 'Gerente de Operaciones', c: '#334155' },
-  wendy: { n: 'Wendy Paredes', sub: 'Practicante de Planillas', c: '#5B6FB5' },
+  ricardo: { n: 'Ricardo Benavides', sub: 'Gerente de Operaciones', c: '#334155', who: 'ricardo' },
+  wendy: { n: 'Wendy Paredes', sub: 'Practicante de Planillas', c: '#5B6FB5', who: 'wendy' },
 };
 
 export const WSP = [
@@ -82,7 +82,7 @@ const LEY = 'ley', POL = 'politica', BP = 'bp';
 
 export const ESCENAS = [
   {
-    id: 'g1', t: '07:10', ch: 'presencial', who: null, titulo: 'La carta de Ángel', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Contenedor de Planillas', show: ['personas', 'confianza', 'calidad'],
+    id: 'g1', t: '07:10', ch: 'presencial', who: 'angel', titulo: 'La carta de Ángel', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Contenedor de Planillas', show: ['personas', 'confianza', 'calidad'],
     body: (n, F) => `<p>Ángel Paucar llega a las siete, recién bañado, con la camisa planchada que nunca le habías visto en el campo. Tiene 44 años, es de Nasca y lleva 15 campañas en Valle Verde.</p><p>${F.has('he_presuncion') || F.has('he_evidencia') ? '«Usted no me creyó el tareo, y tenía razón. Pero no es por eso.» ' : F.has('he_tareo') ? '«Usted me defendió con el tareo. Le agradezco. Pero igual me voy.» ' : ''}Se sienta frente a ti con la gorra en las rodillas. <mark class="clave">Antes de calcular nada</mark>, tienes tiempo para dos preguntas.</p>`,
     type: 'ask', max: 2, prompt: 'Tienes tiempo para dos preguntas. ¿Qué le preguntas a Ángel?',
     opts: [

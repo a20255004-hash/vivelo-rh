@@ -49,8 +49,8 @@ export const CHATS = {
   victor: { n: 'Víctor Alvarado', sub: 'Gerente regional', who: 'victor' },
   sandra: { n: 'Sandra Rojas', sub: 'Asesora de negocios', who: 'sandra' },
   ronald: { n: 'Ronald Mejía', sub: 'Proveedor', who: 'ronald' },
-  mario: { n: 'Mario Ugaz', sub: 'Jefe de Presupuesto · Finanzas', c: '#5B4B8A' },
-  kevin: { n: 'Kevin Paredes', sub: 'Asesor · El Porvenir', c: '#3D6E8F' },
+  mario: { n: 'Mario Ugaz', sub: 'Jefe de Presupuesto · Finanzas', c: '#5B4B8A', who: 'mario' },
+  kevin: { n: 'Kevin Paredes', sub: 'Asesor · El Porvenir', c: '#3D6E8F', who: 'kevin' },
 };
 
 export const WSP = [
@@ -141,7 +141,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 's3', t: '10:00', ch: 'presencial', who: null, titulo: 'La oferta de Mario', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Oficina de Finanzas, tercer piso', show: ['confianza', 'etica', 'calidad'],
+    id: 's3', t: '10:00', ch: 'presencial', who: 'mario', titulo: 'La oferta de Mario', banner: 'assets/foto/frente-a-frente.webp', lugar: 'Oficina de Finanzas, tercer piso', show: ['confianza', 'etica', 'calidad'],
     body: (n, F) => `<p>Mario Ugaz, contador chiclayano de 54 años, tiene la calculadora a un lado y una foto de su nieta en el escritorio. Escucha a Lorena sin interrumpir.${F.has('regalo_aceptado') ? ' Antes de empezar, comenta como al paso: «Me contaron que Capacita Pro regala diplomados. Qué generosos».' : F.has('regalo_rechazado') ? ' «Me dijo Lorena que le devolviste un regalo a un proveedor. Eso no se ve seguido», dice.' : ''}</p><p>Luego se inclina hacia ti: «Te propongo algo. Te devuelvo S/ 15,000 si me firmas que <mark class="clave">la mora de los nuevos baja dos puntos en tres meses</mark>. Si no baja, el próximo año empiezan en cero».</p>`,
     type: 'choice', dilema: true,
     choices: [

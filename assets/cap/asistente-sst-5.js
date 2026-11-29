@@ -48,7 +48,7 @@ export const CHATS = {
   segundo: { n: 'Don Segundo Vílchez', sub: 'Maestro de obra', who: 'segundo' },
   jhonatan: { n: 'Jhonatan Ñique', sub: 'Ayudante de obra', who: 'jhonatan' },
   marleny: { n: 'Marleny Flores', sub: 'Representante en el comité', who: 'marleny' },
-  renzo: { n: 'Ing. Renzo Cáceres', sub: 'Residente de obra', c: '#3B6EA8' },
+  renzo: { n: 'Ing. Renzo Cáceres', sub: 'Residente de obra', c: '#3B6EA8', who: 'renzo' },
 };
 
 export const WSP = [
@@ -119,7 +119,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'e3', t: '10:55', ch: 'presencial', who: null, titulo: '«Solo fue un corte»', banner: 'assets/foto2/tension.webp', lugar: 'Oficina de obra', show: ['etica', 'cumplimiento', 'confianza'],
+    id: 'e3', t: '10:55', ch: 'presencial', who: 'renzo', titulo: '«Solo fue un corte»', banner: 'assets/foto2/tension.webp', lugar: 'Oficina de obra', show: ['etica', 'cumplimiento', 'confianza'],
     body: (n, F) => `<p>Renzo cierra la puerta de la oficina. Don Segundo está de pie, con los brazos cruzados y la mirada en el piso.</p><p>Renzo: «Escúchame. El cliente cuenta los accidentes antes del vaciado. Si registramos esto, el lunes tenemos auditoría y quizá nos paran. Que lo atiendan como particular, nosotros pagamos todo y le damos sus días. <mark class="clave">Que quede como primeros auxilios</mark>. Nadie sale perjudicado».</p>`,
     type: 'choice', dilema: true,
     choices: [

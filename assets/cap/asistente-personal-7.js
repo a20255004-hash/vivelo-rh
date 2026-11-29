@@ -46,9 +46,9 @@ export const CHATS = {
   raul: { n: 'Ing. Raúl Cárdenas', sub: 'Jefe de fundo', who: 'raul' },
   joel: { n: 'Joel Ramírez', sub: 'Soporte de TI', who: 'joel' },
   yolanda: { n: 'Yolanda Quispe', sub: 'Cosechadora', who: 'yolanda' },
-  ricardo: { n: 'Ricardo Benavides', sub: 'Gerente de Operaciones', c: '#334155' },
+  ricardo: { n: 'Ricardo Benavides', sub: 'Gerente de Operaciones', c: '#334155', who: 'ricardo' },
   fidel: { n: 'Fidel Choque', sub: 'Delegado · cuadrilla 12', c: '#7A3E9D' },
-  lucia: { n: 'Lucía Ñaupari', sub: 'Jefa de Packing', c: '#C2410C' },
+  lucia: { n: 'Lucía Ñaupari', sub: 'Jefa de Packing', c: '#C2410C', who: 'lucia' },
   salcedo: { n: 'Dra. Patricia Salcedo', sub: 'Legal · Lima', c: '#0E7490' },
 };
 

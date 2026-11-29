@@ -41,8 +41,8 @@ export const CHATS = {
   jessica: { n: 'Jessica Torres', sub: 'Coordinadora de Reclutamiento', who: 'jessica' },
   bruno: { n: 'Bruno Salinas', sub: 'Gerente de la campaña', who: 'bruno' },
   alexandra: { n: 'Alexandra Rivas', sub: '19 años', who: 'alexandra' },
-  ruben: { n: 'Rubén Shapiama', sub: 'Capacitador', c: '#2E7D32' },
-  jhonatan: { n: 'Jhonatan Arévalo', sub: 'Asesor en capacitación', c: '#5D4037' },
+  ruben: { n: 'Rubén Shapiama', sub: 'Capacitador', c: '#2E7D32', who: 'ruben' },
+  jhonatan: { n: 'Jhonatan Arévalo', sub: 'Asesor en capacitación', c: '#5D4037', who: 'jhonatan' },
 };
 
 export const WSP = [
@@ -134,7 +134,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'k3', t: '11:00', ch: 'presencial', who: null, titulo: 'Café con Rubén', banner: 'assets/foto/mentora.webp', lugar: 'Cocina del piso 2', show: ['calidad', 'personas'],
+    id: 'k3', t: '11:00', ch: 'presencial', who: 'ruben', titulo: 'Café con Rubén', banner: 'assets/foto/mentora.webp', lugar: 'Cocina del piso 2', show: ['calidad', 'personas'],
     body: () => `<p>En el refrigerio, Rubén te sirve café de la máquina en vasito de plástico. Fue asesor de cobranzas cuatro años antes de ser capacitador. «Ya les veo la cara a todos. <mark class="clave">Pregúntame lo que quieras</mark>, pero rápido, que en quince minutos vuelvo.»</p>`,
     type: 'ask', max: 2, prompt: 'Tienes tiempo para dos preguntas.',
     opts: [
@@ -182,7 +182,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'k5', t: '15:30', ch: 'whatsapp', who: null, titulo: 'Para Jhonatan', banner: 'assets/foto/cv-mano.webp', show: ['personas', 'confianza', 'calidad'],
+    id: 'k5', t: '15:30', ch: 'whatsapp', who: 'jhonatan', titulo: 'Para Jhonatan', banner: 'assets/foto/cv-mano.webp', show: ['personas', 'confianza', 'calidad'],
     body: () => `<p>Uno de los nueve es Jhonatan Arévalo, de Ventanilla, al que llamaste la semana pasada. En tu Excel dice «turno tarde». Pero el piloto es de mañana, y él lleva a su hermanito al colegio. <mark class="clave">Nadie le avisó del cambio de turno.</mark></p>`,
     type: 'compose', enviaA: 'jhonatan', para: 'Para: Jhonatan Arévalo', boton: 'Enviar el mensaje',
     prompt: 'Arma el mensaje eligiendo una frase de cada parte.',

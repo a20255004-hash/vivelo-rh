@@ -41,7 +41,7 @@ export const CHATS = {
   ingrid: { n: 'Ing. Ingrid Delgado', sub: 'Supervisora SSOMA', who: 'ingrid' },
   segundo: { n: 'Don Segundo Vílchez', sub: 'Maestro de obra', who: 'segundo' },
   marleny: { n: 'Marleny Flores', sub: 'Representante en el comité', who: 'marleny' },
-  renzo: { n: 'Ing. Renzo Cáceres', sub: 'Residente de obra', c: '#3B6EA8' },
+  renzo: { n: 'Ing. Renzo Cáceres', sub: 'Residente de obra', c: '#3B6EA8', who: 'renzo' },
 };
 
 export const WSP = [
@@ -159,7 +159,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'm5', t: '13:30', ch: 'presencial', who: null, titulo: '«Solo cambia la fecha»', banner: 'assets/foto2/tension.webp', lugar: 'Oficina de obra', show: ['etica', 'cumplimiento', 'confianza'],
+    id: 'm5', t: '13:30', ch: 'presencial', who: 'renzo', titulo: '«Solo cambia la fecha»', banner: 'assets/foto2/tension.webp', lugar: 'Oficina de obra', show: ['etica', 'cumplimiento', 'confianza'],
     body: (n, F) => `<p>No terminaste tu arroz con pato: lo dejaste tapado en la caseta. El ingeniero Renzo Cáceres, residente de obra, 34 años, limeño, con la camisa ya sudada a esta hora, te espera con la matriz de mayo en la mano.</p><p>«Mira, el cliente revisa documentos mañana. Si ve una matriz en borrador, nos observa y se retrasa el pago de la valorización. <mark class="clave">Cámbiale la fecha, la firmamos y el 12 lo agregamos después</mark>. Nadie va a subir al 12 antes del jueves.»</p>`,
     type: 'choice', dilema: true,
     choices: [

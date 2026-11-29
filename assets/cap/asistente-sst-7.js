@@ -129,7 +129,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'c3', t: '12:20', ch: 'presencial', who: null, titulo: 'Elmer tiene miedo', banner: 'assets/foto/cafe.webp', lugar: 'Comedor de obra', show: ['personas', 'confianza'],
+    id: 'c3', t: '12:20', ch: 'presencial', who: 'elmer', titulo: 'Elmer tiene miedo', banner: 'assets/foto/cafe.webp', lugar: 'Comedor de obra', show: ['personas', 'confianza'],
     body: (n, F) => `<p>Elmer se sienta frente a ti en el comedor con su táper de arroz con menestra, sin abrirlo. ${F.has('subcontrata_incluida') ? 'Fue él quien te mandó la foto de sus amoladoras sin guarda.' : 'Sabe que sus amoladoras aparecen en la investigación.'}</p><p>«Ingeniera, si me sacan en cara lo de las guardas delante de mi gente, <mark class="clave">mañana no me respeta nadie</mark>. Y el dueño de la subcontrata me va a cuadrar.»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

@@ -45,7 +45,7 @@ export const CHATS = {
   anthony: { n: 'Anthony Ramos', sub: 'Asesor del grupo piloto', who: 'anthony' },
   alexandra: { n: 'Alexandra Rivas', sub: '19 años', who: 'alexandra' },
   piloto: { n: 'Grupo piloto · Banco Sur', sub: '31 asesores', c: '#00838F' },
-  jhonatan: { n: 'Jhonatan Arévalo', sub: 'Asesor en capacitación', c: '#5D4037' },
+  jhonatan: { n: 'Jhonatan Arévalo', sub: 'Asesor en capacitación', c: '#5D4037', who: 'jhonatan' },
 };
 
 export const WSP = [

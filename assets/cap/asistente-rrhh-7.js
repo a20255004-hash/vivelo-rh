@@ -49,7 +49,7 @@ export const CHATS = {
   wilmer: { n: 'Wilmer Sosa', sub: 'Jefe de la tienda 13', who: 'wilmer' },
   karina: { n: 'Karina Zapata', sub: 'Cajera nueva', who: 'karina' },
   nuevos: { n: 'Tienda 13 · Nuevos ingresos', sub: '45 participantes', c: '#C05621' },
-  rosa: { n: 'Rosa Chiroque', sub: 'Panadera', c: '#9C4221' },
+  rosa: { n: 'Rosa Chiroque', sub: 'Panadera', c: '#9C4221', who: 'rosa' },
 };
 
 export const WSP = [
@@ -140,7 +140,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'e3', t: '12:40', ch: 'presencial', who: null, titulo: 'El simulacro de evacuación', banner: 'assets/esc/alarma.webp', lugar: 'Estacionamiento de la tienda 13', show: ['cumplimiento', 'calidad'],
+    id: 'e3', t: '12:40', ch: 'presencial', who: 'alvarado', titulo: 'El simulacro de evacuación', banner: 'assets/esc/alarma.webp', lugar: 'Estacionamiento de la tienda 13', show: ['cumplimiento', 'calidad'],
     body: (n, F) => `<p>A las 12:00 suena la alarma. El Ing. Alvarado cronometra. Cuarenta personas salen al estacionamiento bajo un sol que derrite el asfalto. ${F.has('sst_saltada') ? 'Cuatro de los reponedores que salieron a descargar el viernes se quedan parados en el pasillo sin saber hacia dónde ir.' : 'Casi todos llegan al punto de reunión, aunque no todos por la salida correcta.'}</p><p>El ingeniero te pide <mark class="clave">tres observaciones</mark> para el informe.</p>`,
     type: 'pick', n: 3, prompt: 'Elige las tres observaciones que van al informe del simulacro.', boton: 'Enviar al ingeniero', resumen: 'Informaste',
     cols: ['Observación', 'Lo que viste'],
@@ -260,7 +260,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'e7', t: '20:55', ch: 'llamada', who: null, titulo: 'La fiebre del hijo de Rosa', banner: 'assets/foto2/caminan.webp', lugar: 'Puerta de la tienda 13', show: ['personas', 'confianza', 'tiempo'],
+    id: 'e7', t: '20:55', ch: 'llamada', who: 'rosa', titulo: 'La fiebre del hijo de Rosa', banner: 'assets/foto2/caminan.webp', lugar: 'Puerta de la tienda 13', show: ['personas', 'confianza', 'tiempo'],
     body: () => `<p>Ya vas a tomar el mototaxi cuando llama Rosa, la panadera. Se escucha a un niño llorando.</p><p>«Señorita, mi hijito tiene 39 de fiebre. Mi mamá lo va a ver, pero si no baja, <mark class="clave">no sé si llego a las 3 de la mañana</mark> para el pan de la apertura.»</p>`,
     type: 'choice', cotidiano: true,
     choices: [

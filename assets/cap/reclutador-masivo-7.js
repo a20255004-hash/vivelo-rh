@@ -45,7 +45,7 @@ export const CHATS = {
   jessica: { n: 'Jessica Torres', sub: 'Coordinadora de Reclutamiento', who: 'jessica' },
   bruno: { n: 'Bruno Salinas', sub: 'Gerente de la campaña', who: 'bruno' },
   alexandra: { n: 'Alexandra Rivas', sub: '19 años', who: 'alexandra' },
-  walter: { n: 'Wálter Ccori', sub: 'Supervisor de piso', c: '#6D4C41' },
+  walter: { n: 'Wálter Ccori', sub: 'Supervisor de piso', c: '#6D4C41', who: 'walter' },
 };
 
 export const WSP = [
@@ -176,7 +176,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'p4', t: '14:00', ch: 'presencial', who: null, titulo: 'Cinco minutos con Wálter', banner: 'assets/foto2/acuerdo-manos.webp', lugar: 'Piso 3 · junto a la máquina de café', show: ['personas', 'calidad'],
+    id: 'p4', t: '14:00', ch: 'presencial', who: 'walter', titulo: 'Cinco minutos con Wálter', banner: 'assets/foto2/acuerdo-manos.webp', lugar: 'Piso 3 · junto a la máquina de café', show: ['personas', 'calidad'],
     body: (n, F) => `<p>${F.has('walter_prohibido') ? 'Wálter te recibe serio, con los brazos cruzados.' : 'Wálter te espera con dos cafés.'} Su equipo tiene la menor rotación del piso desde hace tres años. Habla bajito para que no lo escuchen sus asesores. <mark class="clave">Tienes cinco minutos antes de que empiece su reunión de turno</mark>.</p>`,
     type: 'ask', max: 2, prompt: 'Tienes tiempo para dos preguntas.',
     opts: [

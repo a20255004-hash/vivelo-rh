@@ -57,8 +57,8 @@ export const CHATS = {
   lucho: { n: 'Lucho Paredes', sub: 'Secretario general del sindicato', who: 'lucho' },
   gladys: { n: 'Gladys Ruiz', sub: 'Jefa de planta', who: 'gladys' },
   valeria: { n: 'Valeria Castro', sub: 'Abogada laboralista', who: 'valeria' },
-  milagros: { n: 'Milagros Chero', sub: 'Asistente de RR.HH. · asistencia y planillas', c: '#2F6B3F' },
-  patricia: { n: 'Patricia Salcedo', sub: 'Jefa de Finanzas', c: '#6B4E9B' },
+  milagros: { n: 'Milagros Chero', sub: 'Asistente de RR.HH. · asistencia y planillas', c: '#2F6B3F', who: 'milagros' },
+  patricia: { n: 'Patricia Salcedo', sub: 'Jefa de Finanzas', c: '#6B4E9B', who: 'patricia' },
   supervisores: { n: 'Supervisores Planta', sub: 'Gladys, Renzo y 9 supervisores', c: '#8A5A2B' },
 };
 
@@ -176,7 +176,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'k4', t: '12:20', ch: 'presencial', who: null, titulo: 'Yenny, sin cita', banner: 'assets/foto/cafe.webp', lugar: 'Puerta de la oficina, a la hora del almuerzo', show: ['personas', 'etica', 'calidad'],
+    id: 'k4', t: '12:20', ch: 'presencial', who: 'yenny', titulo: 'Yenny, sin cita', banner: 'assets/foto/cafe.webp', lugar: 'Puerta de la oficina, a la hora del almuerzo', show: ['personas', 'etica', 'calidad'],
     body: () => `<p>Ibas a almorzar un chicharrón de pota en la carretilla de la esquina cuando alguien toca la puerta. Yenny Ríos, 23 años, de Pucallpa, con la malla del cabello todavía puesta. Trabaja en la línea 2, pero su credencial dice «Servicios Generales Nor Pacífico».</p><p>Habla bajito: «Señorita, me dijeron que usted escucha. Pero si la service se entera, no me renuevan». <mark class="clave">Tienes tiempo para dos preguntas</mark> antes de que termine su refrigerio.</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para Yenny.',
     opts: [

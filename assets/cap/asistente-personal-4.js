@@ -45,8 +45,8 @@ export const CHATS = {
   raul: { n: 'Ing. Raúl Cárdenas', sub: 'Jefe de fundo', who: 'raul' },
   joel: { n: 'Joel Ramírez', sub: 'Soporte de TI', who: 'joel' },
   yolanda: { n: 'Yolanda Quispe', sub: 'Cosechadora', who: 'yolanda' },
-  lucia: { n: 'Lucía Ñaupari', sub: 'Jefa de Packing', c: '#C2410C' },
-  ricardo: { n: 'Ricardo Benavides', sub: 'Gerente de Operaciones', c: '#334155' },
+  lucia: { n: 'Lucía Ñaupari', sub: 'Jefa de Packing', c: '#C2410C', who: 'lucia' },
+  ricardo: { n: 'Ricardo Benavides', sub: 'Gerente de Operaciones', c: '#334155', who: 'ricardo' },
   fidel: { n: 'Fidel Choque', sub: 'Delegado · cuadrilla 12', c: '#7A3E9D' },
 };
 
@@ -140,7 +140,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'e3', t: '13:30', ch: 'presencial', who: null, titulo: 'Ochenta personas de noche', banner: 'assets/3d/scenes/planta.webp', lugar: 'Packing · zona de embalaje', show: ['cumplimiento', 'personas', 'calidad'],
+    id: 'e3', t: '13:30', ch: 'presencial', who: 'lucia', titulo: 'Ochenta personas de noche', banner: 'assets/3d/scenes/planta.webp', lugar: 'Packing · zona de embalaje', show: ['cumplimiento', 'personas', 'calidad'],
     body: (n, F) => `<p>El packing es una nave enorme, fría por las cámaras de frío, con olor a cartón nuevo y a uva. Lucía Ñaupari, jefa de Packing, 34 años, ingeniera de la San Luis Gonzaga, te recibe con el casco en la mano.</p><p>«Desde el lunes tengo 80 de noche, de 22:00 a 6:00, porque el barco a Rotterdam se adelantó. Aceptaron de palabra. Además <mark class="clave">ganan por caja embalada, así que ya ganan más que el mínimo</mark>. ¿Para qué complicarlo?»</p>`,
     type: 'choice', dilema: true,
     choices: [

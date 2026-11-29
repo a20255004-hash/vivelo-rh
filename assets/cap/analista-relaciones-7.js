@@ -57,8 +57,8 @@ export const CHATS = {
   lucho: { n: 'Lucho Paredes', sub: 'Secretario general del sindicato', who: 'lucho' },
   gladys: { n: 'Gladys Ruiz', sub: 'Jefa de planta', who: 'gladys' },
   valeria: { n: 'Valeria Castro', sub: 'Abogada laboralista', who: 'valeria' },
-  milagros: { n: 'Milagros Chero', sub: 'Asistente de RR.HH. · asistencia y planillas', c: '#2F6B3F' },
-  marcos: { n: 'Marcos Huamán', sub: 'Operario · línea 2', c: '#5B4636' },
+  milagros: { n: 'Milagros Chero', sub: 'Asistente de RR.HH. · asistencia y planillas', c: '#2F6B3F', who: 'milagros' },
+  marcos: { n: 'Marcos Huamán', sub: 'Operario · línea 2', c: '#5B4636', who: 'marcos' },
 };
 
 export const WSP = [
@@ -119,7 +119,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'm2', t: '08:50', ch: 'presencial', who: null, titulo: '«Que se demore el reloj»', banner: 'assets/foto2/tension.webp', lugar: 'Pasillo de la oficina de gerencia', show: ['etica', 'cumplimiento', 'confianza'],
+    id: 'm2', t: '08:50', ch: 'presencial', who: 'olaechea', titulo: '«Que se demore el reloj»', banner: 'assets/foto2/tension.webp', lugar: 'Pasillo de la oficina de gerencia', show: ['etica', 'cumplimiento', 'confianza'],
     body: (n, F) => `<p>La inspectora pidió el registro de asistencia de la campaña. El ingeniero Olaechea te intercepta en el pasillo, en voz baja: «Dile que el reporte lo saca Sistemas y demora tres días. Así llegamos con el pago hecho».</p><p>${F.has('carpeta_completa') ? 'Tienes la carpeta lista desde ayer, con el cuadro corregido.' : F.has('carpeta_minima') ? 'En tu carpeta están las planillas; el cuadro de horas quedó aparte.' : 'No preparaste nada especial.'} <mark class="clave">La inspectora espera en la sala de al lado</mark>.</p>`,
     type: 'choice', dilema: true,
     choices: [
@@ -242,7 +242,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'm6', t: '16:40', ch: 'presencial', who: null, titulo: 'Vence el plazo de Marcos', banner: 'assets/foto/entrevista.webp', lugar: 'Oficina de Relaciones Laborales', show: ['personas', 'cumplimiento', 'etica'],
+    id: 'm6', t: '16:40', ch: 'presencial', who: 'marcos', titulo: 'Vence el plazo de Marcos', banner: 'assets/foto/entrevista.webp', lugar: 'Oficina de Relaciones Laborales', show: ['personas', 'cumplimiento', 'etica'],
     body: (n, F) => `<p>Entre tanto ruido, casi lo olvidas: hoy vence el plazo de descargo. Marcos no agregó nada. ${F.has('despido_marcos') ? 'La carta de despido, firmada por el doctor, está en un fólder rojo.' : F.has('amonestacion_marcos') ? 'La carta de amonestación, con los atenuantes reconocidos, está en un fólder azul.' : F.has('caso_archivado') ? 'La comunicación de archivo, con la constancia de las causas, está en un fólder azul.' : 'La comunicación de la decisión está lista en un fólder.'}</p><p>Marcos espera en la puerta 2, con el casco en la mano. <mark class="clave">¿Cómo se la entregas?</mark></p>`,
     type: 'choice', cotidiano: true,
     choices: [

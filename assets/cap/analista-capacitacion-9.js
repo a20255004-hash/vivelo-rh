@@ -44,8 +44,8 @@ export const CHATS = {
   victor: { n: 'Víctor Alvarado', sub: 'Gerente regional', who: 'victor' },
   sandra: { n: 'Sandra Rojas', sub: 'Asesora de negocios', who: 'sandra' },
   ronald: { n: 'Ronald Mejía', sub: 'Proveedor', who: 'ronald' },
-  rosario: { n: 'Rosario Ccahua', sub: 'Supervisora de SST', c: '#8A3B3B' },
-  gonzalo: { n: 'Gonzalo Pinillos', sub: 'Abogado · Legal', c: '#46546B' },
+  rosario: { n: 'Rosario Ccahua', sub: 'Supervisora de SST', c: '#8A3B3B', who: 'rosario' },
+  gonzalo: { n: 'Gonzalo Pinillos', sub: 'Abogado · Legal', c: '#46546B', who: 'gonzalo' },
   taller: { n: 'Taller · Evaluar y cobrar', sub: '20 asesores, Sandra y Don Aurelio', c: '#7A5C2E' },
 };
 

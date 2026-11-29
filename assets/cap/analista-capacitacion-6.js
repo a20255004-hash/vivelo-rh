@@ -46,8 +46,8 @@ export const CHATS = {
   victor: { n: 'Víctor Alvarado', sub: 'Gerente regional', who: 'victor' },
   sandra: { n: 'Sandra Rojas', sub: 'Asesora de negocios', who: 'sandra' },
   ronald: { n: 'Ronald Mejía', sub: 'Proveedor', who: 'ronald' },
-  milagros: { n: 'Milagros Chávez', sub: 'Asesora · El Porvenir', c: '#A0522D' },
-  kevin: { n: 'Kevin Paredes', sub: 'Asesor · El Porvenir', c: '#3D6E8F' },
+  milagros: { n: 'Milagros Chávez', sub: 'Asesora · El Porvenir', c: '#A0522D', who: 'milagros' },
+  kevin: { n: 'Kevin Paredes', sub: 'Asesor · El Porvenir', c: '#3D6E8F', who: 'kevin' },
 };
 
 export const WSP = [

@@ -44,8 +44,8 @@ export const CHATS = {
   victor: { n: 'Víctor Alvarado', sub: 'Gerente regional', who: 'victor' },
   sandra: { n: 'Sandra Rojas', sub: 'Asesora de negocios', who: 'sandra' },
   ronald: { n: 'Ronald Mejía', sub: 'Proveedor', who: 'ronald' },
-  kevin: { n: 'Kevin Paredes', sub: 'Asesor · El Porvenir', c: '#3D6E8F' },
-  mario: { n: 'Mario Ugaz', sub: 'Jefe de Presupuesto · Finanzas', c: '#5B4B8A' },
+  kevin: { n: 'Kevin Paredes', sub: 'Asesor · El Porvenir', c: '#3D6E8F', who: 'kevin' },
+  mario: { n: 'Mario Ugaz', sub: 'Jefe de Presupuesto · Finanzas', c: '#5B4B8A', who: 'mario' },
   julian: { n: 'Julián Vásquez', sub: 'Asesor · Florencia de Mora', c: '#6B8F3D' },
 };
 
@@ -231,7 +231,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'w6', t: '17:15', ch: 'presencial', who: null, titulo: 'Cinco minutos con Mario', banner: 'assets/foto/oficina-abierta.webp', lugar: 'Oficina de Finanzas', show: ['confianza', 'calidad', 'tiempo'],
+    id: 'w6', t: '17:15', ch: 'presencial', who: 'mario', titulo: 'Cinco minutos con Mario', banner: 'assets/foto/oficina-abierta.webp', lugar: 'Oficina de Finanzas', show: ['confianza', 'calidad', 'tiempo'],
     body: (n, F) => `<p>Mario guarda su calculadora en la funda: se va a recoger a su nieta. Te da cinco minutos de pie, con el maletín en la mano.${F.has('prueba_maquillada') ? ' «¿Por qué en un Excel el promedio es 8,4 y en otro 7,6?» Le dices que mañana estarán los dos, explicados.' : ''}${F.has('promesa_mora') ? ' Saca el papel que firmaste: «Dos puntos en tres meses. No lo olvidé».' : ''}</p><p>Quieres entrar al comité <mark class="clave">sabiendo qué va a decidir</mark>. Alcanzas a hacerle dos preguntas.</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas para Mario.',
     opts: [

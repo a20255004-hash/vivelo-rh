@@ -39,7 +39,7 @@ export const CHATS = {
   diego: { n: 'Diego Paredes', sub: 'Practicante de Contabilidad', who: 'diego' },
   teofilo: { n: 'Don Teófilo', sub: 'Jefe de producción', who: 'teofilo' },
   rosa: { n: 'Rosa Huamaní', sub: 'Operaria · tejido', who: 'rosa' },
-  justina: { n: 'Sra. Justina Mamani', sub: 'Supervisora de urdido · madrina', c: '#9C6B30' },
+  justina: { n: 'Sra. Justina Mamani', sub: 'Supervisora de urdido · madrina', c: '#9C6B30', who: 'justina' },
 };
 
 export const WSP = [

@@ -48,7 +48,7 @@ export const CHATS = {
   cesar: { n: 'César Chunga', sub: 'Analista de Planillas', who: 'cesar' },
   wilmer: { n: 'Wilmer Sosa', sub: 'Jefe de la tienda 13', who: 'wilmer' },
   karina: { n: 'Karina Zapata', sub: 'Cajera', who: 'karina' },
-  rosa: { n: 'Rosa Chiroque', sub: 'Panadera', c: '#9C4221' },
+  rosa: { n: 'Rosa Chiroque', sub: 'Panadera', c: '#9C4221', who: 'rosa' },
   nuevos: { n: 'Tienda 13 · Equipo', sub: '45 participantes', c: '#C05621' },
 };
 
@@ -171,7 +171,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'a4', t: '11:20', ch: 'presencial', who: null, titulo: 'Yorgelis en el piso', banner: 'assets/3d/scenes/hospital.webp', lugar: 'Caja 2', show: ['personas', 'cumplimiento', 'calidad'],
+    id: 'a4', t: '11:20', ch: 'presencial', who: 'yorgelis', titulo: 'Yorgelis en el piso', banner: 'assets/3d/scenes/hospital.webp', lugar: 'Caja 2', show: ['personas', 'cumplimiento', 'calidad'],
     body: () => `<p>Un grito en la caja 2. Yorgelis se desmayó: lleva cuatro horas sin tomar agua y no desayunó por dejar a sus hijos en el colegio. Dos clientas la abanican con un folleto de ofertas.</p><p>Te acuerdas de lo que contó Betty el primer día: en la tienda 12, nadie sabía si la cajera que se desmayó tenía seguro. <mark class="clave">Ordena lo que haces</mark>.</p>`,
     type: 'secuencia', prompt: 'Ordena lo que haces ante el desmayo de Yorgelis. Usa las flechas.', boton: 'Actuar',
     items: [

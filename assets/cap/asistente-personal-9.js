@@ -46,10 +46,10 @@ export const CHATS = {
   raul: { n: 'Ing. Raúl Cárdenas', sub: 'Jefe de fundo', who: 'raul' },
   joel: { n: 'Joel Ramírez', sub: 'Soporte de TI', who: 'joel' },
   yolanda: { n: 'Yolanda Quispe', sub: 'Cosechadora', who: 'yolanda' },
-  hugo: { n: 'Don Hugo Arce', sub: 'Contador externo', c: '#57534E' },
+  hugo: { n: 'Don Hugo Arce', sub: 'Contador externo', c: '#57534E', who: 'hugo' },
   yusbely: { n: 'Yusbely Rangel', sub: 'Cosechadora · cuadrilla 3', c: '#BE185D' },
   fidel: { n: 'Fidel Choque', sub: 'Supervisor · cuadrilla 12', c: '#7A3E9D' },
-  teresa: { n: 'Teresa Huamaní', sub: 'Caporala · cuadrilla 7', c: '#B5651D' },
+  teresa: { n: 'Teresa Huamaní', sub: 'Caporala · cuadrilla 7', c: '#B5651D', who: 'teresa' },
 };
 
 export const WSP = [
@@ -107,7 +107,7 @@ export const ESCENAS = [
     },
   },
   {
-    id: 'j2', t: '09:10', ch: 'presencial', who: null, titulo: 'Don Hugo y sus veinte años', banner: 'assets/foto/mentora.webp', lugar: 'Sala de reuniones', show: ['calidad', 'confianza', 'personas'],
+    id: 'j2', t: '09:10', ch: 'presencial', who: 'hugo', titulo: 'Don Hugo y sus veinte años', banner: 'assets/foto/mentora.webp', lugar: 'Sala de reuniones', show: ['calidad', 'confianza', 'personas'],
     body: () => `<p>Don Hugo Arce: 68 años, tirantes, un maletín de cuero gastado y una calculadora con cinta de papel. Lleva dos décadas con la contabilidad de Valle Verde y mira tu hoja resaltada con una ceja levantada.</p><p>«Yo declaro lo que me pasan, señorita.» Pero se sienta y te ofrece un caramelo. <mark class="clave">Tienes tiempo para dos preguntas</mark> antes de que abra su laptop.</p>`,
     type: 'ask', max: 2, prompt: 'Tienes tiempo para dos preguntas. ¿Qué le preguntas?',
     opts: [

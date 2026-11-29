@@ -52,7 +52,7 @@ export const CHATS = {
   gladys: { n: 'Gladys Ruiz', sub: 'Jefa de planta', who: 'gladys' },
   valeria: { n: 'Valeria Castro', sub: 'Abogada laboralista', who: 'valeria' },
   comunicados: { n: 'Conservas del Pacífico · Avisos', sub: 'Grupo informativo del personal · 412 miembros', c: '#1F5F8B' },
-  patricia: { n: 'Patricia Salcedo', sub: 'Jefa de Finanzas', c: '#6B4E9B' },
+  patricia: { n: 'Patricia Salcedo', sub: 'Jefa de Finanzas', c: '#6B4E9B', who: 'patricia' },
 };
 
 export const WSP = [
