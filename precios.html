@@ -91,11 +91,12 @@ footer{padding:32px var(--gut);border-top:1px solid var(--line);display:flex;fle
     </article>
   </div>
 
-  <p class="aviso" id="aviso">El pago en línea se habilitará muy pronto, con tarjeta y Yape a través de Mercado Pago. Mientras tanto, todos los días están abiertos para que pruebes la plataforma.</p>
+  <p class="aviso" id="aviso">Durante el lanzamiento, todos los días están abiertos para que pruebes la plataforma.</p>
 
   <section class="faq" aria-labelledby="faqT">
     <h2 id="faqT">Preguntas frecuentes</h2>
     <details><summary>¿Necesito una cuenta?</summary><p>Sí, para pagar inicias sesión con Google. Así tu compra queda guardada y puedes seguir desde cualquier dispositivo.</p></details>
+    <details><summary>¿Cómo pago?</summary><p>Al pulsar «Comprar» se abre WhatsApp con tu pedido escrito. Te respondemos con los datos para pagar por Yape, Plin o transferencia y, al confirmar el pago, activamos el acceso en tu cuenta. En horario de atención suele tomar menos de una hora.</p></details>
     <details><summary>¿Qué pasa cuando terminan mis 30 días?</summary><p>Los días que no compraste por separado se vuelven a bloquear. Tu progreso y tus decisiones quedan guardados por si vuelves.</p></details>
     <details><summary>¿Puedo pedir una devolución?</summary><p>Sí, en los casos de nuestra <a href="legal.html#devoluciones">política de devoluciones</a>.</p></details>
     <details><summary>¿Emiten comprobante?</summary><p>Sí. Por cada compra emitimos una boleta de venta electrónica y la enviamos a tu correo.</p></details>
@@ -111,7 +112,7 @@ footer{padding:32px var(--gut);border-top:1px solid var(--line);display:flex;fle
 <script type="module">
 import * as A from './assets/acceso.js';
 await A.cargarAccesos();
-const COBRO_ACTIVO = A.COBRO_ACTIVO;
+const COBRO_ACTIVO = A.COBRO_ACTIVO, MODO = A.PAGO_MODO;
 const pp = document.querySelector('#plan-puesto .precio'), pa = document.querySelector('#plan-pase .precio');
 pp && (pp.firstChild.textContent = `S/ ${A.PRECIOS.puesto} `);
 pa && (pa.firstChild.textContent = `S/ ${A.PRECIOS.pase} `);
@@ -137,6 +138,16 @@ document.querySelectorAll('.comprar').forEach(b => b.addEventListener('click', a
   const { db, sesionActual, entrarGoogle } = await import('./assets/cuenta.js');
   const s = await sesionActual();
   if (!s) { decir('Para comprar, primero inicia sesión con Google. Te llevamos ahora; al volver, pulsa otra vez el botón.'); setTimeout(() => entrarGoogle().catch(() => decir('No se pudo iniciar sesión. Inténtalo de nuevo.')), 1200); return; }
+  if (MODO === 'whatsapp') {
+    const correo = s.user?.email || '';
+    const pedido = b.dataset.plan === 'pase' ? `el pase de todos los puestos por ${A.PRECIOS.dias} días (S/ ${A.PRECIOS.pase})` : `el puesto «${elegido.n}» (S/ ${A.PRECIOS.puesto})`;
+    const msg = `Hola, Luzmila. Quiero comprar ${pedido} de VÍVELO RH. Mi cuenta es ${correo}.`;
+    const url = `https://wa.me/${A.WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    decir(`Te responderemos con los datos para pagar por Yape, Plin o transferencia. Al confirmar el pago, activaremos el acceso en tu cuenta ${correo}. `);
+    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.className = 'btn'; a.textContent = 'Enviar mi pedido por WhatsApp'; aviso.append(a);
+    window.open(url, '_blank', 'noopener');
+    return;
+  }
   b.dataset.ocupado = '1'; const txt = b.textContent; b.textContent = 'Preparando el pago…';
   try {
     const c = await db();

@@ -186,7 +186,9 @@ const V = {
     el.innerHTML = `<h1>Ajustes</h1>
       <div class="interruptor"><div><b>Cobro</b><br><span id="cobroTxt">${cfg.cobro_activo ? 'Activo: los días 2 a 10 requieren compra.' : 'Desactivado: todos los días están abiertos.'}</span></div>
       <button class="btn ${cfg.cobro_activo ? 'btn--sec' : ''}" id="cobroBtn" type="button">${cfg.cobro_activo ? 'Desactivar cobro' : 'Activar cobro'}</button></div>
-      <p class="msg">Activa el cobro solo cuando el pago con Mercado Pago esté conectado y probado.</p>
+      <div class="interruptor"><div><b>Forma de pago</b><br><span>${(cfg.pago_modo || 'whatsapp') === 'whatsapp' ? 'WhatsApp: el botón abre tu chat con el pedido; tú das el acceso en «Dar acceso manual».' : 'Pasarela: pago en línea automático.'}</span></div>
+      <button class="btn btn--sec" id="modoBtn" type="button">${(cfg.pago_modo || 'whatsapp') === 'whatsapp' ? 'Cambiar a pasarela' : 'Cambiar a WhatsApp'}</button></div>
+      <p class="msg">Usa «pasarela» solo cuando el pago en línea esté conectado y probado.</p>
       <h2>Precios</h2>
       <form class="form" id="fPrecios"><label>Un puesto (S/)<input id="pPuesto" type="number" min="1" step="0.1" value="${p.puesto}"></label><label>Todos los puestos (S/)<input id="pPase" type="number" min="1" step="0.1" value="${p.pase}"></label><label>Días del pase<input id="pDias" type="number" min="1" max="366" value="${p.dias}"></label><button class="btn" type="submit">Guardar precios</button></form>
       <p class="msg" id="msgAj" role="status"></p>`;
@@ -194,6 +196,13 @@ const V = {
       const b = $('cobroBtn');
       if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = '¿Confirmar?'; return; }
       const { error } = await c.from('config').update({ valor: !cfg.cobro_activo, actualizado: new Date().toISOString() }).eq('clave', 'cobro_activo');
+      $('msgAj').textContent = error ? 'Error: ' + error.message : 'Guardado.'; if (!error) V.ajustes(el);
+    };
+    $('modoBtn').onclick = async () => {
+      const b = $('modoBtn');
+      if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = '¿Confirmar?'; return; }
+      const valor = (cfg.pago_modo || 'whatsapp') === 'whatsapp' ? 'pasarela' : 'whatsapp';
+      const { error } = await c.from('config').upsert({ clave: 'pago_modo', valor, actualizado: new Date().toISOString() });
       $('msgAj').textContent = error ? 'Error: ' + error.message : 'Guardado.'; if (!error) V.ajustes(el);
     };
     $('fPrecios').onsubmit = async e => {

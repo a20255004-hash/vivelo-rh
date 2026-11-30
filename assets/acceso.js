@@ -4,6 +4,9 @@
 // El interruptor del cobro y los precios viven en Supabase (tabla `config`) y los cambia la administradora desde admin.html.
 // Las compras viven en la tabla `accesos`; solo la administradora (o, más adelante, el servidor al confirmar el pago) puede escribirlas.
 export let COBRO_ACTIVO = false;
+// Cómo se cobra: 'whatsapp' (coordinación y pago con Yape, Plin o transferencia) o 'pasarela' (pago en línea).
+export let PAGO_MODO = 'whatsapp';
+export const WHATSAPP = '51916973788';
 export const PRECIOS = { puesto: 20, pase: 49, dias: 30 };
 
 let ACC = { puestos: [], paseHasta: 0 };
@@ -22,6 +25,7 @@ export function cargarAccesos() {
       for (const { clave, valor } of cfg || []) {
         if (clave === 'cobro_activo') COBRO_ACTIVO = valor === true;
         if (clave === 'precios' && valor) Object.assign(PRECIOS, valor);
+        if (clave === 'pago_modo' && (valor === 'whatsapp' || valor === 'pasarela')) PAGO_MODO = valor;
       }
       const s = await sesionActual(); if (!s) return;
       const { data } = await c.from('accesos').select('tipo, puesto, vence').eq('user_id', s.user.id).eq('activo', true);
