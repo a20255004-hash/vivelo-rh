@@ -259,3 +259,8 @@ export const concepts = [
   caso:[{t:"El caso",d:"Una empresa de Piura contrata a una jefa de planta (dirección) y a cinco operarios el mismo día."},{t:"Qué corresponde",d:"Operarios: tres meses. Jefa de planta: puede pactarse hasta un año en total, por escrito y con justificación."}],
   check:{q:"¿Cuál es el máximo total de periodo de prueba para un trabajador de confianza, si se amplía por escrito?",o:["3 meses","6 meses","1 año","No hay máximo"],a:1,why:"El art. 10 del TUO del D.Leg. 728 permite ampliar hasta seis meses en total para calificados o de confianza, y hasta un año para personal de dirección."}}
 ];
+
+// Ampliación de la Academia: más explicación, situaciones típicas y conceptos nuevos.
+import { EXTRA, NUEVOS } from './concepts-mas.js';
+for (const c of concepts) { const x = EXTRA[c.id]; if (x) { c.simple += x.mas; if (x.caso && !c.caso?.length) c.caso = x.caso; } }
+concepts.push(...NUEVOS);

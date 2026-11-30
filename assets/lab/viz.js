@@ -8,3 +8,6 @@ Object.assign(VIZ, {
   sobretiempo: { t: 'boxes', label: 'Cómo se pagan las horas extra', cols: 4, items: [['Voluntarias', 'Nadie está obligado a darlas ni a pedirlas', '✓'], ['Dos primeras', 'Valor hora + al menos 25 %', '25 %'], ['Desde la tercera', 'Valor hora + al menos 35 %', '35 %'], ['Menos de una hora', 'Se paga la parte proporcional', '½']] },
   prueba: { t: 'flow', label: 'Duración del periodo de prueba', items: [['Regla general', '3 meses'], ['Calificados o de confianza', 'Hasta 6 meses, por escrito'], ['Personal de dirección', 'Hasta 1 año, por escrito'], ['Al terminar', 'Protección contra el despido arbitrario']] },
 });
+// Conceptos añadidos en la ampliación de la Academia
+import { VIZ_MAS } from '../../src/content/concepts-mas.js';
+Object.assign(VIZ, VIZ_MAS);
