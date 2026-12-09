@@ -16,7 +16,8 @@ async function datos() {
   try { const s = await import('../seleccion.js'); temporadas['analista-seleccion'] = s.PUESTO; } catch {}
 }
 const foto = id => `assets/cargos/${cargos[id]?.img || id}.webp`;
-const nombre = id => cargos[id]?.n || temporadas[id]?.nombre || id;
+const nombre = id => { const n = cargos[id]?.n || temporadas[id]?.nombre || id; return window.VL?.tr ? VL.tr(n) : n; };
+const etiqueta = n => (window.VL?.EN ? (n.length <= 22 ? n : n.slice(0, 21).replace(/\s+\S*$/, '') + '…') : n.replace(/^(Analista|Asistente|Especialista|Jefe\/a|Supervisor\/a|Coordinador\/a|Gerente\/a|Practicante) (de |en |del )?/, '').slice(0, 22));
 const nivel = id => cargos[id]?.lvl || (ORDEN.indexOf(id) < 9 ? 'entrada' : ORDEN.indexOf(id) < 23 ? 'intermedio' : 'senior');
 
 export function vistaMapa() {
@@ -43,7 +44,7 @@ function constelacion() {
       const ang = h.a + ((k - (n - 1) / 2) * (abre / Math.max(1, n - 1))) * Math.PI / 180, x = h.x + r * Math.cos(ang), y = h.y + r * Math.sin(ang), nv = nivel(p);
       defs += `<clipPath id="cp-${p}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="27"/></clipPath>`;
       lineas += `<line class="lin" data-p="${p}" x1="${h.x.toFixed(1)}" y1="${h.y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${COL[h.id]}"/>`;
-      nodos += `<a class="nodo" href="#mapa/${p}" data-p="${p}" data-nv="${nv}" aria-label="${esc(nombre(p))}, nivel ${NIVEL[nv]}"><circle class="nodo__halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="33" fill="${COL[h.id]}"/><image href="${foto(p)}" x="${(x - 27).toFixed(1)}" y="${(y - 27).toFixed(1)}" width="54" height="54" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-${p})"/><text class="nodo__t" x="${x.toFixed(1)}" y="${(y + 48).toFixed(1)}" text-anchor="middle">${esc(nombre(p).replace(/^(Analista|Asistente|Especialista|Jefe\/a|Supervisor\/a|Coordinador\/a|Gerente\/a|Practicante) (de |en |del )?/, '').slice(0, 22))}</text></a>`;
+      nodos += `<a class="nodo" href="#mapa/${p}" data-p="${p}" data-nv="${nv}" aria-label="${esc(nombre(p))}, nivel ${NIVEL[nv]}"><circle class="nodo__halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="33" fill="${COL[h.id]}"/><image href="${foto(p)}" x="${(x - 27).toFixed(1)}" y="${(y - 27).toFixed(1)}" width="54" height="54" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-${p})"/><text class="nodo__t" x="${x.toFixed(1)}" y="${(y + 48).toFixed(1)}" text-anchor="middle">${esc(etiqueta(nombre(p)))}</text></a>`;
     });
     nodos += `<g class="hub"><circle cx="${h.x.toFixed(1)}" cy="${h.y.toFixed(1)}" r="44" fill="${COL[h.id]}"/><text x="${h.x.toFixed(1)}" y="${(h.y + 4).toFixed(1)}" text-anchor="middle" class="hub__t ${h.id === 'atraer' || h.id === 'admin' ? 'oscuro' : ''}">${esc(h.n.split(' ')[0])}</text></g>`;
   });

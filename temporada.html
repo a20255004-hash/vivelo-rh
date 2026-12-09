@@ -89,6 +89,8 @@ h2{font-size:clamp(36px,5vw,72px);line-height:.95}
 .docs dt{font:500 12px/1 var(--f-mono);letter-spacing:.06em;color:var(--ink-2)}
 .docs dd{margin:4px 0 0}
 .docs__sub{font:800 20px/1.2 var(--f-display);margin:22px 0 4px}
+.docs__mas{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:44px;font:600 14px/1.2 var(--f-body);color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--azafran,#F2A900)}
+.docs__mas:focus-visible{outline:3px solid var(--azafran,#F2A900);outline-offset:3px;border-radius:6px}
 .docs__dl{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--azafran);text-decoration:none;color:inherit;transition:transform .2s}
 .docs__dl:hover{transform:translateY(-2px)}
 .docs__dl span{display:grid;gap:4px;min-width:0}
@@ -316,10 +318,11 @@ document.title = `${P.nombre} · VÍVELO RH`;
 const { tieneAcceso, linkPrecios, PRECIOS, cargarAccesos } = await import('./assets/acceso.js');
 await cargarAccesos();
 $('tag').textContent = 'El día 1 es gratis';
-const palabras = P.nombre.split(' ');
+const NOMBRE = window.VL?.tr ? VL.tr(P.nombre) : P.nombre;
+const palabras = NOMBRE.split(' ');
 const corte = palabras.length > 2 ? Math.ceil(palabras.length / 2) : 1;
-$('h').innerHTML = [palabras.slice(0, corte).join(' '), palabras.slice(corte).join(' ')].filter(Boolean).map(t => `<span class="w"><span>${esc(t)}</span></span>`).join('');
-if (P.nombre.length > 34) $('h').style.fontSize = 'clamp(40px,6.4vw,92px)';
+$('h').innerHTML = [palabras.slice(0, corte).join(' '), palabras.slice(corte).join(' ')].filter(Boolean).map(t => `<span class="w"><span>${esc(t)}</span></span>`).join(' ');
+if (NOMBRE.length > 34) $('h').style.fontSize = 'clamp(40px,6.4vw,92px)';
 $('foto').alt = `Retrato ilustrativo del puesto ${P.nombre}`;
 $('nota').innerHTML = `<b>${esc(P.nota[0])}</b>${esc(P.nota[1])}`;
 $('ciudad').textContent = `en ${P.ciudad}`;
@@ -345,7 +348,7 @@ try { const m = await import('./assets/plantillas/indice.js'); plantillas = (m.P
 if (docs.length || plantillas.length) {
   $('documentos').hidden = false;
   $('docsLista').innerHTML = docs.map(d => `<details><summary>${esc(d.n)}${d.cuando ? `<small>${esc(d.cuando)}</small>` : ''}</summary><dl><div><dt>Qué es</dt><dd>${esc(d.que)}</dd></div><div><dt>Para qué sirve</dt><dd>${esc(d.para)}</dd></div>${d.norma ? `<div><dt>Base legal</dt><dd>${esc(d.norma)}</dd></div>` : ''}</dl></details>`).join('')
-    + (plantillas.length ? `<h3 class="docs__sub">Plantillas para descargar</h3>` + plantillas.map(p => `<a class="docs__dl" href="${p.archivo}" download><span><b>${esc(p.n)}</b><small>${esc(p.d)}</small></span><em>Excel ↓</em></a>`).join('') : '');
+    + (plantillas.length ? `<h3 class="docs__sub">Plantillas para descargar</h3>` + plantillas.map(p => `<a class="docs__dl" href="${p.archivo}" download><span><b>${esc(p.n)}</b><small>${esc(p.d)}</small></span><em>Excel ↓</em></a>`).join('') + `<a class="docs__mas" href="documentos.html">Ver cada documento explicado, con ejemplo y plantilla <span aria-hidden="true">→</span></a>` : '');
 }
 
 // Gente

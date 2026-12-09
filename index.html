@@ -1124,7 +1124,7 @@ const wrapWords = node => {
 wrapWords(man);
 
 // ---------- Conoce a Kusi: 3D + voz ----------
-const INTRO_VOZ = '¡Hola! Soy Kusi, una alpaca bebé. En quechua, «kusi» quiere decir alegre. Las alpacas vivimos en grupo, nos cuidamos entre todas y nos comunicamos con calma: por eso me gusta Recursos Humanos. En VÍVELO RH vas a vivir el trabajo antes de elegirlo: vas a recibir correos, mensajes y urgencias de puestos reales, vas a decidir, a equivocarte sin riesgo, y vas a ver cómo lo razonaría una profesional con experiencia.';
+const INTRO_VOZ = window.VL?.EN ? 'Hi! I am Kusi, a baby alpaca. In Quechua, “kusi” means joyful. Alpacas live in groups, look after one another and communicate calmly: that is why I like Human Resources. At VÍVELO RH you will live the job before choosing it: you will receive emails, messages and urgent requests from real roles, you will decide, make mistakes without risk, and see how an experienced professional would reason through it.' : '¡Hola! Soy Kusi, una alpaca bebé. En quechua, «kusi» quiere decir alegre. Las alpacas vivimos en grupo, nos cuidamos entre todas y nos comunicamos con calma: por eso me gusta Recursos Humanos. En VÍVELO RH vas a vivir el trabajo antes de elegirlo: vas a recibir correos, mensajes y urgencias de puestos reales, vas a decidir, a equivocarte sin riesgo, y vas a ver cómo lo razonaría una profesional con experiencia.';
 let kusi3d = null;
 const k3 = document.getElementById('kusi3d');
 new IntersectionObserver(([e], ob) => {
@@ -1138,7 +1138,7 @@ document.querySelectorAll('[data-mood]').forEach(b => b.addEventListener('click'
   document.getElementById('moodSay').textContent = FRASES[b.dataset.mood] || '';
 }));
 const tts = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-const vozES = () => { const vs = speechSynthesis.getVoices(); return vs.find(v => /es[-_]PE/i.test(v.lang)) || vs.find(v => /es[-_](419|MX|US|CO|AR|CL)/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)); };
+const vozES = () => { const vs = speechSynthesis.getVoices(); if (window.VL?.EN) return vs.find(v => /^en[-_](US|GB)/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)); return vs.find(v => /es[-_]PE/i.test(v.lang)) || vs.find(v => /es[-_](419|MX|US|CO|AR|CL)/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)); };
 if (tts) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; }
 const narr = document.getElementById('narr'), nPlayTxt = document.getElementById('nPlayTxt'), tr = document.getElementById('transcript');
 tr.textContent = INTRO_VOZ;
@@ -1148,7 +1148,7 @@ const hablar = (texto, { onWord, onEnd } = {}) => {
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(texto);
   const v = vozES(); if (v) u.voice = v;
-  u.lang = v ? v.lang : 'es-PE'; u.rate = +document.getElementById('nRate').value || 1; u.pitch = 1.08;
+  u.lang = v ? v.lang : (window.VL?.EN ? 'en-US' : 'es-PE'); u.rate = +document.getElementById('nRate').value || 1; u.pitch = 1.08;
   u.onboundary = e => onWord?.(e); u.onend = () => onEnd?.(); u.onerror = () => onEnd?.();
   speechSynthesis.speak(u);
 };
