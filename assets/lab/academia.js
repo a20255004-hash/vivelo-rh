@@ -49,7 +49,7 @@ export function montarLista(M, reduce) {
   pista.tabIndex = 0;
   pista.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pista.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * paso(), behavior: reduce ? 'auto' : 'smooth' }); } });
   const marca = () => { const v = visibles(), i = Math.round(pista.scrollLeft / paso()); puntos.forEach((p, k) => { p.hidden = k >= v.length; p.classList.toggle('on', k === i); }); };
-  pista.addEventListener('scroll', () => requestAnimationFrame(marca), { passive: true });
+  let pM = false; pista.addEventListener('scroll', () => { if (pM) return; pM = true; requestAnimationFrame(() => { pM = false; marca(); }); }, { passive: true });
   // Arrastrar con el mouse
   let x0 = null, s0 = 0, movio = false;
   pista.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; x0 = e.clientX; s0 = pista.scrollLeft; movio = false; pista.classList.add('arrastra'); });
@@ -115,7 +115,7 @@ export function montarConcepto(c, M, reduce, sonar) {
   document.querySelectorAll('[data-ir]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ir(secs.findIndex(x => x.id === 'p-' + a.dataset.ir)); }));
   document.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => ir(actual() + +b.dataset.d)));
   const marcar = () => { const y = innerHeight * .35; let k = 0; secs.forEach((s, j) => { if (s.getBoundingClientRect().top <= y) k = j; }); k0 = k; document.querySelectorAll('[data-ir]').forEach((a, j) => a.classList.toggle('on', j === k)); };
-  addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true }); marcar();
+  let mM = false; addEventListener('scroll', () => { if (mM) return; mM = true; requestAnimationFrame(() => { mM = false; marcar(); }); }, { passive: true }); marcar();
   // Índice que sigue la lectura
   if (M && !reduce) try {
     document.querySelectorAll('.rc').forEach(s => M.inView(s, () => { M.animate([...s.children], { opacity: [0, 1], y: [24, 0] }, { delay: M.stagger(.06), duration: .5, ease: 'easeOut' }); }, { amount: .2 }));

@@ -124,13 +124,13 @@ h2 em{color:var(--accent)}
 
 /* ---------- Barra superior ---------- */
 .top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px var(--gut);color:#EEF7FC;transition:background .3s,color .3s}
-.top.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top.solid{background:color-mix(in srgb,var(--bg) 96%,transparent);color:var(--ink);border-bottom:1px solid var(--line)}
 .top nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--azafran);transform-origin:0 50%;transform:scaleX(0);z-index:60}
 
 /* ---------- Portada ---------- */
 .hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;color:#EEF7FC;background:var(--noche);isolation:isolate}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.05) brightness(.9)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,42,61,.55),rgba(15,42,61,.12) 35%,rgba(15,42,61,.55) 70%,rgba(11,31,45,.96)),linear-gradient(90deg,rgba(15,42,61,.7),rgba(15,42,61,0) 60%)}
 .hero__inner{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end;gap:2vw;padding:120px var(--gut) 96px}
 .kicker{font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--azafran);margin:0 0 18px;display:flex;gap:14px;align-items:center}
@@ -206,6 +206,55 @@ h2 em{color:var(--accent)}
 .manifiesto .word{opacity:.14;transition:opacity .2s}
 .manifiesto .word.v{font-weight:400}
 .manifiesto .hl{color:var(--accent)}
+
+
+/* ---------- ¿Por qué Recursos Humanos? ---------- */
+.porque{position:relative;background:var(--noche);color:#EEF7FC;padding:clamp(64px,9vw,128px) var(--gut);overflow:hidden;isolation:isolate}
+.porque::before{content:"";position:absolute;right:-12%;top:-30%;width:60vw;height:60vw;max-width:760px;max-height:760px;border-radius:50%;background:radial-gradient(circle,rgba(124,198,234,.22),transparent 65%);z-index:-1;pointer-events:none}
+.porque::after{content:"";position:absolute;left:-10%;bottom:-35%;width:50vw;height:50vw;max-width:620px;max-height:620px;border-radius:50%;background:radial-gradient(circle,rgba(242,169,0,.16),transparent 65%);z-index:-1;pointer-events:none}
+.porque__in{max-width:1180px;margin:0 auto}
+.porque .eyebrow{color:var(--celeste)}
+.porque h2{font:800 clamp(38px,6vw,84px)/.95 var(--f-display);letter-spacing:-.04em;margin:0;text-wrap:balance}
+.porque h2 em{font:400 1em/1 var(--f-voice);color:var(--azafran)}
+.porque__lead{font:400 clamp(19px,2vw,26px)/1.35 var(--f-voice);max-width:44ch;margin:20px 0 40px;color:#BFD6E4}
+.eras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.era{appearance:none;text-align:left;cursor:pointer;color:inherit;font:inherit;background:rgba(238,247,252,.06);border:1px solid rgba(238,247,252,.16);border-radius:20px;padding:16px 18px;min-height:88px;display:grid;gap:4px;transition:transform .3s var(--ease),background .3s,border-color .3s}
+.era small{font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--celeste)}
+.era b{font:800 clamp(18px,2vw,24px)/1.05 var(--f-display);letter-spacing:-.02em}
+.era:hover{transform:translateY(-2px);background:rgba(238,247,252,.1)}
+.era[aria-selected="true"]{background:#EEF7FC;color:var(--noche);border-color:#EEF7FC;box-shadow:0 2px 4px rgba(0,0,0,.2),0 14px 30px rgba(0,0,0,.28)}
+.era[aria-selected="true"] small{color:var(--celeste-p)}
+.epanel{border-radius:26px;padding:clamp(22px,3.4vw,40px);background:linear-gradient(150deg,rgba(238,247,252,.12),rgba(238,247,252,.04));border:1px solid rgba(238,247,252,.16);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,3vw,40px);align-items:center;min-height:240px}
+.epanel p{margin:0 0 12px;font-size:clamp(16px,1.4vw,19px);line-height:1.55;color:#E3EEF5;max-width:58ch}
+.epanel b{color:#fff;font-weight:600}
+.epanel__nom{font:800 clamp(34px,5vw,64px)/.95 var(--f-display);letter-spacing:-.04em;margin:0 0 12px;color:#fff}
+.epanel__fecha{font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--azafran);margin:0 0 10px}
+.epanel__q{background:rgba(15,42,61,.55);border:1px solid rgba(238,247,252,.16);border-radius:20px;padding:20px 22px}
+.epanel__q small{display:block;font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--celeste);margin-bottom:8px}
+.epanel__q span{font:400 clamp(20px,2.2vw,28px)/1.2 var(--f-voice);color:#fff}
+.debate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0}
+.dtar{border-radius:24px;padding:24px 24px 26px;background:rgba(238,247,252,.07);border:1px solid rgba(238,247,252,.14);display:grid;gap:10px;align-content:start;box-shadow:0 1px 2px rgba(0,0,0,.15),0 10px 24px rgba(0,0,0,.18)}
+.dtar small{font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--celeste)}
+.dtar h3{font:800 clamp(20px,2vw,26px)/1.05 var(--f-display);letter-spacing:-.02em;margin:0;color:#fff}
+.dtar p{margin:0;font-size:16px;line-height:1.5;color:#D4E4EE}
+.dtar--clave{background:var(--azafran);color:var(--noche);border-color:var(--azafran);grid-column:span 1}
+.dtar--clave small,.dtar--clave p{color:var(--noche)}.dtar--clave h3{color:var(--noche)}
+.nombres{margin:clamp(36px,5vw,64px) 0 0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3vw,44px);align-items:start}
+.nombres h3{font:800 clamp(26px,3.4vw,44px)/1 var(--f-display);letter-spacing:-.03em;margin:0 0 10px}
+.nombres p.n{margin:0;color:#BFD6E4;font-size:17px;max-width:40ch}
+.nom__chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.nom__chips button{appearance:none;cursor:pointer;color:inherit;font:500 14px/1 var(--f-body);background:transparent;border:1px solid rgba(238,247,252,.4);border-radius:999px;padding:12px 16px;min-height:44px;transition:background .25s,color .25s}
+.nom__chips button[aria-pressed="true"]{background:#EEF7FC;color:var(--noche);border-color:#EEF7FC}
+.nom__card{border-radius:22px;background:rgba(238,247,252,.07);border:1px solid rgba(238,247,252,.14);padding:22px 24px;display:grid;gap:12px}
+.nom__card small{font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--celeste)}
+.nom__card p{margin:0;font:400 clamp(20px,2.2vw,28px)/1.2 var(--f-voice);color:#fff}
+.nom__igual{display:flex;flex-wrap:wrap;gap:6px}
+.nom__igual span{font:500 13px/1 var(--f-body);background:rgba(242,169,0,.18);color:#FFE2A1;border-radius:999px;padding:8px 12px}
+.porque__cierre{margin:clamp(32px,4vw,56px) 0 0;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;border-top:1px solid rgba(238,247,252,.18);padding-top:28px}
+.porque__cierre p{margin:0;font:400 clamp(20px,2.4vw,32px)/1.2 var(--f-voice);max-width:34ch}
+.porque__cierre p b{font-family:var(--f-display);font-weight:800;color:var(--azafran)}
+@media (max-width:860px){.eras{grid-template-columns:1fr}.epanel{grid-template-columns:1fr}.debate{grid-template-columns:1fr}.nombres{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.era,.nom__chips button{transition:none}}
 
 /* ---------- Conoce a Kusi ---------- */
 .conoce{position:relative;padding:clamp(80px,10vw,140px) var(--gut);display:grid;justify-items:center;text-align:center;background:var(--surface);border-block:1px solid var(--line);overflow:hidden}
@@ -510,8 +559,12 @@ h2 em{color:var(--accent)}
 .rm .clima{min-height:auto;padding:100px var(--gut)}
 .rm .clima__pin{position:static;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
 .rm .clima__q{order:-1;width:100%;max-width:none}.rm .pieza{position:static}
+
+/* Rendimiento: las secciones simples lejos de la pantalla no se maquetan ni se pintan hasta acercarse. */
+.pase,.corp,.caso,.reune,.lab,.faq,.yo,.pie{content-visibility:auto;contain-intrinsic-size:auto 760px}
 </style>
 <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');</script>
+<script src="assets/i18n.js"></script>
 </head>
 <body class="locked">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -527,7 +580,7 @@ h2 em{color:var(--accent)}
       <svg class="intro__ring" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="circIntro" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs><text><textPath href="#circIntro">TU COMPAÑERA DE VIAJE · VIVE EL TRABAJO ANTES DE ELEGIRLO · TU COMPAÑERA DE VIAJE ·</textPath></text></svg>
       <div class="intro__kusi"><img src="assets/kusi-animo.webp" alt="Kusi, la alpaca de VÍVELO RH, sonríe y saluda"></div>
     </div>
-    <p class="intro__bubble" id="introMsg" aria-live="polite"></p>
+    <p class="intro__bubble" id="introMsg" aria-live="polite" data-vl-skip></p>
     <div class="intro__acts" id="introActs">
       <button class="btn btn--go" id="introGo" type="button">¡Vamos, Kusi! <span aria-hidden="true">→</span></button>
       <button class="btn btn--ghost" id="introSkip" type="button">Saltar bienvenida</button>
@@ -571,6 +624,7 @@ h2 em{color:var(--accent)}
   <nav>
     <button class="chip who" id="who" type="button" hidden aria-haspopup="true"><i aria-hidden="true"></i><span id="whoTxt"></span></button>
     <a class="chip" href="#laboratorio">Laboratorio</a>
+    <a class="chip" href="documentos.html">Documentos</a>
     <a class="chip" href="quien-soy.html">Quién soy</a>
     <a class="chip" href="brujula.html"><span class="sm-oculto">Mi </span>brújula</a>
     <button class="chip" id="tema" type="button">Modo oscuro</button>
@@ -580,7 +634,7 @@ h2 em{color:var(--accent)}
 
 <main id="main">
 <section class="hero" aria-labelledby="t" data-kusi="">
-  <video src="assets/oficina.mp4" poster="assets/oficina-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video src="assets/oficina.mp4" poster="assets/oficina-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" data-lento></video>
   <div class="hero__inner">
     <div>
       <p class="kicker"><i></i>Laboratorio de Gestión del Talento Humano</p>
@@ -608,9 +662,9 @@ h2 em{color:var(--accent)}
   <p class="eyebrow">¿Qué es VÍVELO RH?</p>
   <p class="resumen__lead" id="rq">¿Y si pudieras probar tu futuro trabajo antes de elegirlo? <b>Elige un puesto, enfrenta sus retos y vive sus dos semanas.</b> <em>Equivócate sin miedo: cada decisión te acerca a lo que de verdad te apasiona.</em></p>
   <ol class="pasos">
-    <li class="paso"><div class="paso__img"><img src="assets/r-puesto.webp" alt="Un equipo de Recursos Humanos sonriendo, listo para recibirte" loading="lazy"><span class="paso__n">01 · OCUPAS</span></div><h3>Ocupas un <em>puesto</em></h3><p>Treinta puestos, de practicante a gerencia, en empresas y en el Estado. Desde el primer día te espera un encargo real.</p></li>
-    <li class="paso"><div class="paso__img"><img src="assets/r-semana.webp" alt="Una analista revisando una planilla con su calculadora" loading="lazy"><span class="paso__n">02 · RESUELVES</span></div><h3>Resuelves sus <em>días</em></h3><p>Correos, WhatsApp, planillas, entrevistas y conflictos reales. Decides y ves qué pasa con las personas.</p></li>
-    <li class="paso"><div class="paso__img"><img src="assets/r-brujula.webp" alt="Dos compañeras celebrando al cerrar el día" loading="lazy"><span class="paso__n">03 · DESCUBRES</span></div><h3>Descubres lo que es <em>para ti</em></h3><p>Tu brújula registra qué te entusiasmó y qué te desgastó. Eliges con experiencia, no a ciegas.</p></li>
+    <li class="paso"><div class="paso__img"><img src="assets/r-puesto.webp" alt="Un equipo de Recursos Humanos sonriendo, listo para recibirte" loading="lazy" decoding="async"><span class="paso__n">01 · OCUPAS</span></div><h3>Ocupas un <em>puesto</em></h3><p>Treinta puestos, de practicante a gerencia, en empresas y en el Estado. Desde el primer día te espera un encargo real.</p></li>
+    <li class="paso"><div class="paso__img"><img src="assets/r-semana.webp" alt="Una analista revisando una planilla con su calculadora" loading="lazy" decoding="async"><span class="paso__n">02 · RESUELVES</span></div><h3>Resuelves sus <em>días</em></h3><p>Correos, WhatsApp, planillas, entrevistas y conflictos reales. Decides y ves qué pasa con las personas.</p></li>
+    <li class="paso"><div class="paso__img"><img src="assets/r-brujula.webp" alt="Dos compañeras celebrando al cerrar el día" loading="lazy" decoding="async"><span class="paso__n">03 · DESCUBRES</span></div><h3>Descubres lo que es <em>para ti</em></h3><p>Tu brújula registra qué te entusiasmó y qué te desgastó. Eliges con experiencia, no a ciegas.</p></li>
   </ol>
 </section>
 
@@ -627,6 +681,51 @@ h2 em{color:var(--accent)}
 <section class="manifiesto" aria-label="Qué es VÍVELO RH" data-kusi="curioso|Aquí lo vives antes de decidir. Yo te acompaño en cada paso.">
   <p class="eyebrow">Por qué existe</p>
   <p id="man">Nadie debería elegir una carrera sin haberla <em>vivido.</em> Aquí trabajas dos semanas reales de Recursos Humanos: con personas, plazos, planillas y decisiones que <span class="hl">importan.</span></p>
+</section>
+
+<section class="porque" id="por-que-rrhh" aria-labelledby="pq" data-kusi="curioso|¿Recursos? ¿Talento? ¿Personas? El nombre cambió varias veces. Lo que importa sigue igual.">
+  <div class="porque__in">
+    <p class="eyebrow">La pregunta que casi nadie hace</p>
+    <h2 id="pq">¿Por qué le decimos <em>Recursos Humanos?</em></h2>
+    <p class="porque__lead">Y si hoy todos hablan de talento, ¿por qué aquí seguimos escribiendo RR.HH.? Esta es la historia corta de un nombre que cambió tres veces.</p>
+
+    <div class="eras" role="tablist" aria-label="Épocas del nombre">
+      <button class="era" role="tab" type="button" id="era1" aria-controls="epanel" aria-selected="true" data-e="0"><small>Principios del siglo XX</small><b>Personal</b></button>
+      <button class="era" role="tab" type="button" id="era2" aria-controls="epanel" aria-selected="false" data-e="1" tabindex="-1"><small>Desde los años 50</small><b>Recursos Humanos</b></button>
+      <button class="era" role="tab" type="button" id="era3" aria-controls="epanel" aria-selected="false" data-e="2" tabindex="-1"><small>Desde fines de los 90</small><b>Talento Humano</b></button>
+    </div>
+    <div class="epanel" id="epanel" role="tabpanel" aria-labelledby="era1" aria-live="polite">
+      <div>
+        <p class="epanel__fecha" data-ef>1900 – 1950</p>
+        <h3 class="epanel__nom" data-en>Administración de personal</h3>
+        <div data-et></div>
+      </div>
+      <div class="epanel__q"><small>La pregunta del área</small><span data-eq></span></div>
+    </div>
+
+    <div class="debate">
+      <article class="dtar"><small>Lo que incomoda</small><h3>Un «recurso» se usa</h3><p>Un recurso se administra, se optimiza y se agota, como el dinero o una máquina. Las personas deciden, sienten y también se van. Por eso muchos prefieren hablar de personas.</p></article>
+      <article class="dtar"><small>Lo que no resuelve</small><h3>Y el que «no brilla»</h3><p>Si solo se habla de talento, parece que importan los destacados. Gestionar el talento humano incluye a todos: la operaria, el almacenero, la gerente. El talento está en todos; el trabajo es descubrirlo.</p></article>
+      <article class="dtar dtar--clave"><small>Entonces, ¿por qué RR.HH. aquí?</small><h3>Porque así te van a buscar</h3><p>Es el nombre que verás en los avisos, en el organigrama y en la universidad. El nombre cambia más lento que la práctica. Usamos RR.HH. para que nos encuentres y practicamos la gestión del talento humano: personas primero.</p></article>
+    </div>
+
+    <div class="nombres">
+      <div><h3>Un mismo puesto, <em style="font:400 1em var(--f-voice);color:var(--azafran)">tres nombres</em></h3><p class="n">El título cambia lo que se espera de quien lo ocupa. Elige uno y mira qué prioriza.</p></div>
+      <div>
+        <div class="nom__chips" role="group" aria-label="Elige un título">
+          <button type="button" data-n="0" aria-pressed="true">Jefe de Personal</button>
+          <button type="button" data-n="1" aria-pressed="false">Jefa de Recursos Humanos</button>
+          <button type="button" data-n="2" aria-pressed="false">Gerente de Talento y Cultura</button>
+        </div>
+        <div class="nom__card" aria-live="polite"><small>Lo que prioriza</small><p data-np></p><small>Lo que no cambia</small><div class="nom__igual"><span>Seleccionar</span><span>Pagar bien</span><span>Capacitar</span><span>Cuidar</span><span>Conversar</span></div></div>
+      </div>
+    </div>
+
+    <div class="porque__cierre">
+      <p>El nombre es lo de menos si cuidas a las personas. <b>Aquí lo vas a vivir.</b></p>
+      <a class="btn btn--go" href="#temporadas">Vivir el primer día</a>
+    </div>
+  </div>
 </section>
 
 <section class="conoce" id="kusi" aria-labelledby="kq" data-kusi="">
@@ -696,11 +795,11 @@ h2 em{color:var(--accent)}
       <p class="semana__clock" id="sclock">DÍAS 1–2</p>
     </div>
     <div style="display:flex;align-items:center;overflow:hidden"><div class="semana__track" id="strack">
-      <article class="dia"><img src="assets/d-lunes.webp" alt="Personas entrando a un edificio de oficinas por la mañana" loading="lazy"><div class="dia__t"><b>DÍAS 1–2</b><strong>Llegas</strong><span>Procesos heredados, accesos que no funcionan y un jefe apurado.</span></div></article>
-      <article class="dia"><img src="assets/d-martes.webp" alt="Oficina con personas trabajando en sus escritorios" loading="lazy"><div class="dia__t"><b>DÍAS 3–4</b><strong>Conoces</strong><span>A tu gente, sus urgencias y lo que nadie te dijo.</span></div></article>
-      <article class="dia"><img src="assets/d-miercoles.webp" alt="Persona cargando muchos documentos en un pasillo" loading="lazy"><div class="dia__t"><b>DÍAS 5–6</b><strong>Se complica</strong><span>Plazos, presiones y un dilema sin respuesta obvia.</span></div></article>
-      <article class="dia"><img src="assets/d-jueves.webp" alt="Reunión de cuatro personas con luz cálida de tarde" loading="lazy"><div class="dia__t"><b>DÍAS 7–8</b><strong>Decides</strong><span>Lo que elegiste el primer día vuelve a buscarte.</span></div></article>
-      <article class="dia"><img src="assets/d-viernes.webp" alt="Mujer celebrando frente a su laptop" loading="lazy"><div class="dia__t"><b>DÍAS 9–10</b><strong>Cierras</strong><span>Tu balance de las dos semanas y una pregunta: ¿te ves en este puesto?</span></div></article>
+      <article class="dia"><img src="assets/d-lunes.webp" alt="Personas entrando a un edificio de oficinas por la mañana" loading="lazy" decoding="async"><div class="dia__t"><b>DÍAS 1–2</b><strong>Llegas</strong><span>Procesos heredados, accesos que no funcionan y un jefe apurado.</span></div></article>
+      <article class="dia"><img src="assets/d-martes.webp" alt="Oficina con personas trabajando en sus escritorios" loading="lazy" decoding="async"><div class="dia__t"><b>DÍAS 3–4</b><strong>Conoces</strong><span>A tu gente, sus urgencias y lo que nadie te dijo.</span></div></article>
+      <article class="dia"><img src="assets/d-miercoles.webp" alt="Persona cargando muchos documentos en un pasillo" loading="lazy" decoding="async"><div class="dia__t"><b>DÍAS 5–6</b><strong>Se complica</strong><span>Plazos, presiones y un dilema sin respuesta obvia.</span></div></article>
+      <article class="dia"><img src="assets/d-jueves.webp" alt="Reunión de cuatro personas con luz cálida de tarde" loading="lazy" decoding="async"><div class="dia__t"><b>DÍAS 7–8</b><strong>Decides</strong><span>Lo que elegiste el primer día vuelve a buscarte.</span></div></article>
+      <article class="dia"><img src="assets/d-viernes.webp" alt="Mujer celebrando frente a su laptop" loading="lazy" decoding="async"><div class="dia__t"><b>DÍAS 9–10</b><strong>Cierras</strong><span>Tu balance de las dos semanas y una pregunta: ¿te ves en este puesto?</span></div></article>
       <article class="dia dia--fin"><div><p>¿Y si este fuera tu trabajo?</p><a class="chip" href="#caso" style="color:var(--noche)">Probar un encargo</a></div></article>
     </div></div>
     <div class="semana__bar"><i id="sbar"></i></div>
@@ -762,12 +861,12 @@ h2 em{color:var(--accent)}
 
 <section class="clima" id="clima" aria-labelledby="clt" data-kusi="celebra|¡Qué bacán! Así se siente un buen clima laboral.">
   <div class="clima__pin">
-    <figure class="pieza"><img src="assets/c-manos.webp" alt="" loading="lazy"></figure>
-    <figure class="pieza"><img src="assets/c-cintas.webp" alt="" loading="lazy"></figure>
-    <figure class="pieza"><img src="assets/c-notas.webp" alt="" loading="lazy"></figure>
-    <figure class="pieza"><img src="assets/c-escaleras.webp" alt="" loading="lazy"></figure>
-    <figure class="pieza"><img src="assets/c-oficina.webp" alt="" loading="lazy"></figure>
-    <figure class="pieza"><img src="assets/c-rompecabezas.webp" alt="" loading="lazy"></figure>
+    <figure class="pieza"><img src="assets/c-manos.webp" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="pieza"><img src="assets/c-cintas.webp" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="pieza"><img src="assets/c-notas.webp" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="pieza"><img src="assets/c-escaleras.webp" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="pieza"><img src="assets/c-oficina.webp" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="pieza"><img src="assets/c-rompecabezas.webp" alt="" loading="lazy" decoding="async"></figure>
     <div class="clima__q" id="clt">
       <p>Cuando el clima laboral es bueno, <em>qué bacán</em> es trabajar.</p>
       <small>Luzmila · creadora de VÍVELO RH</small>
@@ -802,12 +901,12 @@ h2 em{color:var(--accent)}
   <div class="lab__board">
     <p class="lab__cap"><span>Directorio · Edificio VÍVELO RH</span><span>Elige un piso</span></p>
     <ol class="lab__list">
-      <li><a href="laboratorio.html#quiz"><span class="lab__piso">P-1</span><img src="assets/foto2/celebra-laptop.webp" alt="" loading="lazy" width="64" height="48"><span class="lab__t"><b>Quiz</b><span>Preguntas con tiempo, rachas y puntos, al estilo Kahoot.</span></span><span class="lab__n">94 preguntas</span></a></li>
-      <li><a href="laboratorio.html#retos"><span class="lab__piso">P-2</span><img src="assets/esc/meta.webp" alt="" loading="lazy" width="64" height="48"><span class="lab__t"><b>Retos</b><span>Desafíos por niveles, de los fundamentos a los casos difíciles.</span></span><span class="lab__n">6 retos</span></a></li>
-      <li><a href="laboratorio.html#academia"><span class="lab__piso">P-3</span><img src="assets/foto/capacitacion.webp" alt="" loading="lazy" width="64" height="48"><span class="lab__t"><b>Academia</b><span>Conceptos clave, en simple o en técnico, paso a paso.</span></span><span class="lab__n">40 conceptos</span></a></li>
-      <li><a href="laboratorio.html#mapa"><span class="lab__piso">P-4</span><img src="assets/c-rompecabezas.webp" alt="" loading="lazy" width="64" height="48"><span class="lab__t"><b>Mapa</b><span>Los 30 puestos conectados con las áreas de RR.HH. y con tu brújula.</span></span><span class="lab__n">30 puestos</span></a></li>
-      <li><a href="laboratorio.html#empresas"><span class="lab__piso">P-5</span><img src="assets/foto2/acuerdo-manos.webp" alt="" loading="lazy" width="64" height="48"><span class="lab__t"><b>Empresas</b><span>Organizaciones del Perú reconocidas por cómo tratan a su gente.</span></span><span class="lab__n">19 empresas</span></a></li>
-      <li><a href="laboratorio.html#sectores"><span class="lab__piso">P-6</span><img src="assets/c-oficina.webp" alt="" loading="lazy" width="64" height="48"><span class="lab__t"><b>Sectores</b><span>Empresa privada y Estado: qué cambia y por qué.</span></span><span class="lab__n">Privado y público</span></a></li>
+      <li><a href="laboratorio.html#quiz"><span class="lab__piso">P-1</span><img src="assets/foto2/celebra-laptop.webp" alt="" loading="lazy" decoding="async" width="64" height="48"><span class="lab__t"><b>Quiz</b><span>Preguntas con tiempo, rachas y puntos, al estilo Kahoot.</span></span><span class="lab__n">94 preguntas</span></a></li>
+      <li><a href="laboratorio.html#retos"><span class="lab__piso">P-2</span><img src="assets/esc/meta.webp" alt="" loading="lazy" decoding="async" width="64" height="48"><span class="lab__t"><b>Retos</b><span>Desafíos por niveles, de los fundamentos a los casos difíciles.</span></span><span class="lab__n">6 retos</span></a></li>
+      <li><a href="laboratorio.html#academia"><span class="lab__piso">P-3</span><img src="assets/foto/capacitacion.webp" alt="" loading="lazy" decoding="async" width="64" height="48"><span class="lab__t"><b>Academia</b><span>Conceptos clave, en simple o en técnico, paso a paso.</span></span><span class="lab__n">40 conceptos</span></a></li>
+      <li><a href="laboratorio.html#mapa"><span class="lab__piso">P-4</span><img src="assets/c-rompecabezas.webp" alt="" loading="lazy" decoding="async" width="64" height="48"><span class="lab__t"><b>Mapa</b><span>Los 30 puestos conectados con las áreas de RR.HH. y con tu brújula.</span></span><span class="lab__n">30 puestos</span></a></li>
+      <li><a href="laboratorio.html#empresas"><span class="lab__piso">P-5</span><img src="assets/foto2/acuerdo-manos.webp" alt="" loading="lazy" decoding="async" width="64" height="48"><span class="lab__t"><b>Empresas</b><span>Organizaciones del Perú reconocidas por cómo tratan a su gente.</span></span><span class="lab__n">19 empresas</span></a></li>
+      <li><a href="laboratorio.html#sectores"><span class="lab__piso">P-6</span><img src="assets/c-oficina.webp" alt="" loading="lazy" decoding="async" width="64" height="48"><span class="lab__t"><b>Sectores</b><span>Empresa privada y Estado: qué cambia y por qué.</span></span><span class="lab__n">Privado y público</span></a></li>
     </ol>
   </div>
 </section>
@@ -825,7 +924,7 @@ h2 em{color:var(--accent)}
 </section>
 
 <section class="yo glow glow--claro" id="sobre-mi" aria-labelledby="ym" data-kusi="feliz|Ella es Luzmila, quien me creó. ¡Te va a caer bacán!">
-  <figure class="yo__foto"><img src="assets/yo/bacan.webp" alt="Luzmila sonriendo con los brazos abiertos en un parque de Lima" loading="lazy"><figcaption>qué bacán ✦</figcaption></figure>
+  <figure class="yo__foto"><img src="assets/yo/bacan.webp" alt="Luzmila sonriendo con los brazos abiertos en un parque de Lima" loading="lazy" decoding="async"><figcaption>qué bacán ✦</figcaption></figure>
   <div>
     <p class="eyebrow">Sobre mí</p>
     <h2 id="ym">Hola, soy <em>Luzmila.</em></h2>
@@ -876,7 +975,8 @@ const KUSI = e => `assets/kusi-${e}.webp`;
 const intro = document.getElementById('intro');
 const introMsg = document.getElementById('introMsg');
 let yaVino = false, nomPrev = ''; try { yaVino = !!localStorage.getItem('vivelo-sesion'); nomPrev = (localStorage.getItem('vivelo-nombre') || '').split(' ')[0]; } catch {}
-const SALUDO = yaVino ? `¡Hola de nuevo${nomPrev ? ', ' + nomPrev : ''}! Te estaba esperando. ¿Seguimos?` : '¡Hola! Soy Kusi. Estas dos semanas vas a trabajar en Recursos Humanos, y yo voy contigo.';
+const VLT = (a, b) => (window.VL ? VL.t(a, b) : a);
+const SALUDO = yaVino ? VLT(`¡Hola de nuevo${nomPrev ? ', ' + nomPrev : ''}! Te estaba esperando. ¿Seguimos?`, `Hi again${nomPrev ? ', ' + nomPrev : ''}! I was waiting for you. Shall we continue?`) : VLT('¡Hola! Soy Kusi. Estas dos semanas vas a trabajar en Recursos Humanos, y yo voy contigo.', 'Hi! I’m Kusi. These two weeks you’ll work in Human Resources, and I’m coming with you.');
 let typing, entro = false;
 const escribir = () => {
   if (reduced) { introMsg.textContent = SALUDO; introMsg.classList.add('done'); return; }
@@ -898,7 +998,7 @@ const pintarSesion = () => {
   document.getElementById('whoTxt').textContent = sesion === 'cuenta' ? `${nombre ? nombre.split(' ')[0] : 'Tu cuenta'} · cerrar sesión` : (nombre ? nombre.split(' ')[0] + ' · invitado' : 'Invitado');
   const hola = document.getElementById('hola');
   hola.hidden = false;
-  document.getElementById('holaTxt').innerHTML = nombre ? `¡Hola, <b>${esc(nombre.split(' ')[0])}</b>!` : '¡Hola!';
+  document.getElementById('holaTxt').innerHTML = nombre ? VLT(`¡Hola, <b>${esc(nombre.split(' ')[0])}</b>!`, `Hi, <b>${esc(nombre.split(' ')[0])}</b>!`) : VLT('¡Hola!', 'Hi!');
 };
 pintarSesion();
 const pedirSesion = () => {
@@ -984,8 +1084,13 @@ syncTema();
 // ---------- Barra superior / video / Kusi de portada ----------
 const top = document.getElementById('top'), hero = document.querySelector('.hero'), video = hero.querySelector('video');
 new IntersectionObserver(([e]) => top.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
-if (reduced) { video.removeAttribute('autoplay'); video.pause(); }
-else new IntersectionObserver(([e]) => e.isIntersecting ? video.play().catch(() => {}) : video.pause()).observe(hero);
+// El video (ya en gris y de ~1 MB) solo arranca si el equipo y la conexión lo permiten, y se pausa fuera de pantalla.
+const conn = navigator.connection || {};
+const ligero = reduced || conn.saveData || /(^|-)2g$|3g/.test(conn.effectiveType || '') || (navigator.hardwareConcurrency || 4) <= 2;
+if (!ligero) {
+  const arrancar = () => new IntersectionObserver(([e]) => e.isIntersecting ? video.play().catch(() => {}) : video.pause()).observe(hero);
+  (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => { video.preload = 'auto'; arrancar(); }, { timeout: 2500 });
+}
 const heroKusi = document.getElementById('heroKusi');
 heroKusi.addEventListener('pointerenter', () => (heroKusi.src = KUSI('curioso')));
 heroKusi.addEventListener('pointerleave', () => (heroKusi.src = 'assets/kusi.webp'));
@@ -1118,7 +1223,7 @@ const pintarRueda = () => {
     const nv = NIVEL[c.lvl] || NIVEL.intermedio;
     const fs = c.n.length > 44 ? 15 : c.n.length > 30 ? 17 : c.n.length > 20 ? 19 : 22;
     return `<button class="cargo" type="button" data-i="${i}" style="--lv:${nv.bg};--lvi:${nv.ink};--cfs:${fs}px" aria-label="${esc(c.n)}. Nivel ${nv.label}. ${c.free ? 'Mes completo disponible.' : 'Primer día disponible.'} Ver ficha">
-      <img src="assets/cargos/${c.img || c.id}.webp" alt="" loading="lazy">
+      <img src="assets/cargos/${c.img || c.id}.webp" alt="" loading="lazy" decoding="async">
       <span class="cargo__tag${c.free ? ' free' : ''}" aria-hidden="true">${c.free ? 'MES COMPLETO' : 'PRIMER DÍA'}</span>
       <span class="cargo__body"><span class="cargo__lvl">${nv.label}</span><span class="cargo__name">${esc(c.n)}</span></span>
     </button>`;
@@ -1226,13 +1331,14 @@ addEventListener('resize', colocarOrbita);
 const rFloat = document.getElementById('reuneFloat'), rImg = rFloat.querySelector('img');
 let fx = 0, fy = 0, tx = 0, ty = 0, fOn = false;
 document.querySelectorAll('#reuneList a').forEach(a => {
-  a.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || reduced) return; rImg.src = a.dataset.img; rFloat.classList.toggle('contain', 'contain' in a.dataset); if (!fOn) { fx = tx; fy = ty; rFloat.style.left = fx + 'px'; rFloat.style.top = fy + 'px'; } rFloat.classList.add('on'); fOn = true; });
+  a.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || reduced) return; rImg.src = a.dataset.img; rFloat.classList.toggle('contain', 'contain' in a.dataset); if (!fOn) { fx = tx; fy = ty; rFloat.style.left = fx + 'px'; rFloat.style.top = fy + 'px'; } rFloat.classList.add('on'); fOn = true; despertarSeguir(); });
   a.addEventListener('pointerleave', () => { rFloat.classList.remove('on'); fOn = false; });
 });
 const rList = document.getElementById('reuneList');
 addEventListener('pointermove', e => { tx = rList.getBoundingClientRect().right + 180; ty = Math.min(innerHeight - 200, Math.max(200, e.clientY)); });
-const seguir = () => { if (fOn) { fx += (tx - fx) * 0.14; fy += (ty - fy) * 0.14; rFloat.style.left = fx + 'px'; rFloat.style.top = fy + 'px'; } requestAnimationFrame(seguir); };
-if (!reduced) requestAnimationFrame(seguir);
+const seguir = () => { if (fOn) { fx += (tx - fx) * 0.14; fy += (ty - fy) * 0.14; rFloat.style.left = fx + 'px'; rFloat.style.top = fy + 'px'; requestAnimationFrame(seguir); } else seguirViva = false; };
+let seguirViva = false;
+const despertarSeguir = () => { if (!reduced && !seguirViva) { seguirViva = true; requestAnimationFrame(seguir); } };
 
 // ---------- Servicios: inclinación y brillo ----------
 document.querySelectorAll('.sc').forEach(c => {
@@ -1283,26 +1389,40 @@ bBtn.addEventListener('click', () => {
   bBtn.setAttribute('aria-expanded', String(!callado));
 });
 const secciones = [...document.querySelectorAll('[data-kusi]')];
+let kusiPend = false;
 const revisarKusi = () => {
+  kusiPend = false;
   let cur = secciones[0];
   secciones.forEach(s => { if (s.getBoundingClientRect().top <= innerHeight * 0.55) cur = s; });
   decir(cur);
 };
-addEventListener('scroll', () => requestAnimationFrame(revisarKusi), { passive: true });
+// Una sola lectura de layout cada ~160 ms (antes: una por cada frame de scroll).
+let kusiT = 0;
+addEventListener('scroll', () => { if (kusiPend) return; kusiPend = true; clearTimeout(kusiT); kusiT = setTimeout(() => requestAnimationFrame(revisarKusi), 160); }, { passive: true });
 
 // ---------- Animación continua y efectos ligados al scroll (Motion) ----------
 if (!reduced) {
   let x1 = 0, x2 = 0, lastY = scrollY, boost = 0, prev = performance.now();
+  // Cada animación continua solo corre mientras su sección está en pantalla.
+  const vis = { cintas: true, orbita: false };
+  const vigila = (el, k) => el && 'IntersectionObserver' in window && new IntersectionObserver(([e]) => { vis[k] = e.isIntersecting; }, { rootMargin: '80px' }).observe(el);
+  vigila(c1.parentElement, 'cintas'); vigila(document.getElementById('orbita'), 'orbita');
+  // Medidas en caché: leer scrollWidth en cada frame forzaba un reflow completo 60 veces por segundo.
+  let w1 = 1, w2 = 1;
+  const medir = () => { w1 = c1.scrollWidth / 4 || 1; w2 = c2.scrollWidth / 4 || 1; };
+  medir(); addEventListener('resize', medir); addEventListener('load', medir); document.fonts?.ready.then(medir);
   const loop = now => {
     const dt = Math.min(64, now - prev); prev = now;
+    if (document.hidden) { requestAnimationFrame(loop); return; }
     const dy = scrollY - lastY; lastY = scrollY;
     boost = boost * 0.9 + Math.abs(dy) * 0.12;
     // Cintas: avanzan solas y aceleran con la velocidad del scroll
-    const sp = (0.04 + boost * 0.02) * dt;
-    const w1 = c1.scrollWidth / 4, w2 = c2.scrollWidth / 4;
-    x1 = (x1 - sp) % w1; x2 = (x2 + sp) % w2;
-    c1.style.transform = `translateX(${x1}px)`;
-    c2.style.transform = `translateX(${x2 - w2}px)`;
+    if (vis.cintas) {
+      const sp = (0.04 + boost * 0.02) * dt;
+      x1 = (x1 - sp) % w1; x2 = (x2 + sp) % w2;
+      c1.style.transform = `translate3d(${x1.toFixed(1)}px,0,0)`;
+      c2.style.transform = `translate3d(${(x2 - w2).toFixed(1)}px,0,0)`;
+    }
     // Rueda
     if (tween) {
       const k = Math.min(1, (now - tween.t0) / 650), e = 1 - Math.pow(1 - k, 3);
@@ -1313,7 +1433,7 @@ if (!reduced) {
     if (visible) colocar();
     // Órbita
     orbT += dt * 0.00012 * (1 + boost * 0.15);
-    colocarOrbita();
+    if (vis.orbita) colocarOrbita();
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
@@ -1339,17 +1459,22 @@ if (!reduced) {
     });
     scroll(animate('.resumen__lead', { opacity: [0.15, 1], transform: ['translateY(30px)', 'translateY(0px)'] }, { ease: 'linear' }), { target: document.querySelector('.resumen__lead'), offset: ['start 90%', 'start 45%'] });
     const words = [...man.querySelectorAll('.word')];
+    let wPrev = 0;
     scroll(p => {
       const lit = p * words.length * 1.15;
-      words.forEach((w, i) => { w.style.opacity = Math.min(1, Math.max(.14, lit - i)); });
+      const a = Math.max(0, Math.min(wPrev, Math.floor(lit)) - 2), b = Math.min(words.length, Math.max(wPrev, Math.ceil(lit)) + 2);
+      for (let i = a; i < b; i++) words[i].style.opacity = Math.min(1, Math.max(.14, lit - i));
+      wPrev = Math.floor(lit);
     }, { target: man, offset: ['start 85%', 'end 45%'] });
     const orbita = document.getElementById('orbita'), letra = document.getElementById('ot');
     scroll(p => { orbScroll = p; letra.style.transform = `scale(${(0.7 + p * 0.45).toFixed(3)}) rotate(${((p - 0.5) * -8).toFixed(2)}deg)`; }, { target: orbita, offset: ['start end', 'end start'] });
     const semana = document.getElementById('semana'), track = document.getElementById('strack'), sbar = document.getElementById('sbar'), sclock = document.getElementById('sclock');
     const days = ['DÍAS 1–2', 'DÍAS 3–4', 'DÍAS 5–6', 'DÍAS 7–8', 'DÍAS 9–10'];
+    let dist = 0;
+    const medirSemana = () => { dist = track.scrollWidth - innerWidth + 2 * parseFloat(getComputedStyle(track).paddingLeft || 0); };
+    medirSemana(); addEventListener('resize', medirSemana); addEventListener('load', medirSemana);
     scroll(p => {
-      const dist = track.scrollWidth - innerWidth + 2 * parseFloat(getComputedStyle(track).paddingLeft || 0);
-      track.style.transform = `translateX(${-Math.max(0, dist) * p}px)`;
+      track.style.transform = `translate3d(${-Math.max(0, dist) * p}px,0,0)`;
       sbar.style.transform = `scaleX(${p})`;
       const d = Math.min(4, Math.floor(p * 5));
       const mins = Math.round(7 * 60 + 45 + ((p * 5) % 1) * 600);
@@ -1365,6 +1490,40 @@ if (!reduced) {
   } catch (err) {
     document.querySelectorAll('.manifiesto .word').forEach(w => (w.style.opacity = 1));
     console.warn('Motion no cargó', err);
+  }
+}
+
+// ¿Por qué Recursos Humanos? (épocas y nombres)
+{
+  const ES = !window.VL?.EN, tt = (a, b) => (ES ? a : b);
+  const ERAS = [
+    { f: tt('1900 – 1950', '1900 – 1950'), n: tt('Administración de personal', 'Personnel administration'), q: tt('«¿Quién falta hoy?»', '“Who is missing today?”'),
+      t: [tt('Las fábricas crecieron y necesitaron una oficina que <b>contratara, pagara y archivara</b>. Nació el área de personal: papeles, asistencia, planilla.', 'Factories grew and needed an office that would <b>hire, pay and file</b>. The personnel department was born: paperwork, attendance, payroll.'), tt('Se miraba a la gente como un costo que había que controlar.', 'People were seen as a cost to be controlled.')] },
+    { f: tt('1954 – 1990', '1954 – 1990'), n: tt('Recursos Humanos', 'Human Resources'), q: tt('«¿Tenemos a las personas correctas?»', '“Do we have the right people?”'),
+      t: [tt('En los años 50 autores como <b>Drucker</b> (1954) y <b>Bakke</b> (1958) empezaron a hablar de «recursos humanos». En 1984 los modelos de <b>Harvard y Michigan</b> consolidaron la idea de gestionar a las personas como parte de la estrategia de la empresa.', 'In the 1950s authors such as <b>Drucker</b> (1954) and <b>Bakke</b> (1958) began to speak of “human resources”. In 1984 the <b>Harvard and Michigan</b> models consolidated the idea of managing people as part of the company’s strategy.'), tt('El área dejó de ser solo administrativa y pasó a sentarse en la mesa de decisiones.', 'The function stopped being only administrative and took a seat at the decision table.')] },
+    { f: tt('1997 – hoy', '1997 – today'), n: tt('Talento Humano', 'Human Talent'), q: tt('«¿Quién querría quedarse, y por qué?»', '“Who would want to stay, and why?”'),
+      t: [tt('En 1997 un estudio de <b>McKinsey</b> popularizó la «guerra por el talento»: las empresas ya no solo cubrían puestos, <b>competían por atraer, desarrollar y retener</b> a quienes hacen la diferencia.', 'In 1997 a <b>McKinsey</b> study popularized the “war for talent”: companies no longer just filled positions, they <b>competed to attract, develop and retain</b> the people who make a difference.'), tt('Hoy también se oye <b>Gestión Humana</b>, <b>People &amp; Culture</b> o <b>Experiencia del colaborador</b>.', 'Today you also hear <b>People Management</b>, <b>People &amp; Culture</b> or <b>Employee Experience</b>.')] },
+  ];
+  const root = document.getElementById('epanel');
+  if (root) {
+    const tabs = [...document.querySelectorAll('.era')];
+    const ver = i => {
+      const e = ERAS[i];
+      tabs.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+      root.setAttribute('aria-labelledby', 'era' + (i + 1));
+      root.querySelector('[data-ef]').textContent = e.f; root.querySelector('[data-en]').textContent = e.n; root.querySelector('[data-eq]').textContent = e.q;
+      root.querySelector('[data-et]').innerHTML = e.t.map(x => `<p>${x}</p>`).join('');
+    };
+    tabs.forEach((b, i) => { b.addEventListener('click', () => ver(i)); b.addEventListener('keydown', ev => { const d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0; if (!d) return; ev.preventDefault(); const k = (i + d + 3) % 3; ver(k); tabs[k].focus(); }); });
+    ver(0);
+    const NOM = [
+      tt('Que la planilla salga, la asistencia cuadre y el legajo esté al día.', 'That payroll goes out, attendance balances and the employee file is up to date.'),
+      tt('Que la persona correcta esté en el puesto correcto, con reglas claras y trato justo.', 'That the right person is in the right role, with clear rules and fair treatment.'),
+      tt('Que la gente quiera quedarse y crecer, y que el negocio lo note en sus resultados.', 'That people want to stay and grow, and that the business sees it in its results.'),
+    ];
+    const chips = [...document.querySelectorAll('.nom__chips button')], np = document.querySelector('[data-np]');
+    const nom = i => { chips.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); np.textContent = NOM[i]; };
+    chips.forEach((b, i) => b.addEventListener('click', () => nom(i))); nom(0);
   }
 }
 </script>

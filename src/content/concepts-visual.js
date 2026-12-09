@@ -43,7 +43,7 @@ export const VIS = {
     idea: "La mejor pista de cómo actuará alguien es cómo actuó antes: pide hechos, no promesas.",
     cifras: [["4", "letras de STAR: Situación, Tarea, Acción y Resultado"], ["1", "misma escala para todos los candidatos"], ["Hechos", "pasados, no hipotéticos"]],
     kusi: "Cambia «¿cómo reaccionarías si…?» por «cuéntame una vez en que…».",
-    foto: ["foto/entrevista-cv.webp", "Entrevista de trabajo con el currículum sobre la mesa"]
+    foto: ["cargos/analista-seleccion.webp", "Un panel de tres entrevistadores frente a una postulante vista de espaldas"]
   },
   planilla: {
     idea: "La planilla no es solo pagar sueldos: es la prueba de que la empresa cumple.",
@@ -73,7 +73,7 @@ export const VIS = {
     idea: "El clima es el estado de ánimo de hoy; la cultura es la personalidad: lo que de verdad se premia y se tolera.",
     cifras: [["Meses", "lo que tarda en cambiar el clima"], ["Años", "lo que tarda en cambiar la cultura"], ["5", "dimensiones: liderazgo, comunicación, condiciones, reconocimiento y equidad"]],
     kusi: "Una encuesta sin devolución de resultados enseña a la gente a no responder.",
-    foto: ["foto2/aplausos-verde.webp", "Equipo aplaudiendo con alegría en una mesa de trabajo"]
+    foto: ["foto3/siluetas.webp", "Siluetas de personas de un equipo, unas conversando y otras trabajando, en tonos neutros"]
   },
   desempeno: {
     idea: "La evaluación no debería ser una sorpresa de fin de año: faltaron metas claras y conversaciones durante el camino.",
@@ -85,7 +85,7 @@ export const VIS = {
     idea: "No todo problema se resuelve con un curso: si la gente sabe, pero no puede, el curso no cambia nada.",
     cifras: [["3", "niveles del diagnóstico: organización, puesto y persona"], ["4", "capacitaciones de SST al año, como mínimo"], ["4", "niveles de Kirkpatrick: reacción, aprendizaje, conducta y resultados"]],
     kusi: "¿Falta conocimiento, tiempo, herramientas o incentivos? Solo el primero se arregla con un curso.",
-    foto: ["foto/capacitacion.webp", "Una capacitadora dicta un taller frente a un grupo"]
+    foto: ["foto3/capacitacion-aula.webp", "Participantes con chaleco reflectante en una capacitación de seguridad, vistos de espaldas"]
   },
   despido: {
     idea: "Aunque todos «sepan» lo que pasó, la persona tiene derecho a dar su versión: saltarse un paso puede anular un despido real.",
@@ -129,20 +129,20 @@ export const VIS = {
     idea: "Tener muchos datos no es tener respuestas: se empieza por una pregunta de negocio.",
     cifras: [["6", "pasos: pregunta, datos, limpieza, análisis, visualización y decisión"], ["Ley 29733", "protege los datos personales"], ["Sensibles", "salud, origen o vida sexual: protección especial"]],
     kusi: "Anonimiza, agrega y limita los accesos antes de analizar.",
-    foto: ["foto2/revisan.webp", "Dos colegas revisan información frente a una ventana"]
+    foto: ["cargos/analista-analytics.webp", "Una analista frente a su laptop con paneles de indicadores flotando a su alrededor"]
   },
   sst: {
     idea: "Un accidente casi siempre deja ver una falla de proceso, no solo «un descuido del trabajador».",
     cifras: [["20", "trabajadores o más: Comité de SST"], ["4", "capacitaciones de SST al año, como mínimo"], ["10", "años se conserva el registro de accidentes"]],
     barras: { t: "¿Cuánto tiempo se conservan los registros?", u: "años", f: [["Accidentes", 10, "Registro de accidentes"], ["Enfermedades ocupacionales", 20, "Registro más largo"], ["Otros registros", 5, "Los demás registros"]] },
     kusi: "Con menos de 20 trabajadores se elige un supervisor de SST.",
-    foto: ["foto/taller.webp", "Un taller de capacitación con proyector en una sala"]
+    foto: ["foto3/sst-mascarillas.webp", "Trabajadores de una planta con casco, chaleco y mascarilla, de pie y mirando al frente"]
   },
   compensacion: {
     idea: "Una banda salarial permite explicar por qué alguien gana lo que gana. Sin ella, gana más quien negoció mejor.",
     cifras: [["1.00", "compa-ratio: el sueldo está justo en el punto medio de la banda"], ["P50", "posicionamiento frecuente: el percentil 50 del mercado"], ["Ley 30709", "prohíbe la discriminación remunerativa"]],
     kusi: "Compa-ratio bajo 1.00: por debajo del centro de la banda. Sobre 1.00: por encima.",
-    foto: ["foto2/tablet-equipo.webp", "Dos colegas comparan datos en una tableta"]
+    foto: ["cargos/analista-compensaciones.webp", "Collage con alcancía, gráficos, papeles y calculadora sobre remuneraciones"]
   },
   liquidacion: {
     idea: "La liquidación es el último contacto de la persona con la empresa, y se recuerda.",
@@ -167,7 +167,7 @@ export const VIS = {
     cifras: [["25%", "recargo mínimo en las dos primeras horas", 25], ["35%", "recargo mínimo desde la tercera hora", 35], ["Voluntario", "nadie está obligado a quedarse"]],
     barras: { t: "Lo que vale una hora de trabajo", u: "% de la hora normal", f: [["Hora normal", 100, "Valor base"], ["Las 2 primeras horas extra", 125, "Mínimo 25 % más"], ["Desde la 3.ª hora extra", 135, "Mínimo 35 % más"]] },
     kusi: "Si lo toleraste, igual se paga: el sobretiempo aceptado tácitamente se debe.",
-    foto: ["foto2/callcenter.webp", "Equipo de atención al cliente trabajando con auriculares"]
+    foto: ["foto3/reloj-calendario.webp", "Una mano sostiene un reloj frente a un calendario, ilustración del control de horas"]
   },
   prueba: {
     idea: "El periodo de prueba comprueba si la persona y el puesto encajan. No permite pagar menos ni dejar de registrar.",
@@ -198,7 +198,7 @@ export const VIS = {
     idea: "La empresa puede fijar una jornada menor, pero no una mayor sin pagar horas extra.",
     cifras: [["8 h", "jornada máxima al día (48 a la semana)"], ["45 min", "refrigerio mínimo"], ["+35%", "sobretasa mínima del trabajo nocturno (10 p. m. a 6 a. m.)", 35]],
     kusi: "Lleva un registro de ingreso y salida: es una obligación del empleador.",
-    foto: ["foto2/chocan-manos.webp", "Compañeros se saludan con un choque de manos al llegar"]
+    foto: ["foto3/reloj-calendario.webp", "Una mano sostiene un reloj frente a un calendario, ilustración de la jornada de trabajo"]
   },
   "descanso-medico": {
     idea: "Cuando alguien se enferma no pierde su ingreso: la empresa paga los primeros 20 días y EsSalud, desde el día 21.",
@@ -229,7 +229,7 @@ export const VIS = {
     idea: "La seguridad en el trabajo no la decide solo la empresa: el comité es paritario.",
     cifras: [["20", "trabajadores o más: se constituye el Comité"], ["4–12", "miembros, definidos por acuerdo de partes"], ["1", "reunión ordinaria cada mes"]],
     kusi: "Los acuerdos quedan en actas. RR.HH. suele organizar la elección y custodiar los registros.",
-    foto: ["foto/taller.webp", "Un grupo reunido en un taller de seguridad"]
+    foto: ["foto3/mesa-comite.webp", "Seis profesionales con casco alrededor de una mesa redonda, vistos desde arriba, revisando planos"]
   },
   practicas: {
     idea: "Las prácticas son una modalidad formativa, no un empleo barato.",
