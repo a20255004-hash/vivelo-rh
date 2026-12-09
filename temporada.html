@@ -49,7 +49,7 @@ h2{font-size:clamp(36px,5vw,72px);line-height:.95}
 .top{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px var(--gut);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .logo{display:inline-flex;gap:10px;align-items:center;text-decoration:none;font:800 18px/1 var(--f-display)}
 .logo svg{width:30px;height:30px}
-.top nav{display:flex;gap:8px}
+.top nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .chip{font:500 13px/1 var(--f-body);border:1px solid currentColor;border-radius:999px;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;background:transparent;color:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
 
 /* Héroe */
@@ -204,7 +204,7 @@ try { const t = localStorage.getItem('vivelo-tema'); if (t) document.documentEle
 <body>
 <header class="top">
   <a class="logo" href="index.html" aria-label="VÍVELO RH, inicio"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M9 43v-9a15 15 0 0 1 30 0v9"/><path d="M15.5 43v-8.5a8.5 8.5 0 0 1 17 0V43"/><path d="M22 43v-8a2 2 0 0 1 4 0v8"/></g><circle cx="24" cy="12" r="5.5" fill="#F2A900"/></svg><b>VÍVELO RH</b></a>
-  <nav><a class="chip" href="index.html#temporadas">Todos los puestos</a><a class="chip" href="laboratorio.html">Laboratorio</a><a class="chip" href="brujula.html">Mi brújula</a><button class="chip" id="tema" type="button">Modo oscuro</button></nav>
+  <nav><a class="chip" href="index.html#temporadas">Todos los puestos</a><a class="chip" href="laboratorio.html">Laboratorio</a><a class="chip" href="quien-soy.html">Quién soy</a><a class="chip" href="brujula.html">Mi brújula</a><button class="chip" id="tema" type="button">Modo oscuro</button></nav>
 </header>
 
 <main>
