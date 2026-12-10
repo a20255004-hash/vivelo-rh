@@ -134,3 +134,9 @@ VL.add({
 VL.add({ 'Atraer':'Attract','Administrar':'Administer','Cuidar':'Care','Estrategia':'Strategy','Tú':'You','Firma de Luzmila':'Luzmila’s signature' });
 VL.rule(/^(.+), nivel (Entrada|Intermedio|Senior)$/, (m, tr) => `${tr(m[1])}, ${({ Entrada: 'entry', Intermedio: 'intermediate', Senior: 'senior' })[m[2]]} level`);
 VL.add({ 'Mapa de los ‹0› puestos agrupados en cinco áreas': 'Map of the ‹0› roles grouped into five areas' });
+VL.add({
+"Retomar el día": "Resume the day",
+"Empezar este día de nuevo": "Start this day over",
+});
+VL.rule(/^Retomas donde lo dejaste: (\d+) (decisión tomada|decisiones tomadas) en este día\. Tus medidores, chats y correos siguen como estaban\.$/, m => `You pick up where you left off: ${m[1]} ${m[2] === 'decisión tomada' ? 'decision' : 'decisions'} made today. Your meters, chats and emails are just as you left them.`);
+VL.rule(/^¡(?:(.+), c|C)ontinuamos! Sigues justo donde lo dejaste\.$/, m => `${m[1] ? m[1] + ', w' : 'W'}e continue! You're right where you left off.`);

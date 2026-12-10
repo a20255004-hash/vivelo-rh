@@ -460,6 +460,10 @@ dialog.glo::backdrop{background:rgba(15,42,61,.5)}
 .inicio h1{font:800 clamp(40px,7.2vw,104px)/.95 var(--f-display);letter-spacing:-.045em;margin:16px auto 14px;max-width:14ch;text-wrap:balance}
 .inicio__reloj{font:500 clamp(30px,4.6vw,56px)/1 var(--f-mono);color:var(--azafran);letter-spacing:-.04em}
 .inicio p{font:400 clamp(19px,2.2vw,26px)/1.4 var(--f-voice);margin:18px auto 26px;max-width:36ch}
+.inicio__otro{display:block;margin:16px auto 0;min-height:44px;padding:8px 18px;border:1px solid rgba(238,247,252,.45);border-radius:999px;background:rgba(238,247,252,.1);color:#EEF7FC;font:600 15px/1.2 var(--f-body);cursor:pointer;backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
+.inicio__otro:hover{background:rgba(238,247,252,.2);border-color:#EEF7FC}
+.inicio__otro:focus-visible{outline:3px solid var(--azafran);outline-offset:3px}
+.inicio__otro[hidden]{display:none}
 .inicio .aviso{font:400 15px/1.45 var(--f-body);font-style:normal;max-width:52ch;background:rgba(238,247,252,.12);border-radius:14px;padding:10px 14px;margin-top:-8px}
 .no-cap{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:var(--bg)}
 .no-cap h1{font:800 clamp(32px,5vw,56px)/1 var(--f-display);letter-spacing:-.03em;margin:0 0 12px}
@@ -583,6 +587,7 @@ try { const t = localStorage.getItem('vivelo-tema'); if (t) document.documentEle
     <p id="iniTxt"></p>
     <p class="aviso" id="iniAviso" hidden></p>
     <button class="btn" id="entrar" type="button">Empezar</button>
+    <button class="inicio__otro" id="reiniciar" type="button" hidden>Empezar este día de nuevo</button>
   </div>
 </div>
 
@@ -1243,6 +1248,7 @@ function resolver(e, res, resumen, extra = '') {
   enviar(res, e);
   pintarFb(e, res, extra);
   entregar();
+  guardarParcial();
   $('fb').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 }
 function pase(e) {
@@ -1265,6 +1271,7 @@ async function siguiente() {
   S.visitas.push(prox); S.actual = S.visitas.length - 1; S.viendo = S.actual;
   await pase(e);
   irHora(e.t); pintarMeds(e.show); pintarBandeja(S.actual); pintarEscena(); llegaEscena(e);
+  guardarParcial();
 }
 
 // ---------- Ponte a prueba ----------
@@ -1326,6 +1333,33 @@ function pintarPrueba() { const el = $('pruebaRec'); if (el) el.textContent = SE
 function guardar() { try { localStorage.setItem(KEY, JSON.stringify(SEL)); } catch {} }
 const limpiar = l => l.map(({ viejo, _ok, ...m }) => m);
 
+// ---------- Progreso a mitad de día ----------
+// Se guarda después de cada decisión y cada vez que llega una escena nueva, para retomar donde lo dejaste.
+// La clave empieza con "vivelo-", así que también viaja a tu cuenta si iniciaste sesión.
+const PKEY = `${KEY}-c${n}-parcial`;
+let cerrado = false;
+function guardarParcial() {
+  if (cerrado || (demo && !/-s/.test(extra))) return;
+  try {
+    const mailIds = {}; S.visitas.forEach(i => { if (ESCENAS[i].mailId) mailIds[i] = ESCENAS[i].mailId; });
+    localStorage.setItem(PKEY, JSON.stringify({
+      v: 1, at: Date.now(), med: S.med, rel: S.rel, flags: [...S.flags],
+      cartera: S.cartera.map(({ id, e }) => ({ id, e })), cambiados,
+      visitas: S.visitas, actual: S.actual, hechos: S.hechos.map(h => h || null),
+      wsp: BUZON, mail: MAILS, chats: CHATS, leidos, mailIds, mid, ahora,
+      okW: WSP.flatMap((m, i) => (m._ok ? [i] : [])), okC: CORREOS.flatMap((m, i) => (m._ok ? [i] : [])),
+    }));
+  } catch {}
+}
+const leerParcial = () => {
+  try {
+    const p = JSON.parse(localStorage.getItem(PKEY) || 'null');
+    if (!p || p.v !== 1 || p.fin || !Array.isArray(p.visitas) || !p.visitas.length) return null;
+    if (p.visitas.some(i => !ESCENAS[i]) || !p.hechos.some(Boolean)) return null;
+    return p;
+  } catch { return null; }
+};
+
 // ---------- Cierre del día ----------
 const BRU = { all: {}, e: {} };
 function cargarBru() {
@@ -1363,6 +1397,8 @@ function cierre() {
   SEL.hecho = Math.max(SEL.hecho || 0, n);
   SEL.caps[n] = { med: S.med, rel: S.rel, flags: [...S.flags], cartera: S.cartera.map(({ id, e }) => ({ id, e })), wsp: limpiar(BUZON), mail: limpiar(MAILS).map(m => ({ ...m, leido: true })), chats: CHATS };
   guardar();
+  cerrado = true;
+  try { localStorage.setItem(PKEY, JSON.stringify({ v: 1, fin: true, at: Date.now() })); } catch {}
   const lectura = { confianza: 'Cómo te ven tu jefa y los jefes', calidad: 'Qué tan bien quedó tu trabajo', tiempo: 'Tu agenda y la de los demás', cumplimiento: 'Ley y políticas', personas: 'Cómo viven el proceso los demás', etica: 'Justicia de tus decisiones' };
   const vuelve = [...S.flags].filter(f => FUTURO[f]).map((f, k) => `<article style="--r:${(k % 2 ? 1 : -1) * 1.2}deg"><p>${esc(FUTURO[f][0])}</p>${FUTURO[f][1] ? `<small>${esc(FUTURO[f][1])}</small>` : ''}</article>`).join('');
   const rels = relVisibles.map(id => { const a = S.rel0[id], b = S.rel[id]; return `<li>${avatar(PERSONAS[id], 52)}<div><b>${esc(PERSONAS[id].n.replace('Ing. ', ''))}</b><small>${REL[a + 2]}${a !== b ? ` → <strong>${REL[b + 2]}</strong>` : ', sin cambios'}</small></div></li>`; }).join('');
@@ -1417,15 +1453,41 @@ $('entrar').textContent = CAP.boton || 'Empezar el día';
 if (n > 1 && !prev) { $('iniAviso').hidden = false; $('iniAviso').textContent = `No encontramos tus decisiones del día ${n - 1} en este dispositivo. Empezarás desde un punto neutral.`; }
 else if (prev) { $('iniAviso').hidden = false; $('iniAviso').textContent = `Tus decisiones del día ${n - 1} vienen contigo: medidores, relaciones, chats y correos.`; }
 S.visitas = [ESCENAS.findIndex(cumple)];
-pintarCielo(M0); pintarCartera(); pintarPersonas(); pintarMeds(escenaDe(0).show); pintarBandeja(0); pintarEscena(); pintarBadges();
+// ¿Quedó un día a medias en este navegador (o en tu cuenta)? Lo retomamos donde lo dejaste.
+const PARCIAL = leerParcial();
+if (PARCIAL) {
+  Object.assign(S.med, PARCIAL.med); Object.assign(S.rel, PARCIAL.rel);
+  S.flags = new Set(PARCIAL.flags);
+  PARCIAL.cartera.forEach(({ id, e }) => { const c = S.cartera.find(x => x.id === id); if (c) c.e = e; });
+  cambiados = PARCIAL.cambiados || [];
+  S.visitas = PARCIAL.visitas; S.actual = S.viendo = Math.min(PARCIAL.actual, S.visitas.length - 1);
+  S.hechos = PARCIAL.hechos.map(h => h || undefined);
+  BUZON.splice(0, BUZON.length, ...PARCIAL.wsp); MAILS.splice(0, MAILS.length, ...PARCIAL.mail);
+  Object.assign(CHATS, PARCIAL.chats); Object.assign(leidos, PARCIAL.leidos);
+  WSP.forEach((m, i) => { if (PARCIAL.okW.includes(i)) m._ok = true; });
+  CORREOS.forEach((m, i) => { if (PARCIAL.okC.includes(i)) m._ok = true; });
+  Object.entries(PARCIAL.mailIds || {}).forEach(([i, id]) => { ESCENAS[i].mailId = id; });
+  mid = PARCIAL.mid || 0; ahora = Math.max(M0, PARCIAL.ahora || M0);
+  const dec = S.hechos.filter(Boolean).length;
+  $('iniAviso').hidden = false;
+  $('iniAviso').textContent = `Retomas donde lo dejaste: ${dec} ${dec === 1 ? 'decisión tomada' : 'decisiones tomadas'} en este día. Tus medidores, chats y correos siguen como estaban.`;
+  $('entrar').textContent = 'Retomar el día';
+  $('reiniciar').hidden = false;
+  $('reiniciar').addEventListener('click', () => { try { localStorage.setItem(PKEY, JSON.stringify({ v: 1, fin: true, at: Date.now() })); } catch {} location.reload(); });
+}
+const escenaAct = escenaDe(S.actual);
+pintarCielo(PARCIAL ? ahora : M0); pintarCartera(); pintarPersonas(); pintarMeds(escenaAct.show); pintarBandeja(PARCIAL ? -1 : 0); pintarEscena(); pintarBadges();
 const ini = $('inicio');
-if (!reduced) { let m = M0; const iv = setInterval(() => { m++; if (!$('iniReloj')) return clearInterval(iv); $('iniReloj').textContent = fmt(m); if (m >= mins(escenaDe(0).t)) clearInterval(iv); }, 60); }
-else $('iniReloj').textContent = escenaDe(0).t;
+const horaIni = PARCIAL ? fmt(ahora) : escenaDe(0).t;
+if (!reduced) { let m = M0; const iv = setInterval(() => { m++; if (!$('iniReloj')) return clearInterval(iv); $('iniReloj').textContent = fmt(m); if (m >= mins(horaIni)) clearInterval(iv); }, 60); }
+else $('iniReloj').textContent = horaIni;
 $('entrar').focus();
 $('entrar').addEventListener('click', () => {
   ac(); ini.classList.add('fuera'); setTimeout(() => ini.remove(), reduced ? 0 : 1000);
+  if (PARCIAL) { irHora(fmt(ahora)); kusi('animo', `${nombre ? '¡' + nombre + ', c' : '¡C'}ontinuamos! Sigues justo donde lo dejaste.`); return; }
   irHora(escenaDe(0).t); llegaEscena(escenaDe(0));
   kusi('animo', CAP.kusi || `${nombre ? '¡' + nombre + ', h' : '¡H'}oy empiezas! Te acompaño todo el día.`);
+  guardarParcial();
 });
 
 // Revisión interna: #c1-d5 avanza 5 escenas (-m abre el análisis, -w el WhatsApp, -e el correo, -q el cierre, -qq el reto).
