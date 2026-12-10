@@ -460,6 +460,17 @@ dialog.glo::backdrop{background:rgba(15,42,61,.5)}
 .inicio h1{font:800 clamp(40px,7.2vw,104px)/.95 var(--f-display);letter-spacing:-.045em;margin:16px auto 14px;max-width:14ch;text-wrap:balance}
 .inicio__reloj{font:500 clamp(30px,4.6vw,56px)/1 var(--f-mono);color:var(--azafran);letter-spacing:-.04em}
 .inicio p{font:400 clamp(19px,2.2vw,26px)/1.4 var(--f-voice);margin:18px auto 26px;max-width:36ch}
+.nube{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:18px auto 0;font:500 14px/1.35 var(--f-body)}
+.nube[hidden]{display:none}
+.nube__t{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(238,247,252,.14);backdrop-filter:blur(6px);box-shadow:0 1px 2px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.14)}
+.nube__t i{width:8px;height:8px;border-radius:50%;background:#F2A900;flex:none}
+.nube--ok .nube__t i{background:#5FD38D}
+.nube__b{min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:#EEF7FC;color:#173B2A;font:700 14px/1.2 var(--f-body);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.2),0 8px 20px rgba(0,0,0,.16);transition:transform .2s,box-shadow .2s}
+.nube__b:hover{transform:translateY(-1px)}
+.nube__b:focus-visible{outline:3px solid var(--azafran);outline-offset:3px}
+.cierre .nube{justify-content:flex-start;color:var(--ink-2)}
+.cierre .nube__t{background:var(--card,#fff);box-shadow:0 1px 2px rgba(15,40,25,.1),0 8px 24px rgba(15,40,25,.08)}
+.cierre .nube__b{background:var(--accent,#1E4A2B);color:#fff}
 .inicio__otro{display:block;margin:16px auto 0;min-height:44px;padding:8px 18px;border:1px solid rgba(238,247,252,.45);border-radius:999px;background:rgba(238,247,252,.1);color:#EEF7FC;font:600 15px/1.2 var(--f-body);cursor:pointer;backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
 .inicio__otro:hover{background:rgba(238,247,252,.2);border-color:#EEF7FC}
 .inicio__otro:focus-visible{outline:3px solid var(--azafran);outline-offset:3px}
@@ -588,6 +599,7 @@ try { const t = localStorage.getItem('vivelo-tema'); if (t) document.documentEle
     <p class="aviso" id="iniAviso" hidden></p>
     <button class="btn" id="entrar" type="button">Empezar</button>
     <button class="inicio__otro" id="reiniciar" type="button" hidden>Empezar este día de nuevo</button>
+    <div class="nube" data-nube hidden></div>
   </div>
 </div>
 
@@ -661,7 +673,9 @@ import { avatar } from './assets/seleccion.js';
 import { TERMINOS, ENTRADA, CATS, DOC_DE } from './assets/glosario.js';
 const enlDoc = e => DOC_DE[e.t] ? `<a class="gdoc" href="documentos.html#${DOC_DE[e.t]}">Ver ejemplo y plantilla <span aria-hidden="true">→</span></a>` : '';
 import { PUESTOS, cargarPuesto, AREA, TAREAS, CLUSTERS } from './assets/puestos.js';
-import('./assets/cuenta.js').then(m => m.iniciar()).catch(() => {});
+const CUENTA = import('./assets/cuenta.js').catch(() => null);
+// Si al iniciar sesión llega desde la nube un día a medias y todavía no empezaste, recargamos para retomarlo.
+CUENTA.then(m => m?.iniciar({ alEntrar: ({ primera }) => { try { if (primera && !PARCIAL && document.getElementById('inicio') && leerParcial()) location.reload(); } catch {} } })).catch(() => {});
 
 const $ = id => document.getElementById(id);
 const reduced = document.documentElement.classList.contains('rm');
@@ -673,6 +687,8 @@ addEventListener('hashchange', () => location.reload());
 
 // ---------- Qué puesto y qué capítulo ----------
 // #c1 (Selección) · #practicante-c1 · sufijos de revisión: -d5 -m -w -q
+// Tras iniciar sesión con Google volvemos a este mismo día (el proveedor descarta el #).
+try { const v = localStorage.getItem('vl-volver'); if (v) { localStorage.removeItem('vl-volver'); if (!location.hash && v.includes('capitulo.html#')) history.replaceState(null, '', location.pathname + location.search + v.slice(v.indexOf('#'))); } } catch {}
 const hash = location.hash.replace('#', '');
 const mh = hash.match(/^(?:(.+?)-)?c(\d+)(.*)$/) || [];
 const pid = mh[1] && PUESTOS[mh[1]] ? mh[1] : 'analista-seleccion';
@@ -1351,6 +1367,23 @@ function guardarParcial() {
     }));
   } catch {}
 }
+// Aviso de dónde vive tu progreso: en tu cuenta, o solo en este navegador (con invitación a guardarlo).
+async function pintarNube() {
+  const cajas = [...document.querySelectorAll('[data-nube]')]; if (!cajas.length) return;
+  const m = await CUENTA; if (!m || !m.DISPONIBLE) return;
+  let sesion = null; try { sesion = await m.sesionActual(); } catch {}
+  cajas.forEach(c => {
+    c.hidden = false; c.classList.toggle('nube--ok', !!sesion);
+    c.innerHTML = sesion
+      ? '<span class="nube__t"><i aria-hidden="true"></i>Progreso guardado en tu cuenta</span>'
+      : '<span class="nube__t"><i aria-hidden="true"></i>Solo en este dispositivo</span><button class="nube__b" type="button">Guardar también con Google</button>';
+    c.querySelector('.nube__b')?.addEventListener('click', async ev => {
+      const b = ev.currentTarget; b.disabled = true; b.textContent = 'Abriendo Google…';
+      try { guardarParcial(); localStorage.setItem('vl-volver', location.href); await m.entrarGoogle(); }
+      catch { b.disabled = false; b.textContent = 'No se pudo conectar. Reintentar'; }
+    });
+  });
+}
 const leerParcial = () => {
   try {
     const p = JSON.parse(localStorage.getItem(PKEY) || 'null');
@@ -1410,6 +1443,7 @@ function cierre() {
     <h1 id="cierreT">Fin del día <em>«${esc(CAP.titulo)}»</em></h1>
     <p class="cierre__lead">${nombre ? esc(nombre) + ': ' : ''}${esc(CAP.lead || '')}</p></div>
     <figure class="recorte" style="margin:0"><img src="${S.med.etica >= 50 && S.med.personas >= 50 ? azar(CELEBRA) : 'assets/esc/escalera.webp'}" alt=""></figure></div>
+    <div class="nube" data-nube hidden></div>
     ${QUIZ.length ? `<div class="prueba"><img src="assets/esc/logro.webp" alt=""><div><h2>Ponte a prueba</h2><p>${QUIZ.length} preguntas rápidas sobre lo que viviste hoy. ${SEG} segundos cada una: mientras más rápido, más puntos.</p><span class="record" id="pruebaRec"></span></div><button class="btn" type="button" id="abrirReto">Empezar el reto</button></div>` : ''}
     <h2>Cómo terminó tu día</h2>
     <div class="seis">${Object.keys(S.med).map(k => `<div class="med"><b>${MED[k][0]}<span>${S.med[k]}</span></b><i style="--s:${S.med[k] / 100};--c:${MED[k][1]}"></i><small>${lectura[k]}</small></div>`).join('')}</div>
@@ -1432,6 +1466,7 @@ function cierre() {
   kusi(S.med.etica >= 50 && S.med.personas >= 50 ? 'celebra' : 'animo', `${CAP.titulo}: listo. ¿Te animas a ponerte a prueba?`);
   $('abrirReto')?.addEventListener('click', reto);
   conectarBru();
+  pintarNube();
   $('guardar').addEventListener('click', () => { try { localStorage.setItem(kRef, $('refl').value); } catch {} $('reflOk').textContent = 'Guardado en este dispositivo.'; });
   $('refl').addEventListener('input', () => ($('reflOk').textContent = ''));
   $('repetir')?.addEventListener('click', () => location.reload());
@@ -1476,6 +1511,7 @@ if (PARCIAL) {
   $('reiniciar').addEventListener('click', () => { try { localStorage.setItem(PKEY, JSON.stringify({ v: 1, fin: true, at: Date.now() })); } catch {} location.reload(); });
 }
 const escenaAct = escenaDe(S.actual);
+pintarNube();
 pintarCielo(PARCIAL ? ahora : M0); pintarCartera(); pintarPersonas(); pintarMeds(escenaAct.show); pintarBandeja(PARCIAL ? -1 : 0); pintarEscena(); pintarBadges();
 const ini = $('inicio');
 const horaIni = PARCIAL ? fmt(ahora) : escenaDe(0).t;
