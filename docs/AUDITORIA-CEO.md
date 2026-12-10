@@ -15,7 +15,7 @@
 | Diseño y experiencia | **8 / 10** | Sistema visual coherente, modo oscuro, voz, bento, animación con sentido. Resta: la portada es larga y la intro aparece en cada visita. |
 | Rendimiento y accesibilidad | **7 / 10** | Mejoró con esta ronda (menos trabajo en cada fotograma, video diferido). Falta medir en un teléfono real de gama media; en este entorno no hay GPU. |
 | Conversión y precios | **6 / 10** | Escalera de precio buena (S/ 0 → S/ 20 → S/ 49) pero sin prueba social, sin garantía visible junto al botón y sin captura de correo para quien aún no compra. |
-| Preparación como negocio | **4 / 10** | Sin analítica, sin cuentas ni progreso sincronizado entre dispositivos, sin certificado, sin canal B2B más allá de un WhatsApp. |
+| Preparación como negocio | **4 / 10** | Sin analítica, sin certificado, sin verificar que la sincronización de cuentas funcione de punta a punta y sin que el usuario la vea, sin canal B2B más allá de un WhatsApp. |
 | **Global** | **7,0 / 10** | Producto 8,5; negocio 4,5. La brecha está en lo que no es contenido. |
 
 ## 3. Lo que ya es una ventaja (no lo toques)
@@ -38,8 +38,10 @@ Quien termina dos semanas de un puesto se lleva… nada. Dale **un certificado d
 ### C. Medición (impacto alto · esfuerzo bajo)
 Hoy no sabes cuántas personas entran, cuántas abren el día 1, cuántas llegan al día 3 ni cuántas compran. Instala analítica sin cookies (Plausible, Umami o GoatCounter) y mide cuatro cosas: visita → día 1 abierto → día 3 abierto → compra. Con eso decides con datos qué puesto promocionar y dónde se caen.
 
-### D. Cuenta y progreso entre dispositivos (impacto alto · esfuerzo alto)
-Todo vive en el navegador. Si el usuario cambia de celular, pierde el progreso y el acceso pagado. Eso es un riesgo de soporte y de reembolsos. Un inicio de sesión con correo (enlace mágico) más una base mínima resuelve acceso, progreso y certificados a la vez. Es el cambio de arquitectura más grande de la lista; hazlo cuando A–C ya estén funcionando.
+### D. Hacer visible y confiable la cuenta (impacto alto · esfuerzo medio)
+*Corrección:* una versión anterior de este documento decía que todo vivía solo en el navegador. No es así: `assets/cuenta.js` ya ofrece inicio de sesión (Google o código por correo) y sube a la nube todas las claves `vivelo-*` (progreso por día, glosario, brújula, nombre), salvo tema, sonido y sesión. Fuera de una cuenta, el progreso sigue siendo **por navegador y por dispositivo**; eso explica el caso típico «jugué el día 1 y al volver empieza de cero» cuando se entra desde otro navegador, en modo incógnito o tras borrar datos.
+
+Lo que falta no es construir la cuenta sino: (1) **verificar de punta a punta** que sube y baja bien (no se pudo comprobar desde el entorno de desarrollo, que no tiene acceso a la red del proveedor); (2) **hacerla visible**: invitar a guardar el progreso con Google al terminar el primer día, y mostrar «Progreso guardado en tu cuenta» o «Solo en este dispositivo»; (3) definir qué pasa con el acceso pagado cuando se cambia de dispositivo. Desde esta versión, además, el día se guarda **después de cada decisión** (clave `vivelo-<puesto>-c<día>-parcial`), así que se retoma a mitad de jornada y viaja a la cuenta como el resto.
 
 ### E. Canal para universidades y empresas (impacto alto · esfuerzo medio)
 La sección «Empresas y universidades» termina en un WhatsApp. Un coordinador de carrera o una jefa de RR.HH. necesita algo que pueda reenviar a su director: una **página propia** (`/universidades`) con el problema («tus egresados llegan sin haber visto una planilla»), un piloto de 4 semanas con precio cerrado, un panel simple por grupo (qué puestos vivieron, qué decisiones tomaron) y un PDF de una página. Es donde está el ticket grande: un grupo de 40 estudiantes vale más que 40 compras sueltas y llega con un solo contrato.
@@ -72,7 +74,7 @@ Un campo de correo bajo el primer día gratis («Te aviso cuando salga un puesto
 | Semanas 2–4 | Captura de correo + guía descargable, test de 60 s en portada, 4 puestos estrella | Lista propia y primera conversión medible |
 | Mes 2 | Certificado verificable + portafolio de decisiones | Cada usuario te hace publicidad |
 | Mes 2–3 | Página `/universidades` + piloto con 1–2 instituciones | Primer contrato B2B |
-| Mes 3+ | Cuentas con enlace mágico, progreso entre dispositivos, versión `/en/` estática si hay demanda | Retención y reembolsos bajos |
+| Mes 3+ | Verificar y mostrar la sincronización de cuentas (ya existe), invitar a iniciar sesión tras el día 1, versión `/en/` estática si hay demanda | Retención y reembolsos bajos |
 
 ## 7. Riesgos que vigilaría
 
