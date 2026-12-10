@@ -764,13 +764,52 @@ main{max-width:1240px;margin:0 auto;padding:0 var(--gut) 96px}
 @media (max-width:760px){.piso,.podio{grid-template-columns:1fr}.kusi{justify-self:start}.tablero ol{grid-template-columns:1fr}.marcas{grid-template-columns:1fr}.fichas{grid-template-columns:1fr}.dims li,.caso__dos,.antes,.par{grid-template-columns:1fr}.podio img{width:150px;height:150px}.ascensor{position:static}.top{position:static}.logo{white-space:nowrap}.top .chip{min-height:36px;padding:0 12px;font-size:13px}}
 @media (max-width:480px){.mapa{grid-template-columns:1fr}.tablero a{grid-template-columns:36px 64px minmax(0,1fr)}.tablero img{width:64px;height:48px}.ficha{min-height:76px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Academia · capa visual: frases resaltadas, la idea en cifras, anillos y barras */
+.texto mark{color:inherit}
+.texto mark.hl{background:linear-gradient(transparent 56%,color-mix(in srgb,var(--azafran) 62%,transparent) 56%);font-weight:600;padding:0 .08em;border-radius:2px}
+.texto mark.hl--ley{background:color-mix(in srgb,var(--celeste) 30%,transparent);font:500 .86em var(--f-mono);padding:.12em .42em;border-radius:7px;white-space:nowrap}
+.texto mark.hl--q{background:var(--azafran);color:var(--noche);font-weight:700;padding:.06em .4em;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.texto--rico p:first-child{font:400 clamp(20px,2vw,24px)/1.5 var(--f-voice)}
+.texto--rico p:not(:first-child){padding:12px 16px;border-left:4px solid var(--c,var(--azafran));border-radius:0 14px 14px 0;background:color-mix(in srgb,var(--c,var(--azafran)) 11%,var(--surface));font-size:.95em}
+.acv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.acv__idea{position:relative;margin:0;display:grid;align-content:end;gap:12px;min-height:280px;padding:clamp(22px,3vw,40px);border-radius:28px;color:#EEF7FC;background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--c) 38%,transparent),transparent 60%),var(--noche);overflow:hidden;box-shadow:0 30px 60px -36px rgba(15,42,61,.6)}
+.acv__idea::before{content:"“";position:absolute;top:-34px;left:18px;font:800 190px/1 var(--f-display);color:var(--c);opacity:.55}
+.acv__idea span{position:relative;font:600 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#BFE0F0}
+.acv__idea p{position:relative;margin:0;font:400 clamp(22px,2.5vw,32px)/1.25 var(--f-voice);text-wrap:balance}
+.acv__cifras{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-auto-rows:1fr}
+.acv__c{display:grid;gap:2px;align-content:center;padding:14px 20px;border-radius:22px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);box-shadow:0 14px 30px -24px rgba(15,42,61,.5);opacity:0;transform:translateX(24px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i) * .12s)}
+.acv.lleno .acv__c{opacity:1;transform:none}
+.acv__c b{font:800 clamp(28px,3.2vw,42px)/1 var(--f-display);letter-spacing:-.03em;overflow-wrap:anywhere}
+.acv__c span{font-size:14.5px;line-height:1.35;color:var(--ink-2)}
+.acv__c--anillo{grid-template-columns:68px minmax(0,1fr);column-gap:16px}
+.acv__anillo{grid-row:span 2;align-self:center;width:68px;height:68px;transform:rotate(-90deg)}
+.acv__f{fill:none;stroke:color-mix(in srgb,var(--ink) 12%,transparent);stroke-width:4}
+.acv__v{fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.4s var(--ease) .3s}
+.acv.lleno .acv__v{stroke-dashoffset:calc(100 - var(--p))}
+.acv__kusi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:14px;padding:14px 22px 14px 14px;border-radius:24px;background:color-mix(in srgb,var(--azafran) 20%,var(--surface));border:1px solid color-mix(in srgb,var(--azafran) 45%,transparent)}
+.acv__kusi img{width:84px;height:84px;object-fit:contain}
+.acv__kusi small{font:600 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.acv__kusi p{margin:2px 0 0;font:500 clamp(17px,1.7vw,20px)/1.4 var(--f-body)}
+.acg{list-style:none;margin:16px 0 0;padding:20px clamp(16px,2.4vw,30px);display:grid;gap:18px;border-radius:24px;background:var(--surface);border:1px solid var(--line)}
+.acg li{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr) auto;gap:4px 16px;align-items:center}
+.acg__l{font-weight:700;font-size:15.5px;line-height:1.25}
+.acg__b{height:26px;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}
+.acg__b i{display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 45%,var(--celeste)));transform-origin:0 50%;transform:scaleX(0);transition:transform 1.2s var(--ease) calc(var(--i) * .14s + .2s)}
+.acg.lleno .acg__b i{transform:scaleX(1)}
+.acg__v{font:800 22px var(--f-display);white-space:nowrap}
+.acg__v small{font:500 12px var(--f-body);color:var(--ink-2)}
+.acg__n{grid-column:2/-1;font-size:13.5px;color:var(--ink-2)}
+@media (max-width:860px){.acv{grid-template-columns:1fr}.acv__idea{min-height:220px}}
+@media (max-width:620px){.acg li{grid-template-columns:minmax(0,1fr) auto}.acg__b{grid-column:1/-1;grid-row:2}.acg__n{grid-column:1/-1;grid-row:3}.acv__kusi{grid-template-columns:1fr}.acv__kusi img{display:none}}
+@media (prefers-reduced-motion:reduce){.acv__c,.acv__v,.acg__b i{transition:none;opacity:1;transform:none}}
 </style>
 <script>try { const t = localStorage.getItem('vivelo-tema'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+<script src="assets/i18n.js"></script>
 </head>
 <body>
 <header class="top">
   <a class="logo" href="index.html" aria-label="VÍVELO RH, ir a la portada"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M9 43v-9a15 15 0 0 1 30 0v9"/><path d="M15.5 43v-8.5a8.5 8.5 0 0 1 17 0V43"/><path d="M22 43v-8a2 2 0 0 1 4 0v8"/></g><circle cx="24" cy="12" r="5.5" fill="#F2A900"/></svg>VÍVELO RH</a>
-  <nav><a class="chip" href="index.html#temporadas">Puestos</a><a class="chip" href="brujula.html">Mi brújula</a><button class="chip" id="tema" type="button">Modo oscuro</button></nav>
+  <nav><a class="chip" href="index.html#temporadas">Puestos</a><a class="chip" href="documentos.html">Documentos</a><a class="chip" href="quien-soy.html">Quién soy</a><a class="chip" href="brujula.html">Mi brújula</a><button class="chip" id="tema" type="button">Modo oscuro</button></nav>
 </header>
 <nav class="ascensor" aria-label="Pisos del Laboratorio"><ol id="ascensor"></ol></nav>
 <main><div class="vista" id="vista" tabindex="-1"></div></main>

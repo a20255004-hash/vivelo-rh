@@ -29,6 +29,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
 a{color:inherit}:focus-visible{outline:2px solid var(--azafran);outline-offset:3px}
+.top nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px var(--gut);border-bottom:1px solid var(--line)}
 .logo{font:800 18px/1 var(--f-display);text-decoration:none}
 .chip{font:500 13px/1 var(--f-body);border:1px solid currentColor;border-radius:999px;padding:10px 14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
@@ -57,11 +58,12 @@ h1 em{font:400 1em/1 var(--f-voice);color:var(--accent)}
 footer{padding:32px var(--gut);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--ink-2)}
 @media (max-width:860px){.planes{grid-template-columns:1fr}}
 </style>
+<script src="assets/i18n.js"></script>
 </head>
 <body>
 <header class="top">
   <a class="logo" href="index.html">VÍVELO RH</a>
-  <a class="chip" href="index.html#temporadas">Ver los puestos</a>
+  <nav><a class="chip" href="index.html#temporadas">Puestos</a><a class="chip" href="laboratorio.html">Laboratorio</a><a class="chip" href="documentos.html">Documentos</a><a class="chip" href="quien-soy.html">Quién soy</a></nav>
 </header>
 <main>
   <p class="eyebrow">Precios</p>

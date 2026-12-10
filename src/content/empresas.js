@@ -1,6 +1,6 @@
 /* Empresas que inspiran · organizaciones con reconocimientos públicos a su gestión de personas en el Perú.
    Reglas de este archivo:
-   - Solo hechos que aparecen en fuentes públicas consultadas el 22/10/2026; cada reconocimiento y cada práctica lleva su URL.
+   - Solo hechos que aparecen en fuentes públicas consultadas entre el 22/10/2026 y el 09/12/2026; cada reconocimiento y cada práctica lleva su URL.
    - Redacción prudente («según…», «la nota indica…»). Sin cifras inventadas, sin citas textuales, sin testimonios.
    - Si un dato no se pudo contrastar (por ejemplo, el puesto exacto en un ranking que solo cita una fuente), se omite o se señala.
    - «learn» es una síntesis pedagógica de VÍVELO RH, no una afirmación de la empresa.
@@ -28,10 +28,16 @@ export const RECOG = {
 };
 
 export const empresas = {
-  updated: "2026-10-22",
-  consulted: "22 de octubre de 2026",
-  disclaimer: "Información recopilada de fuentes públicas (notas de prensa, medios especializados y páginas institucionales) consultadas el 22 de octubre de 2026. Los rankings y programas cambian cada año: verifica siempre en la fuente original. VÍVELO RH no está afiliado a ninguna de estas organizaciones ni recibió nada a cambio; los nombres y marcas pertenecen a sus titulares. Varias fuentes son comunicados de las propias empresas difundidos por la prensa.",
+  updated: "2026-12-09",
+  consulted: "9 de diciembre de 2026",
+  disclaimer: "Información recopilada de fuentes públicas (notas de prensa, medios especializados y páginas institucionales) consultadas entre el 22 de octubre y el 9 de diciembre de 2026 (rankings 2026 de Merco, ABE y Buenas Prácticas Laborales ya publicados). Los rankings y programas cambian cada año: verifica siempre en la fuente original. VÍVELO RH no está afiliado a ninguna de estas organizaciones ni recibió nada a cambio; los nombres y marcas pertenecen a sus titulares. Varias fuentes son comunicados de las propias empresas difundidos por la prensa.",
   sources: [
+    { t: "Gestión · Premio ABE 2026: ¿quiénes ganaron y cuál es el nuevo rumbo de la comunidad de empleadores? (1 oct. 2026)", u: "https://gestion.pe/economia/empresas/estas-fueron-las-14-empresas-reconocidas-en-los-premios-abe-2026-noticia/" },
+    { t: "Perú Retail · Ranking Merco 2026: las 10 mejores empresas para atraer y retener talento en el Perú", u: "https://www.peru-retail.com/ranking-merco-2026-estas-son-las-10-mejores-empresas-para-atraer-y-retener-talento-en-peru/" },
+    { t: "Merco · Ranking Merco Talento Perú 2026 (listado oficial y sectores)", u: "https://www.merco.info/pe/ranking-merco-talento" },
+    { t: "MTPE (gob.pe) · Ministerio de Trabajo premia a más de 40 empresas por sus buenas prácticas laborales (2 dic. 2026)", u: "https://www.gob.pe/institucion/mtpe/noticias/1484390-ministerio-de-trabajo-premia-a-mas-de-40-empresas-por-sus-buenas-practicas-laborales" },
+    { t: "Great Place to Work Perú · Lista Mujeres 2026", u: "https://www.greatplacetowork.com.pe/mejores-lugares-para-trabajar/los-mejores-lugares-para-trabajar-para-mujeres-en-peru/2026" },
+    { t: "Great Place to Work Perú · Lista Diversidad, Equidad e Inclusión 2026", u: "https://www.greatplacetowork.com.pe/mejores-lugares-para-trabajar/los-mejores-lugares-para-trabajar-diversidad-e-inclusion-peru/2026" },
     { t: "Forbes Perú · Ranking Great Place to Work: los mejores lugares para trabajar en el Perú en 2026", u: "https://forbes.pe/capital-humano/2026-02-20/ranking-great-place-to-work-estos-son-los-mejores-lugares-para-trabajar-en-peru-en-2026/" },
     { t: "Perú Retail · Conoce a las mejores empresas para trabajar en el Perú en 2026 según Great Place to Work", u: "https://www.peru-retail.com/conoce-a-las-mejores-empresas-para-trabajar-en-peru-en-2026-segun-great-place-to-work/" },
     { t: "Forbes Perú · Ranking Great Place to Work 2025", u: "https://forbes.pe/capital-humano/2025-02-25/ranking-great-place-to-work-estos-son-los-mejores-lugares-para-trabajar-en-peru-en-2025" },
@@ -46,7 +52,9 @@ export const empresas = {
       region: "Lima · red de tiendas a nivel nacional", city: "Lima", coords: [-12.046, -77.043],
       recognitions: [
         { k: "gptw", name: "Los mejores lugares para trabajar Perú 2026 · 1.er lugar, más de 1.000 colaboradores", year: 2026, url: "https://www.peru-retail.com/conoce-a-las-mejores-empresas-para-trabajar-en-peru-en-2026-segun-great-place-to-work/" },
-        { k: "gptw", name: "Los mejores lugares para trabajar para mujeres 2026", year: 2026, url: "https://ifs.com.pe/interbank-interseguro-and-inteligo-recognized-in-the-great-place-to-work-for-women-2026-ranking" }
+        { k: "gptw", name: "Los mejores lugares para trabajar para mujeres 2026 · puesto 2", year: 2026, url: "https://www.greatplacetowork.com.pe/mejores-lugares-para-trabajar/los-mejores-lugares-para-trabajar-para-mujeres-en-peru/2026" },
+        { k: "gptw", name: "Lista Diversidad, Equidad e Inclusión 2026 · 1.er lugar", year: 2026, url: "https://www.greatplacetowork.com.pe/mejores-lugares-para-trabajar/los-mejores-lugares-para-trabajar-diversidad-e-inclusion-peru/2026" },
+        { k: "merco", name: "Merco Talento Perú 2026 · puesto 2 (8.839 puntos)", year: 2026, url: "https://www.peru-retail.com/ranking-merco-2026-estas-son-las-10-mejores-empresas-para-atraer-y-retener-talento-en-peru/" }
       ],
       practices: [
         { area: "bienestar", t: "INFamily: una idea amplia de familia", d: "Según Intercorp Financial Services (IFS), el programa INFamily amplía la idea tradicional de familia en la relación con sus colaboradores; IFS lo vincula con un mejor equilibrio entre vida personal y trabajo.", url: "https://ifs.com.pe/ifs-among-the-best-places-to-work-in-peru-in-2026" },
@@ -61,7 +69,8 @@ export const empresas = {
       region: "Lima · agencias en varias regiones", city: "Lima", coords: [-12.046, -77.043],
       recognitions: [
         { k: "gptw", name: "Los mejores lugares para trabajar Perú 2025 · puesto 4, más de 1.000 colaboradores (octavo año consecutivo en el ranking, como Compartamos Financiera)", year: 2025, url: "https://www.revistaeconomia.com/compartamos-financiera-es-reconocida-por-octavo-ano-consecutivo-en-el-ranking-great-place-to-work/" },
-        { k: "gptw", name: "Los mejores lugares para trabajar Perú 2026 · 2.º lugar, más de 1.000 colaboradores", year: 2026, url: "https://www.peru-retail.com/conoce-a-las-mejores-empresas-para-trabajar-en-peru-en-2026-segun-great-place-to-work/" }
+        { k: "gptw", name: "Los mejores lugares para trabajar Perú 2026 · 2.º lugar, más de 1.000 colaboradores", year: 2026, url: "https://www.peru-retail.com/conoce-a-las-mejores-empresas-para-trabajar-en-peru-en-2026-segun-great-place-to-work/" },
+        { k: "gptw", name: "Lista Diversidad, Equidad e Inclusión 2026 · puesto 7", year: 2026, url: "https://www.greatplacetowork.com.pe/mejores-lugares-para-trabajar/los-mejores-lugares-para-trabajar-diversidad-e-inclusion-peru/2026" }
       ],
       practices: [
         { area: "liderazgo", t: "«Serviazgo»: liderazgo desde el servicio", d: "Según un contenido de marca publicado en Forbes Perú (2023), la entonces Compartamos Financiera trabaja un modelo de liderazgo propio, el «Serviazgo», con el que busca que sus colaboradores se conviertan en líderes inspiradores.", url: "https://forbes.pe/brand-voice/2023-03-02/great-place-to-work-compartamos-financiera-buscamos-que-nuestros-colaboradores-y-colaboradoras-se-conviertan-en-lideres-inspiradores/" },
@@ -76,7 +85,8 @@ export const empresas = {
       recognitions: [
         { k: "gptw", name: "Los mejores lugares para trabajar Perú 2025 · 1.er lugar, más de 1.000 colaboradores, y Premio Especial Confianza", year: 2025, url: "https://www.portalfruticola.com/noticias/2025/03/04/viru-premio-gptw/" },
         { k: "abe", name: "Premio ABE 2025 · primer lugar en Programa de Beneficios, Employee Experience y Desarrollo de la comunidad", year: 2025, url: "https://agraria.pe/noticias/viru-s-a-es-reconocida-con-tres-premios-abe-por-sus-buenas-p-40964" },
-        { k: "gptw", name: "Los mejores lugares para trabajar en América Latina 2025 · puesto 21", year: 2025, url: "https://www.corresponsables.com/per/actualidad/viru-s-a-es-reconocida-por-gptw-como-uno-de-los-mejores-lugares-para-trabajar-en-america-latina-2025/" }
+        { k: "gptw", name: "Los mejores lugares para trabajar en América Latina 2025 · puesto 21", year: 2025, url: "https://www.corresponsables.com/per/actualidad/viru-s-a-es-reconocida-por-gptw-como-uno-de-los-mejores-lugares-para-trabajar-en-america-latina-2025/" },
+        { k: "merco", name: "Merco Talento 2026 · puesto 3 del sector agroindustrial", year: 2026, url: "https://www.merco.info/pe/ranking-merco-talento" }
       ],
       practices: [
         { area: "bienestar", t: "Programa de beneficios premiado", d: "Según Agraria.pe, Virú obtuvo el primer lugar del Premio ABE 2025 en la categoría Programa de Beneficios.", url: "https://agraria.pe/noticias/viru-s-a-es-reconocida-con-tres-premios-abe-por-sus-buenas-p-40964" },
@@ -91,7 +101,7 @@ export const empresas = {
       region: "Arequipa · agencias en todo el país", city: "Arequipa", coords: [-16.409, -71.537],
       recognitions: [
         { k: "abe", name: "Premio ABE 2025 · Aprendizaje y Desarrollo de Personas, y Aplicación de Tecnología e IA en RR.HH.", year: 2025, url: "https://www.corresponsables.com/per/actualidad/caja-arequipa-es-doble-ganadora-en-el-premio-abe-2025-por-impulsar-el-crecimiento-y-la-innovacion-en-la-gestion-de-su-talento/" },
-        { k: "merco", name: "Merco Talento 2025 · puesto 31 nacional y top 5 del sector financiero", year: 2025, url: "https://www.corresponsables.com/per/social/caja-arequipa-consolida-su-liderazgo-como-una-de-las-organizaciones-mas-valoradas-para-atraer-y-retener-talento-en-el-peru/" }
+        { k: "merco", name: "Merco Talento 2026 · puesto 36 nacional y puesto 6 entre las entidades del sistema financiero; séptimo año consecutivo en el ranking y única caja municipal del top 100", year: 2026, url: "https://www.cajaarequipa.pe/noticias/caja-arequipa-consolida-su-liderazgo-en-atraccion-y-retencion-de-talento-en-el-sistema-de-cajas-municipales/" }
       ],
       practices: [
         { area: "capacitacion", t: "«Comité Formativo Imparable»: mentoría entre generaciones", d: "Según Corresponsables, responde al cambio generacional de su fuerza comercial: analistas de crédito con experiencia acompañan a analistas nuevos de sus agencias. En una entrevista con EY Perú, la entidad lo presenta como un modelo de aprendizaje acelerado que también busca reducir la rotación.", url: "https://www.ey.com/es_pe/insights/revista-execution/entrevistas/caja-arequipa-formacion-cultura-ia-potenciar-talento" },
@@ -104,7 +114,8 @@ export const empresas = {
       id: "ferreyros", n: "Ferreyros", mono: "F", sector: "Maquinaria y servicios · minería y construcción", sectorIcon: "engranaje", scene: "planta", tone: "admin",
       region: "Lima · sedes y talleres en el país", city: "Lima", coords: [-12.046, -77.043],
       recognitions: [
-        { k: "merco", name: "Merco Talento 2025 · puesto 7; doce años consecutivos entre las diez primeras", year: 2025, url: "https://energiminas.com/2025/06/11/ferreyros-suma-12-anos-consecutivos-entre-las-10-de-mejores-empresas-para-trabajar-en-el-peru/" },
+        { k: "merco", name: "Merco Talento 2026 · puesto 8; trece años consecutivos entre las diez primeras y única empresa industrial del top 10", year: 2026, url: "https://mineriaenergia.com/merco-talento-ferreyros-en-el-top-10-peru-por-13-anos-consecutivos" },
+        { k: "mtpe", name: "Buenas Prácticas Laborales 2026 · 1.er lugar (medianas y grandes empresas) en Erradicación de las peores formas de trabajo infantil y del trabajo forzoso", year: 2026, url: "https://www.gob.pe/institucion/mtpe/noticias/1484390-ministerio-de-trabajo-premia-a-mas-de-40-empresas-por-sus-buenas-practicas-laborales" },
         { k: "abe", name: "Premio ABE, X edición · estrategia de bienestar integral", year: 2024, url: "https://energiminas.com/2024/10/09/ferreyros-reconocida-por-sus-mejores-practicas-en-responsabilidad-social-laboral" },
         { k: "mtpe", name: "Buenas Prácticas Laborales 2022 · 1.er lugar en «Beneficios a los trabajadores»", year: 2022, url: "https://proactivo.com.pe/ministerio-de-trabajo-reconoce-a-ferreyros-y-ferreycorp-por-sus-buenas-practicas-laborales/" }
       ],
@@ -113,7 +124,7 @@ export const empresas = {
         { area: "comunidad", t: "«Bienestar Ferreyros», también para las familias", d: "El programa con el que ganó en el concurso del MTPE busca una mejora integral —social, personal, física, recreativa, financiera y emocional— de sus colaboradores en todo el país e incluso de sus familiares, según ProActivo.", url: "https://proactivo.com.pe/ministerio-de-trabajo-reconoce-a-ferreyros-y-ferreycorp-por-sus-buenas-practicas-laborales/" },
         { area: "diversidad", t: "Igualdad de oportunidades en el grupo", d: "En ese mismo concurso, su matriz Ferreycorp obtuvo el segundo lugar en Promoción de la Igualdad de Oportunidades entre Hombres y Mujeres.", url: "https://proactivo.com.pe/ministerio-de-trabajo-reconoce-a-ferreyros-y-ferreycorp-por-sus-buenas-practicas-laborales/" }
       ],
-      learn: "El bienestar integral deja de ser una lista de actividades cuando tiene un área responsable, dimensiones claras (salud, finanzas, vivienda, educación) y llega a la familia. La constancia también enseña: aparecer doce años seguidos en un ranking de talento habla de una política sostenida, no de una campaña."
+      learn: "El bienestar integral deja de ser una lista de actividades cuando tiene un área responsable, dimensiones claras (salud, finanzas, vivienda, educación) y llega a la familia. La constancia también enseña: aparecer trece años seguidos en un ranking de talento habla de una política sostenida, no de una campaña."
     },
     {
       id: "metso", n: "Metso Perú", mono: "M", sector: "Equipos y servicios para minería", sectorIcon: "pico", scene: "mineria", tone: "estrategia",
@@ -132,6 +143,7 @@ export const empresas = {
       id: "antamina", n: "Antamina", mono: "A", sector: "Minería", sectorIcon: "pico", scene: "mineria", tone: "admin",
       region: "San Marcos, Huari (Áncash) y Lima", city: "Áncash", coords: [-9.54, -77.05],
       recognitions: [
+        { k: "merco", name: "Merco Talento 2026 · puesto 19 (sube desde el 23 de 2025) y 2.º del sector minero", year: 2026, url: "https://www.merco.info/pe/ranking-merco-talento" },
         { k: "merco", name: "Merco Talento 2024 · puesto 4; once años consecutivos entre las cinco primeras", year: 2024, url: "https://energiminas.com/2024/06/14/por-11-anos-consecutivos-antamina-se-ubica-entre-las-cinco-mejores-empresas-del-pais-en-atraer-y-retener-talento" },
         { k: "merco", name: "Merco Talento 2023 · primer lugar del sector minero, dentro del top 5 nacional", year: 2023, url: "https://energiminas.com/2023/06/09/antamina-entre-las-cinco-mejores-empresas-en-atraccion-y-retencion-de-talento-en-el-pais" }
       ],
@@ -145,6 +157,9 @@ export const empresas = {
       id: "plaza-vea", n: "Plaza Vea y Vivanda", mono: "PV", sector: "Retail · supermercados", sectorIcon: "carrito", scene: "retail", tone: "cuidar",
       region: "Lima · tiendas en todo el país", city: "Lima", coords: [-12.046, -77.043],
       recognitions: [
+        { k: "gptw", name: "Los mejores lugares para trabajar Perú 2026 · puesto 4, más de 1.000 colaboradores", year: 2026, url: "https://forbes.pe/capital-humano/2026-02-20/ranking-great-place-to-work-estos-son-los-mejores-lugares-para-trabajar-en-peru-en-2026/" },
+        { k: "gptw", name: "Los mejores lugares para trabajar para mujeres 2026 · 1.er lugar", year: 2026, url: "https://www.greatplacetowork.com.pe/mejores-lugares-para-trabajar/los-mejores-lugares-para-trabajar-para-mujeres-en-peru/2026" },
+        { k: "gptw", name: "Lista Diversidad, Equidad e Inclusión 2026 · puesto 3", year: 2026, url: "https://www.greatplacetowork.com.pe/mejores-lugares-para-trabajar/los-mejores-lugares-para-trabajar-diversidad-e-inclusion-peru/2026" },
         { k: "gptw", name: "Los mejores lugares para trabajar para mujeres en el Perú 2025", year: 2025, url: "https://www.peru-retail.com/estos-son-los-23-mejores-lugares-para-trabajar-para-las-mujeres-en-peru-segun-gptw-2025/" },
         { k: "gptw", name: "Los mejores lugares para trabajar Perú 2025 · entre los primeros puestos de más de 1.000 colaboradores (según Mercado Negro, 3.er lugar)", year: 2025, url: "https://www.mercadonegro.pe/actualidad/great-place-to-work-revela-las-mejores-empresas-para-trabajar-en-peru-en-2025" },
         { k: "abe", name: "Premio ABE 2025 · finalista en Diversidad, Equidad e Inclusión", year: 2025, url: "https://gestion.pe/economia/management-empleo/premio-abe-2025-amcham-reconocera-a-empresas-que-impulsan-el-bienestar-laboral-noticia/" }
@@ -160,9 +175,12 @@ export const empresas = {
       id: "konecta", n: "Konecta Perú", mono: "K", sector: "Servicios de experiencia de cliente (BPO)", sectorIcon: "auricular", scene: "oficina", tone: "estrategia",
       region: "Lima · centros de contacto", city: "Lima", coords: [-12.046, -77.043],
       recognitions: [
+        { k: "gptw", name: "Los mejores lugares para trabajar Perú 2026 · puesto 11, más de 1.000 colaboradores (sexto año en la lista)", year: 2026, url: "https://www.greatplacetowork.com.pe/mejores-lugares-para-trabajar/los-mejores-lugares-para-trabajar-en-per%C3%BA/2026/konecta" },
         { k: "gptw", name: "Ranking de Diversidad, Equidad e Inclusión 2025 de GPTW Perú · 4.º lugar, según Forbes Perú", year: 2025, url: "https://forbes.pe/mentes-sostenibles/2025-08-25/mentes-sostenibles-rossina-castagnola/" }
       ],
       practices: [
+        { area: "experiencia", t: "«Orgullo Konecta»: reconocimiento en seis dimensiones", d: "Según la ficha de Konecta en Great Place to Work (2026), es un programa de reconocimiento que celebra productividad, desempeño, actitud, innovación, permanencia y experiencia del cliente.", url: "https://www.greatplacetowork.com.pe/mejores-lugares-para-trabajar/los-mejores-lugares-para-trabajar-en-per%C3%BA/2026/konecta" },
+        { area: "tecnologia", t: "«InnovaHub»: formación en IA y liderazgo híbrido", d: "La misma ficha lo describe como un programa transversal con tres pilares —sensibilización, capacitación y reconocimiento— para usar la inteligencia artificial y desarrollar un liderazgo híbrido.", url: "https://www.greatplacetowork.com.pe/mejores-lugares-para-trabajar/los-mejores-lugares-para-trabajar-en-per%C3%BA/2026/konecta" },
         { area: "diversidad", t: "«Inkluye»: inclusión de grupos en riesgo de exclusión", d: "Según Forbes Perú (2024), el programa promueve la inclusión laboral de grupos en riesgo de exclusión social, como la comunidad LGBTIQ+ y las personas con discapacidad.", url: "https://forbes.pe/capital-humano/2024-03-04/estrategias-si-acciones-aisladas-no-asi-avanzan-las-empresas-en-peru-en-su-camino-a-ser-mas-diversas-e-inclusivas" },
         { area: "diversidad", t: "Un modelo con varios pilares", d: "La misma nota describe un modelo de diversidad con ocho pilares que incluye empoderamiento de mujeres, comunidad LGBTIQ+, personas con discapacidad, personas migrantes y adultos mayores, entre otros.", url: "https://forbes.pe/capital-humano/2024-03-04/estrategias-si-acciones-aisladas-no-asi-avanzan-las-empresas-en-peru-en-su-camino-a-ser-mas-diversas-e-inclusivas" }
       ],
@@ -212,6 +230,7 @@ export const empresas = {
       id: "sodexo", n: "Sodexo Perú", mono: "SX", sector: "Servicios · alimentación y facilities", sectorIcon: "carrito", scene: "oficina", tone: "cuidar",
       region: "Lima", city: "Lima", coords: [-12.046, -77.043],
       recognitions: [
+        { k: "merco", name: "Merco Talento 2026 · 1.er lugar en el sector «servicios varios»", year: 2026, url: "https://www.merco.info/pe/ranking-merco-talento" },
         { k: "mtpe", name: "Buenas Prácticas Laborales 2025 · 1.er lugar en Preparación para la jubilación", year: 2025, url: "https://elperuano.pe/noticia/284851-premio-a-empresas-con-rostro-humano" }
       ],
       practices: [
@@ -234,6 +253,7 @@ export const empresas = {
       id: "southern", n: "Southern Perú", mono: "SP", sector: "Minería · cobre", sectorIcon: "pico", scene: "mineria", tone: "cuidar",
       region: "Tacna y Moquegua · operaciones en el sur", city: "Moquegua", coords: [-17.194, -70.935],
       recognitions: [
+        { k: "merco", name: "Merco Talento 2026 · puesto 10 del sector minero", year: 2026, url: "https://www.merco.info/pe/ranking-merco-talento" },
         { k: "mtpe", name: "Buenas Prácticas Laborales 2024 · 1.er lugar en Promoción y prevención en salud mental en ámbitos laborales (categoría nueva ese año)", year: 2024, url: "https://andina.pe/ingles/noticia-mtpe-premio-a-empresas-y-mypes-promueven-buenas-practicas-laborales-1008773.aspx" }
       ],
       practices: [
@@ -251,6 +271,47 @@ export const empresas = {
         { area: "bienestar", t: "ABB Plus: un paquete de beneficios", d: "Según El Peruano, incluye flexibilidad laboral, programas de salud, seguros, licencias parentales, apoyo educativo, celebraciones internas y cultura inclusiva.", url: "https://elperuano.pe/noticia/284851-premio-a-empresas-con-rostro-humano" }
       ],
       learn: "Un programa de beneficios funciona mejor con nombre y paquete propio: la gente entiende qué recibe y RR.HH. puede medir cuánto se usa cada beneficio."
+    },
+    {
+      id: "bcp", n: "BCP", mono: "BCP", sector: "Banca", sectorIcon: "banco", scene: "corporativo", tone: "atraer",
+      region: "Lima · red de agencias a nivel nacional", city: "Lima", coords: [-12.046, -77.043],
+      recognitions: [
+        { k: "merco", name: "Merco Talento Perú 2026 · 1.er lugar (10.000 puntos), segundo año consecutivo", year: 2026, url: "https://www.peru-retail.com/ranking-merco-2026-estas-son-las-10-mejores-empresas-para-atraer-y-retener-talento-en-peru/" },
+        { k: "merco", name: "Merco Talento 2026 · mejor área de gestión de talento según gerentes de RR.HH. (consulta nueva de esta edición)", year: 2026, url: "https://www.peru-retail.com/ranking-merco-2026-estas-son-las-10-mejores-empresas-para-atraer-y-retener-talento-en-peru/" },
+        { k: "abe", name: "Premio ABE 2026 · Programa de voluntariado", year: 2026, url: "https://gestion.pe/economia/empresas/estas-fueron-las-14-empresas-reconocidas-en-los-premios-abe-2026-noticia/" }
+      ],
+      practices: [
+        { area: "comunidad", t: "Voluntariado corporativo", d: "Según Gestión, el BCP ganó el Premio ABE 2026 en la categoría Programa de voluntariado. La nota solo informa la categoría; el detalle del programa no se verificó.", url: "https://gestion.pe/economia/empresas/estas-fueron-las-14-empresas-reconocidas-en-los-premios-abe-2026-noticia/" },
+        { area: "liderazgo", t: "Referente de gestión de talento entre sus pares", d: "Perú Retail informa que, en una consulta nueva de Merco a gerentes de RR.HH. sobre cuál es la mejor área de gestión de talento del país, el equipo del BCP quedó primero, seguido de Interbank y BBVA.", url: "https://www.peru-retail.com/ranking-merco-2026-estas-son-las-10-mejores-empresas-para-atraer-y-retener-talento-en-peru/" }
+      ],
+      learn: "Dos señales distintas miden cosas distintas: el público general y los trabajadores votan la marca empleadora, y los propios gerentes de RR.HH. votan cómo se gestiona el talento por dentro. Cuando coinciden, como aquí, la reputación hacia afuera tiene respaldo hacia adentro. Úsalo como método: compara siempre lo que dicen de ti y lo que tú ves de tu equipo."
+    },
+    {
+      id: "pacifico", n: "Pacífico Seguros", mono: "PS", sector: "Seguros", sectorIcon: "banco", scene: "corporativo", tone: "cuidar",
+      region: "Lima · oficinas y canales en el país", city: "Lima", coords: [-12.046, -77.043],
+      recognitions: [
+        { k: "merco", name: "Merco Talento Perú 2026 · puesto 10 (sube siete posiciones) y 1.er lugar del sector seguros", year: 2026, url: "https://www.peru-retail.com/ranking-merco-2026-estas-son-las-10-mejores-empresas-para-atraer-y-retener-talento-en-peru/" },
+        { k: "abe", name: "Premio ABE 2026 · Bienestar financiero", year: 2026, url: "https://gestion.pe/economia/empresas/estas-fueron-las-14-empresas-reconocidas-en-los-premios-abe-2026-noticia/" },
+        { k: "mtpe", name: "Buenas Prácticas Laborales 2026 · 1.er lugar en Formación continua y dual y reconversión laboral", year: 2026, url: "https://www.gob.pe/institucion/mtpe/noticias/1484390-ministerio-de-trabajo-premia-a-mas-de-40-empresas-por-sus-buenas-practicas-laborales" }
+      ],
+      practices: [
+        { area: "bienestar", t: "Bienestar financiero de los colaboradores", d: "Según Gestión, ganó el Premio ABE 2026 en la categoría Bienestar financiero. La nota solo informa la categoría.", url: "https://gestion.pe/economia/empresas/estas-fueron-las-14-empresas-reconocidas-en-los-premios-abe-2026-noticia/" },
+        { area: "capacitacion", t: "Formación continua y reconversión laboral", d: "El MTPE informa que ocupó el primer lugar en esa categoría, nueva en 2026 por el avance de la tecnología y la inteligencia artificial en el empleo.", url: "https://www.gob.pe/institucion/mtpe/noticias/1484390-ministerio-de-trabajo-premia-a-mas-de-40-empresas-por-sus-buenas-practicas-laborales" }
+      ],
+      learn: "La reconversión laboral (preparar a alguien para un puesto distinto al actual) es una respuesta a la automatización: en lugar de despedir cuando el puesto cambia, se forma a la persona para el siguiente. Además, el bienestar financiero —educación y apoyo en dinero— es un beneficio que casi no cuesta y se nota mucho."
+    },
+    {
+      id: "pluz", n: "Pluz Energía Perú", mono: "PZ", sector: "Servicios públicos · distribución eléctrica", sectorIcon: "engranaje", scene: "planta", tone: "cuidar",
+      region: "Lima", city: "Lima", coords: [-12.046, -77.043],
+      recognitions: [
+        { k: "mtpe", name: "Buenas Prácticas Laborales 2026 · 1.er lugar en Equilibrio entre el trabajo y la vida familiar", year: 2026, url: "https://www.gob.pe/institucion/mtpe/noticias/1484390-ministerio-de-trabajo-premia-a-mas-de-40-empresas-por-sus-buenas-practicas-laborales" },
+        { k: "merco", name: "Merco Talento 2026 · 1.er lugar del sector servicios públicos (antes Enel Distribución)", year: 2026, url: "https://www.merco.info/pe/ranking-merco-talento" }
+      ],
+      practices: [
+        { area: "bienestar", t: "Equilibrio trabajo – familia", d: "El MTPE informa que ocupó el primer lugar en esa categoría en 2026 (el segundo fue Ian Taylor Perú). La nota no detalla la práctica premiada.", url: "https://www.gob.pe/institucion/mtpe/noticias/1484390-ministerio-de-trabajo-premia-a-mas-de-40-empresas-por-sus-buenas-practicas-laborales" },
+        { area: "bienestar", t: "«Pluz te Cuida»", d: "El MTPE la presentó como una buena práctica ganadora de la edición anterior del concurso, y la empresa la compartió en el seminario de lanzamiento de la edición 2026. La nota no detalla su contenido.", url: "https://www.gob.pe/institucion/mtpe/noticias/1344140-mtpe-lanza-convocatoria-a-16-concurso-buenas-practicas-laborales-2026" }
+      ],
+      learn: "Las empresas de servicios que atienden a toda hora suelen tener turnos y guardias, y ahí el equilibrio entre trabajo y familia pesa más. Aprende a mirar dos cosas en un premio: la categoría que ganó (qué problema resolvió) y qué detalle público existe de la práctica; cuando la nota no lo da, toca preguntar antes de copiarla."
     }
   ]
 };

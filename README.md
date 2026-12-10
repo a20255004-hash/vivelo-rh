@@ -25,6 +25,17 @@ Requisitos:
 - Para la prueba de humo y el video: Playwright y Chromium. Si Chromium está en otra ruta, defina la variable `CHROME=/ruta/a/chrome`.
 - Para el video, además, `ffmpeg`.
 
+## Idioma (español / English)
+
+El sitio está escrito en español; el inglés se aplica en el navegador con `assets/i18n.js`.
+
+- Elección: `?lang=en|es` → `localStorage('vivelo-lang')` → español. El selector ES | EN está en la cabecera y en la pantalla de bienvenida de la portada.
+- Diccionarios: `assets/i18n/en-*.js` (`VL.add({ 'texto en español': 'English text' })`). Los números se escriben como `‹0›`, `‹1›`… y se conservan. `VL.rule(regex, fn)` cubre cadenas compuestas (p. ej. «X, nivel Entrada»).
+- Lo que no está en un diccionario se muestra en español: nada se rompe.
+- Para ver qué falta en una página: abrirla con `?lang=en&vl-dump` y mirar la consola (`VL_FALTAN`), o `VL.faltan()`.
+- Código que genera texto en JavaScript: usar `window.VL?.t('español', 'English')` o `VL.tr(texto)`.
+- No traducido todavía: los ~290 capítulos de historia, los guiones de cada puesto y el detalle de quiz/retos. Se avisa con una franja en esas páginas.
+
 ## Despliegue
 
 Es un sitio 100 % estático. Opciones:

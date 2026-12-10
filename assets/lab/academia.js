@@ -3,6 +3,7 @@
 import { concepts } from '../../src/content/concepts.js';
 import { areas, clusters } from '../../src/content/areas.js';
 import { VIZ } from './viz.js';
+import { VIS } from '../../src/content/concepts-visual.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const strip = h => String(h ?? '').replace(/<[^>]+>/g, '');
@@ -12,7 +13,23 @@ const IMG = { atraer: 'reunion', admin: 'boleta', desarrollar: 'academia', cuida
 const PAL = ['#F2A900', '#7CC6EA', '#8FD3A4', '#F29C85', '#B9AEF0', '#FBE3A6'];
 const clusterDe = c => areas.find(a => a.id === c.areas[0])?.c || 'atraer';
 const FOTO = { feriados: 'esc/reloj', modales: 'foto/acuerdo', igualdad: 'foto2/mesa-mujeres', onboarding: 'foto2/caminan', perfil: 'foto/cv-mano', entrevista: 'foto/entrevista', planilla: '3d/scenes/boleta', beneficios: 'esc/planilla', rotacion: 'esc/pendulo', ausentismo: 'esc/alarma', clima: 'foto2/aplausos-verde', desempeno: 'esc/meta', dnc: 'foto/capacitacion', despido: 'foto2/tension', hostigamiento: '3d/scenes/balanza', regimenes: '3d/scenes/municipalidad', concurso: 'esc/escalera', pad: 'foto/mesa-papeles', hrbp: 'foto/reunion-jefa', analytics: 'esc/cerebro', sst: 'foto/supervisa', compensacion: 'esc/carrera', teletrabajo: 'foto2/tablet-equipo', categorias: 'foto/plano-equipo', liquidacion: 'foto/mesa-papeles', sobretiempo: 'esc/alarma', prueba: 'foto/cv-mano' };
-const img = c => FOTO[c.id] ? `assets/${FOTO[c.id]}.webp` : `assets/3d/scenes/${IMG[clusterDe(c)]}-sq.webp`;
+const img = c => FOTO[c.id] ? `assets/${FOTO[c.id]}.webp` : VIS[c.id] ? `assets/${VIS[c.id].foto[0]}` : `assets/3d/scenes/${IMG[clusterDe(c)]}-sq.webp`;
+
+// Resalta, solo en el texto (nunca dentro de las etiquetas), lo que conviene recordar:
+// frases entre «comillas», normas (Ley, D.Leg., D.S., arts.) y cifras (porcentajes, soles, plazos).
+const HL = /(«[^»]{3,90}»)|((?:D\.Leg\.|D\.S\.|R\.M\.|Ley)\s?\d+(?:\.\d+)?(?:-\d+)*(?:-[A-Z]{2,4})?|\barts?\.\s?\d+(?:\s?(?:,|y|a)\s?\d+)*)|(S\/\s?\d(?:[\d.,]*\d)?|\b\d+(?:[.,]\d+)?\s?%|\b\d+(?:[.,]\d+)?\s(?:días|día|horas|hora|meses|mes|años|año|minutos|semanas|trabajadores|remuneraciones|capacitaciones)(?:\s(?:hábiles|naturales|calendario|consecutivos|continuas))?|\b(?:tres|seis|doce|cuatro|cinco|diez|quince|treinta|veinte)\s(?:días|meses|años|horas|capacitaciones|remuneraciones)\b)/gi;
+export const resalta = h => String(h ?? '').split(/(<[^>]*>)/).map((t, i) => i % 2 ? t : t.replace(HL, (m, q, ley) => q ? `<mark class="hl hl--q">${m}</mark>` : ley ? `<mark class="hl hl--ley">${m}</mark>` : `<mark class="hl">${m}</mark>`)).join('');
+
+// La idea para llevarse, tres cifras (con anillo si son porcentajes) y un consejo de Kusi.
+function cifras(v) {
+  return `<div class="acv"><blockquote class="acv__idea"><span>La idea para llevarte</span><p>${esc(v.idea)}</p></blockquote>
+    <ul class="acv__cifras" aria-label="Cifras clave">${v.cifras.map(([n, t, pct], i) => `<li class="acv__c ${pct != null ? 'acv__c--anillo' : ''}" style="--i:${i}">${pct != null ? `<svg class="acv__anillo" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="acv__f"/><circle cx="18" cy="18" r="15.9" class="acv__v" style="--p:${Math.min(100, pct)}"/></svg>` : ''}<b>${esc(n)}</b><span>${esc(t)}</span></li>`).join('')}</ul></div>
+    <aside class="acv__kusi"><img src="assets/kusi-feliz.webp" alt="" width="96" height="96" loading="lazy"><div><small>Kusi te aconseja</small><p>${esc(v.kusi)}</p></div></aside>`;
+}
+function grafico(b) {
+  const mx = Math.max(...b.f.map(r => r[1]));
+  return `<h2>${esc(b.t)}</h2><ul class="acg">${b.f.map(([l, n, nota], i) => `<li style="--w:${(n / mx * 100).toFixed(1)}%;--i:${i}"><span class="acg__l">${esc(l)}</span><span class="acg__b"><i></i></span><b class="acg__v">${n}<small> ${esc(b.u)}</small></b><span class="acg__n">${esc(nota)}</span></li>`).join('')}</ul>`;
+}
 let filtro = 'todo';
 
 export function listaAcademia(vistos) {
@@ -32,7 +49,7 @@ export function montarLista(M, reduce) {
   pista.tabIndex = 0;
   pista.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pista.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * paso(), behavior: reduce ? 'auto' : 'smooth' }); } });
   const marca = () => { const v = visibles(), i = Math.round(pista.scrollLeft / paso()); puntos.forEach((p, k) => { p.hidden = k >= v.length; p.classList.toggle('on', k === i); }); };
-  pista.addEventListener('scroll', () => requestAnimationFrame(marca), { passive: true });
+  let pM = false; pista.addEventListener('scroll', () => { if (pM) return; pM = true; requestAnimationFrame(() => { pM = false; marca(); }); }, { passive: true });
   // Arrastrar con el mouse
   let x0 = null, s0 = 0, movio = false;
   pista.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; x0 = e.clientX; s0 = pista.scrollLeft; movio = false; pista.classList.add('arrastra'); });
@@ -56,14 +73,17 @@ function diagrama(v) {
 
 export function vistaConcepto(c) {
   const i = concepts.indexOf(c), sig = concepts[(i + 1) % concepts.length], cl = clusterDe(c), v = VIZ[c.viz];
-  const partes = [['idea', 'La idea'], ['explica', 'La explicación'], v && ['diag', 'El diagrama'], c.check && ['prueba', 'Ponte a prueba'], c.bad && c.good && ['asi', '¿Así o así?'], c.caso?.length && ['caso', 'Situación típica'], c.errors?.length && ['errores', 'Errores comunes'], c.measure?.length && ['mide', 'Cómo se mide'], c.norma?.length && ['normas', 'Normas']].filter(Boolean);
+  const vis = VIS[c.id];
+  const partes = [['idea', 'La idea'], ['explica', 'La explicación'], vis && ['cifras', 'En cifras'], v && ['diag', 'El diagrama'], vis?.barras && ['grafico', 'En un gráfico'], c.check && ['prueba', 'Ponte a prueba'], c.bad && c.good && ['asi', '¿Así o así?'], c.caso?.length && ['caso', 'Situación típica'], c.errors?.length && ['errores', 'Errores comunes'], c.measure?.length && ['mide', 'Cómo se mide'], c.norma?.length && ['normas', 'Normas']].filter(Boolean);
   return `<a class="volver" href="#academia">← Todos los conceptos</a>
   <div class="recorrido" style="--c:${COL[cl]}">
     <nav class="recorrido__ind" aria-label="Partes del concepto"><ol>${partes.map(([id, n], k) => `<li><a href="#academia/${c.id}" data-ir="${id}" class="${k === 0 ? 'on' : ''}"><span>${k + 1}</span>${n}</a></li>`).join('')}</ol><div class="diapo__ctrl"><button type="button" class="tira__flecha" data-d="-1" aria-label="Parte anterior">‹</button><button type="button" class="tira__flecha" data-d="1" aria-label="Parte siguiente">›</button><a class="btn btn--sec" href="#academia/${sig.id}">Siguiente concepto</a></div></nav>
     <div class="recorrido__cont">
       <section id="p-idea" class="rc rc--idea"><img src="${img(c)}" alt="" width="800" height="800"><div><h1>${esc(c.n)}</h1><p class="rc__frase">${esc(frase(c.simple))}</p></div></section>
-      <section id="p-explica" class="rc"><div class="explica"><div><h2>Explicado simple</h2><div class="texto">${c.simple}</div></div><div><h2>Versión técnica</h2><div class="texto">${c.tech}</div></div></div></section>
+      <section id="p-explica" class="rc"><div class="explica"><div><h2>Explicado simple</h2><div class="texto texto--rico">${resalta(c.simple)}</div></div><div><h2>Versión técnica</h2><div class="texto texto--rico">${resalta(c.tech)}</div></div></div></section>
+      ${vis ? `<section id="p-cifras" class="rc"><h2>La idea, en cifras</h2>${cifras(vis)}</section>` : ''}
       ${v ? `<section id="p-diag" class="rc"><h2>${esc(v.label)}</h2>${v.t === 'boxes' ? '' : '<p class="rc__ayuda">Toca cada parte del diagrama.</p>'}${diagrama(v)}</section>` : ''}
+      ${vis?.barras ? `<section id="p-grafico" class="rc rc--graf">${grafico(vis.barras)}</section>` : ''}
       ${c.check ? `<section id="p-prueba" class="rc"><h2>Ponte a prueba</h2><p class="pregunta pregunta--s">${esc(c.check.q)}</p><div class="fichas" id="chk">${c.check.o.map((o, k) => `<button type="button" class="ficha f${k % 4}" data-k="${k}"><span>${esc(o)}</span></button>`).join('')}</div><div id="chkV" aria-live="polite"></div></section>` : ''}
       ${c.bad && c.good ? `<section id="p-asi" class="rc"><h2>¿Cuál suena a profesional?</h2><div class="asi" id="asi">${(Math.random() < .5 ? [['b', c.bad], ['g', c.good]] : [['g', c.good], ['b', c.bad]]).map(([k, t]) => `<button type="button" class="asi__c" data-a="${k}"><span>${esc(strip(t))}</span></button>`).join('')}</div><p id="asiV" class="rc__ayuda" aria-live="polite"></p></section>` : ''}
       ${c.caso?.length ? `<section id="p-caso" class="rc"><h2>Situación típica</h2><div class="medidores">${c.caso.map(k => `<div class="veredicto"><h3>${esc(k.t)}</h3><p>${esc(strip(k.d))}</p>${k.u ? `<a href="${esc(k.u)}" target="_blank" rel="noopener">Fuente ↗</a>` : ''}</div>`).join('')}</div></section>` : ''}
@@ -95,10 +115,10 @@ export function montarConcepto(c, M, reduce, sonar) {
   document.querySelectorAll('[data-ir]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ir(secs.findIndex(x => x.id === 'p-' + a.dataset.ir)); }));
   document.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => ir(actual() + +b.dataset.d)));
   const marcar = () => { const y = innerHeight * .35; let k = 0; secs.forEach((s, j) => { if (s.getBoundingClientRect().top <= y) k = j; }); k0 = k; document.querySelectorAll('[data-ir]').forEach((a, j) => a.classList.toggle('on', j === k)); };
-  addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true }); marcar();
+  let mM = false; addEventListener('scroll', () => { if (mM) return; mM = true; requestAnimationFrame(() => { mM = false; marcar(); }); }, { passive: true }); marcar();
   // Índice que sigue la lectura
   if (M && !reduce) try {
     document.querySelectorAll('.rc').forEach(s => M.inView(s, () => { M.animate([...s.children], { opacity: [0, 1], y: [24, 0] }, { delay: M.stagger(.06), duration: .5, ease: 'easeOut' }); }, { amount: .2 }));
-    document.querySelectorAll('.medidor').forEach(m => M.inView(m, () => m.classList.add('lleno')));
-  } catch {} else document.querySelectorAll('.medidor').forEach(m => m.classList.add('lleno'));
+    document.querySelectorAll('.medidor,.acv,.acg').forEach(m => M.inView(m, () => m.classList.add('lleno')));
+  } catch {} else document.querySelectorAll('.medidor,.acv,.acg').forEach(m => m.classList.add('lleno'));
 }

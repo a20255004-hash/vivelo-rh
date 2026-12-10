@@ -63,5 +63,12 @@ export const TERMINOS = [
 ];
 
 // Mapa término → entrada, para buscar desde cualquier forma.
+/* Términos de la categoría «Documento» que tienen ejemplo y plantilla en documentos.html */
+export const DOC_DE = {
+  'IPERC': 'iperc', 'Boleta de pago': 'boleta', 'Liquidación': 'liquidacion', 'Gratificación': 'grati',
+  'Perfil del puesto': 'perfil', 'Misión del puesto': 'perfil', 'Legajo': 'legajo', 'PLAME': 'plame',
+  'Pliego de reclamos': 'pliego', 'Guías de remisión': 'guia',
+};
+
 export const ENTRADA = {};
 for (const e of TERMINOS) for (const f of [e.t, ...(e.al || [])]) ENTRADA[f.toLowerCase()] = e;
