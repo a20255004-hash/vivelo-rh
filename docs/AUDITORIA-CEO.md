@@ -58,7 +58,7 @@ Un campo de correo bajo el primer día gratis («Te aviso cuando salga un puesto
 
 ## 5. Qué quitaría, fusionaría o reduciría
 
-1. **Archivos pesados en la raíz del repositorio**: hay tres paquetes `.whl` (≈ 7 MB: Pillow, pngquant, puremagic) que se publican junto al sitio sin necesidad. Bórralos del repositorio.
+1. **Archivos pesados en la raíz del repositorio**: había tres paquetes `.whl` (≈ 7 MB: Pillow, pngquant, puremagic) que se publicaban junto al sitio sin necesidad. Ya se eliminaron.
 2. **`legacy/index-original.html` y `temporada-seleccion.html`**: si ya no se enlazan, retíralos del sitio para no diluir el SEO ni confundir.
 3. **Cantidad de puestos en la portada**: 30 jugables + 40 en catálogo abruma. Promociona **3–4 puestos estrella** (por ejemplo Practicante, Analista de Selección, Analista de Planillas y SST) y deja el resto como «explorar».
 4. **Cuatro vías de entrada a lo mismo** (Academia, Retos, Quiz, Glosario). Es valioso, pero un nuevo usuario no sabe por dónde empezar. Un recorrido sugerido («Día 1 → un concepto → un reto») reduce el abandono.
