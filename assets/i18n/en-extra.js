@@ -136,6 +136,7 @@ VL.rule(/^(.+), nivel (Entrada|Intermedio|Senior)$/, (m, tr) => `${tr(m[1])}, ${
 VL.add({ 'Mapa de los ‹0› puestos agrupados en cinco áreas': 'Map of the ‹0› roles grouped into five areas' });
 VL.add({
 "Retomar el día": "Resume the day",
+"De tus visitas: contamos páginas vistas y pasos como abrir o cerrar un día, con GoatCounter. No usa cookies, no guarda tu IP ni crea un perfil tuyo.": "From your visits: we count page views and steps such as opening or closing a day, using GoatCounter. It uses no cookies, does not store your IP and does not build a profile of you.",
 "Empezar este día de nuevo": "Start this day over",
 "Progreso guardado en tu cuenta": "Progress saved to your account",
 "Solo en este dispositivo": "Only on this device",

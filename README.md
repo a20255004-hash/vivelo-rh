@@ -120,3 +120,15 @@ Las fuentes completas y la lista de correcciones están en la sección **Fuentes
 - El progreso no se sincroniza entre dispositivos (use el respaldo JSON).
 - La narración depende de la Web Speech API del navegador. Si no está disponible, se muestra solo la transcripción.
 - Los casos son pedagógicos. La interpretación profesional no reemplaza a un abogado laboralista.
+
+## Analítica sin cookies (GoatCounter)
+
+Está preparada pero **apagada** hasta que pongas tu código:
+
+1. Crea la cuenta gratis en <https://www.goatcounter.com/signup> y elige un código (por ejemplo `vivelo`).
+2. En `assets/analitica.js` escribe ese código en `var CODIGO = '';` y publica.
+3. Tu panel privado queda en `https://<código>.goatcounter.com` (se entra con el correo y la contraseña de esa cuenta). Para no contarte a ti, abre cualquier página con `#toggle-goatcounter`.
+
+Qué mide: páginas vistas (visitas) y estos eventos, que verás como "rutas" marcadas como evento:
+`dia-abierto/<puesto>/<día>`, `dia-cerrado/<puesto>/<día>`, `compra/clic/<plan>`, `compra/pagada`, `compra/pendiente`, `compra/fallida`.
+No se envía nada desde `localhost` ni desde vistas previas de claude.ai.

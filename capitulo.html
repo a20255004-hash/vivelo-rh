@@ -587,6 +587,7 @@ dialog.glo::backdrop{background:rgba(15,42,61,.5)}
 <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');
 try { const t = localStorage.getItem('vivelo-tema'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 <script src="assets/i18n.js"></script>
+<script src="assets/analitica.js"></script>
 </head>
 <body>
 <div class="inicio" id="inicio" role="dialog" aria-modal="true" aria-labelledby="iniT">
@@ -1431,6 +1432,7 @@ function cierre() {
   SEL.caps[n] = { med: S.med, rel: S.rel, flags: [...S.flags], cartera: S.cartera.map(({ id, e }) => ({ id, e })), wsp: limpiar(BUZON), mail: limpiar(MAILS).map(m => ({ ...m, leido: true })), chats: CHATS };
   guardar();
   cerrado = true;
+  window.vlEvento?.(`dia-cerrado/${pid}/${n}`, `Día ${n} cerrado · ${pid}`);
   try { localStorage.setItem(PKEY, JSON.stringify({ v: 1, fin: true, at: Date.now() })); } catch {}
   const lectura = { confianza: 'Cómo te ven tu jefa y los jefes', calidad: 'Qué tan bien quedó tu trabajo', tiempo: 'Tu agenda y la de los demás', cumplimiento: 'Ley y políticas', personas: 'Cómo viven el proceso los demás', etica: 'Justicia de tus decisiones' };
   const vuelve = [...S.flags].filter(f => FUTURO[f]).map((f, k) => `<article style="--r:${(k % 2 ? 1 : -1) * 1.2}deg"><p>${esc(FUTURO[f][0])}</p>${FUTURO[f][1] ? `<small>${esc(FUTURO[f][1])}</small>` : ''}</article>`).join('');
@@ -1520,6 +1522,7 @@ else $('iniReloj').textContent = horaIni;
 $('entrar').focus();
 $('entrar').addEventListener('click', () => {
   ac(); ini.classList.add('fuera'); setTimeout(() => ini.remove(), reduced ? 0 : 1000);
+  window.vlEvento?.(`dia-abierto/${pid}/${n}`, `Día ${n} abierto · ${pid}`);
   if (PARCIAL) { irHora(fmt(ahora)); kusi('animo', `${nombre ? '¡' + nombre + ', c' : '¡C'}ontinuamos! Sigues justo donde lo dejaste.`); return; }
   irHora(escenaDe(0).t); llegaEscena(escenaDe(0));
   kusi('animo', CAP.kusi || `${nombre ? '¡' + nombre + ', h' : '¡H'}oy empiezas! Te acompaño todo el día.`);

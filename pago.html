@@ -21,6 +21,7 @@ p{color:var(--ink-2)}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--azafran);color:#0F2A3D;font:600 16px/1 var(--f-body);text-decoration:none;margin:6px}
 </style>
 <script src="assets/i18n.js"></script>
+<script src="assets/analitica.js"></script>
 </head>
 <body>
 <main>
@@ -31,6 +32,7 @@ p{color:var(--ink-2)}
 <script type="module">
 const estado = new URLSearchParams(location.search).get('estado');
 const T = document.getElementById('t'), P = document.getElementById('p');
+window.vlEvento?.(`compra/${estado === 'fallo' ? 'fallida' : estado === 'pendiente' ? 'pendiente' : 'retorno-ok'}`);
 if (estado === 'fallo') { T.textContent = 'El pago no se completó'; P.textContent = 'No se hizo ningún cobro. Puedes intentarlo de nuevo desde la página de precios.'; }
 else if (estado === 'pendiente') { T.textContent = 'Tu pago está pendiente'; P.textContent = 'Cuando Mercado Pago lo confirme, el acceso se activa solo. Puede tardar unos minutos.'; }
 else {
@@ -43,6 +45,7 @@ else {
     listo = data?.[0]?.estado === 'pagado';
     if (!listo) await new Promise(r => setTimeout(r, 3000));
   }
+  if (listo) window.vlEvento?.('compra/pagada');
   T.textContent = listo ? '¡Listo! Tu acceso está activo' : 'Pago recibido';
   P.textContent = listo ? 'Ya puedes jugar todos los días que compraste.' : 'Mercado Pago aún está confirmando. Tu acceso se activará en unos minutos; si no aparece, escribe a lmamanicam@unjbg.edu.pe.';
 }

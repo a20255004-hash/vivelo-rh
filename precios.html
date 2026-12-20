@@ -59,6 +59,7 @@ footer{padding:32px var(--gut);border-top:1px solid var(--line);display:flex;fle
 @media (max-width:860px){.planes{grid-template-columns:1fr}}
 </style>
 <script src="assets/i18n.js"></script>
+<script src="assets/analitica.js"></script>
 </head>
 <body>
 <header class="top">
@@ -137,6 +138,7 @@ const decir = t => { aviso.hidden = false; aviso.textContent = t; aviso.scrollIn
 document.querySelectorAll('.comprar').forEach(b => b.addEventListener('click', async e => {
   e.preventDefault();
   if (!COBRO_ACTIVO || b.getAttribute('aria-disabled') === 'true' || b.dataset.ocupado) return;
+  window.vlEvento?.(`compra/clic/${b.dataset.plan}`, `Clic en comprar · ${b.dataset.plan}`);
   const { db, sesionActual, entrarGoogle } = await import('./assets/cuenta.js');
   const s = await sesionActual();
   if (!s) { decir('Para comprar, primero inicia sesión con Google. Te llevamos ahora; al volver, pulsa otra vez el botón.'); setTimeout(() => entrarGoogle().catch(() => decir('No se pudo iniciar sesión. Inténtalo de nuevo.')), 1200); return; }
