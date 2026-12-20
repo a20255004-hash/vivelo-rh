@@ -137,6 +137,11 @@ VL.add({ 'Mapa de los ‹0› puestos agrupados en cinco áreas': 'Map of the �
 VL.add({
 "Retomar el día": "Resume the day",
 "Empezar este día de nuevo": "Start this day over",
+"Progreso guardado en tu cuenta": "Progress saved to your account",
+"Solo en este dispositivo": "Only on this device",
+"Guardar también con Google": "Also save with Google",
+"Abriendo Google…": "Opening Google…",
+"No se pudo conectar. Reintentar": "Could not connect. Try again",
 });
 VL.rule(/^Retomas donde lo dejaste: (\d+) (decisión tomada|decisiones tomadas) en este día\. Tus medidores, chats y correos siguen como estaban\.$/, m => `You pick up where you left off: ${m[1]} ${m[2] === 'decisión tomada' ? 'decision' : 'decisions'} made today. Your meters, chats and emails are just as you left them.`);
 VL.rule(/^¡(?:(.+), c|C)ontinuamos! Sigues justo donde lo dejaste\.$/, m => `${m[1] ? m[1] + ', w' : 'W'}e continue! You're right where you left off.`);
