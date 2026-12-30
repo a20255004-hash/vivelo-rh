@@ -104,7 +104,7 @@ export const ESCENAS = [
       q: null,
       fx: { confianza: 3, personas: picks.includes('julio') ? 2 : 0, calidad: picks.includes('proceso') ? 2 : 0 },
       rel: { walter: 1 },
-      out: 'Walter mira su reloj: «Ya. Me voy al pasillo 5». Antes de irse, te da una palmada en el hombro. Viniendo de él, es casi un abrazo.',
+      out: 'Walter mira su reloj: «Ya. Me voy al pasillo 5». Antes de irse, te da una palmada en el hombro. Viniendo de él, es casi un abrazo. Mientras camina, escribe en el celular. A veinte metros, el teléfono de la nueva supervisión vibra tres veces seguidas.',
       kusi: ['feliz', 'Hace dos semanas te escribía en mayúsculas. Mira ahora.'],
     }),
     mirada: {
@@ -245,6 +245,7 @@ export const ESCENAS = [
       { id: 'jefes', label: '¿Los jefes confían en mí?', info: F => (F?.has('walter_aliado') || F?.has('promesa_corregida') || F?.has('agenda_walter') ? '«Walter bloqueó su agenda para tus entrevistas. Eso no lo había hecho nunca.' : '«Walter todavía te mide.') + (F?.has('gerencia_optimista') ? ' Con Gerencia te costó: ese «todo va según lo previsto» se recordó en el comité.»' : F?.has('gerencia_informada') ? ' Y Zegarra pidió que todas las áreas reporten como tú.»' : '»') },
       { id: 'queda', label: '¿Lo que contraté se va a quedar?', info: F => (F?.has('contra_puja') ? '«Eso lo sabremos en noventa días. Me preocupa algo: entró por una subasta de sueldo, y quien entra así suele irse por la siguiente subasta.' : F?.has('contra_valor') ? '«Eso lo sabremos en noventa días. Pero entró por lo que le importaba, no por la plata. Eso suele quedarse.' : '«Eso lo sabremos en noventa días.') + (F?.has('induccion_saltada') ? ' Y empezó sin inducción: vigílalo de cerca.»' : '»') },
       { id: 'legal', label: '¿Te traje problemas legales?', info: F => { const p = ['filtro_sexo', 'pregunta_tolerada', 'informe_sesgo', 'carta_errores', 'cv_whatsapp', 'base_sin_permiso', 'hugo_fuera', 'alta_atrasada', 'bienvenida_expuesta'].filter(f => F?.has(f)).length; return p === 0 ? '«Ninguno. Y evitaste varios que venían de antes: la plantilla, la clave, el aviso de Facebook.»' : p <= 2 ? '«Alguno que otro, y los corregimos a tiempo. Lo importante es que me los contaste.»' : '«Varios. Ninguno grave todavía, pero hay que revisar cómo trabajamos los datos y las entrevistas.»'; } },
+      { id: 'pacheco', label: '¿Por qué se fue Pacheco, de verdad?', info: '«Por plata. Una minera.» Contesta demasiado rápido y le da un sorbo al café, que está hirviendo. «¿Otra pregunta?»' },
       { id: 'mejora', label: '¿Qué tengo que mejorar?', info: F => F?.has('terna_sin_recomendacion') ? '«Que te atrevas a recomendar. Tienes buen criterio, úsalo en voz alta.»' : F?.has('kelly_lunes') ? '«Pensar en el proceso completo: lo tuyo termina cuando Kelly termina.»' : '«Cuidarte. Respondiste mensajes a las nueve de la noche y saliste tarde varias noches. Este trabajo no se acaba nunca; tú sí.»' },
     ],
     res: picks => ({
@@ -252,6 +253,7 @@ export const ESCENAS = [
       fx: { confianza: 3, calidad: 2 },
       rel: { rocio: 1 },
       out: 'Rocío cierra la carpeta. «Para ser tus primeras dos semanas, bien. De verdad.» Se queda mirándote un segundo. «Ahora te pregunto yo una cosa. Pero eso, al final del día.»',
+      flags: picks.includes('pacheco') ? ['pregunto_pacheco'] : [],
       kusi: ['feliz', 'Rocío no regala esa frase.'],
     }),
     mirada: {

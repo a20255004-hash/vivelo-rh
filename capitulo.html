@@ -969,7 +969,7 @@ const pintarBandeja = (nuevo = -1) => {
   $('lista').querySelectorAll('.item').forEach(b => b.addEventListener('click', () => { S.viendo = +b.dataset.i; pintarEscena(); pintarBandeja(); cerrarPaneles(); }));
 };
 let cambiados = [];
-const pintarCartera = () => { $('cartera').innerHTML = S.cartera.map(c => `<li class="${cambiados.includes(c.id) ? 'cambio' : ''}">${c.d ? `<span class="dias">${c.d} días</span>` : ''}<b>${esc(c.p)}</b><small>${esc(c.j)}</small><em>${esc(c.e)}</em>${c.foco ? '<br><span class="foco">En foco</span>' : ''}</li>`).join(''); cambiados = []; };
+const pintarCartera = () => { $('cartera').innerHTML = S.cartera.map(c => `<li class="${cambiados.includes(c.id) ? 'cambio' : ''}">${c.d ? `<span class="dias">${c.d} ${c.d === 1 ? 'día' : 'días'}</span>` : ''}<b>${esc(c.p)}</b><small>${esc(c.j)}</small><em>${esc(c.e)}</em>${c.foco ? '<br><span class="foco">En foco</span>' : ''}</li>`).join(''); cambiados = []; };
 const pintarPersonas = () => {
   $('personas').innerHTML = relVisibles.map(id => { const p = PERSONAS[id], v = S.rel[id];
     return `<li>${avatar(p, 52)}<div><b>${esc(p.n.replace('Ing. ', ''))}</b><small>${esc(p.r.split(' · ')[0])}</small><span class="rel" aria-hidden="true">${[-2, -1, 0, 1, 2].map(x => `<i class="${x <= v ? 'on' : ''}"></i>`).join('')}</span><span class="rel-txt">${REL[v + 2]}</span></div></li>`; }).join('');
@@ -1068,9 +1068,9 @@ function flag(e) {
     const q = missLey ? 'riesgosa' : falsos > 1 ? 'aceptable' : hitsBp ? 'buena' : 'aceptable';
     const detalle = e.lines.map(l => {
       const m = marcadas.has(l.id);
-      if (l.bad) return `<li><span>${m ? '✔' : '✖'}</span><span><b>${esc(l.t)}</b>: ${m ? 'bien marcada.' : 'se te pasó.'} ${esc(l.why)}</span></li>`;
-      if (l.duda) return `<li><span>?</span><span><b>${esc(l.t)}</b>: ${m ? 'bien que dudaste.' : 'merecía una duda.'} ${esc(l.duda)}</span></li>`;
-      return m ? `<li><span>·</span><span><b>${esc(l.t)}</b>: esta sí se puede pedir; es parte real del puesto.</span></li>` : '';
+      if (l.bad) return `<li><span>${m ? '✔' : '✖'}</span><span><b>${esc(l.t.replace(/\.$/, ''))}</b>: ${m ? 'bien marcada.' : 'se te pasó.'} ${esc(l.why)}</span></li>`;
+      if (l.duda) return `<li><span>?</span><span><b>${esc(l.t.replace(/\.$/, ''))}</b>: ${m ? 'bien que dudaste.' : 'merecía una duda.'} ${esc(l.duda)}</span></li>`;
+      return m ? `<li><span>·</span><span><b>${esc(l.t.replace(/\.$/, ''))}</b>: esta sí se puede pedir; es parte real del puesto.</span></li>` : '';
     }).join('');
     const base = e.res ? e.res({ q, missLey, hitsLey, hitsBp, falsos, marcadas }, F) : {};
     const res = {

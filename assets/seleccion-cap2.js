@@ -158,7 +158,7 @@ export const ESCENAS = [
     type: 'ask', max: 2, prompt: 'Tienes tiempo para dos preguntas. ¿Qué quieres saber?',
     opts: [
       { id: 'bien', label: '¿Qué hacía bien Pacheco?', info: '«Conocía a cada uno. Sabía quién tenía hijo enfermo y quién se hacía el vivo. Con él, el turno de noche no faltaba.»' },
-      { id: 'porque', label: '¿Por qué cree que se fue?', info: '«Plata, pues. Una minera de Moquegua le ofreció más. Pero también se cansó: hacía de supervisor, de almacenero y de chofer.»' },
+      { id: 'porque', label: '¿Por qué cree que se fue?', info: '«Plata, pues. Una minera de Moquegua le ofreció más. Pero también se cansó: hacía de supervisor, de almacenero y de chofer.» Baja la voz: «Y ese teléfono, que no paraba. Pero de eso no me haga hablar, hija».' },
       { id: 'falta', label: '¿Qué le falta a este almacén?', info: '«Orden en el sistema. El WMS está, pero nadie lo usa bien. El nuevo tiene que saber de eso, no solo de gritar.»' },
       { id: 'el', label: '¿Usted postularía al puesto?', info: '«¿Yo? Uy… no tengo la secundaria completa, hija. Aunque este almacén lo conozco como mi casa. Pero no, eso es para los que estudiaron.»' },
     ],

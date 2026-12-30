@@ -262,5 +262,6 @@ export const concepts = [
 
 // Ampliación de la Academia: más explicación, situaciones típicas y conceptos nuevos.
 import { EXTRA, NUEVOS } from './concepts-mas.js';
+import { NUEVOS_2 } from './concepts-mas-2.js';
 for (const c of concepts) { const x = EXTRA[c.id]; if (x) { c.simple += x.mas; if (x.caso && !c.caso?.length) c.caso = x.caso; } }
-concepts.push(...NUEVOS);
+concepts.push(...NUEVOS, ...NUEVOS_2);

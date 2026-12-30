@@ -10,4 +10,5 @@ Object.assign(VIZ, {
 });
 // Conceptos añadidos en la ampliación de la Academia
 import { VIZ_MAS } from '../../src/content/concepts-mas.js';
-Object.assign(VIZ, VIZ_MAS);
+import { VIZ_2 } from '../../src/content/concepts-mas-2.js';
+Object.assign(VIZ, VIZ_MAS, VIZ_2);

@@ -235,7 +235,7 @@ function academia(id) {
     return AC.vistaConcepto(c);
   }
   setTimeout(() => AC.montarLista(M, reduce), 0);
-  return cabecera('academia', 'Academia', 'Los conceptos que más vas a usar, con diagramas que se tocan, una pregunta y ejemplos de cómo se dice bien.', 'Pasa el cursor por las palabras… ¡aparecen cosas!', 'assets/kusi-feliz.webp') + AC.listaAcademia(vistos);
+  return cabecera('academia', 'Academia', 'Los temas que más se usan en Recursos Humanos: explicación clara, diagrama, situación típica y las normas que los sostienen.', 'Pasa el cursor por las palabras… ¡aparecen cosas!', 'assets/kusi-feliz.webp') + AC.listaAcademia(vistos);
 }
 
 // ---------- Piso 4: Mapa ----------

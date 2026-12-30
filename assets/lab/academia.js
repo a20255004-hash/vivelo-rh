@@ -13,42 +13,51 @@ const PAL = ['#F2A900', '#7CC6EA', '#8FD3A4', '#F29C85', '#B9AEF0', '#FBE3A6'];
 const clusterDe = c => areas.find(a => a.id === c.areas[0])?.c || 'atraer';
 const FOTO = { feriados: 'esc/reloj', modales: 'foto/acuerdo', igualdad: 'foto2/mesa-mujeres', onboarding: 'foto2/caminan', perfil: 'foto/cv-mano', entrevista: 'foto/entrevista', planilla: '3d/scenes/boleta', beneficios: 'esc/planilla', rotacion: 'esc/pendulo', ausentismo: 'esc/alarma', clima: 'foto2/aplausos-verde', desempeno: 'esc/meta', dnc: 'foto/capacitacion', despido: 'foto2/tension', hostigamiento: '3d/scenes/balanza', regimenes: '3d/scenes/municipalidad', concurso: 'esc/escalera', pad: 'foto/mesa-papeles', hrbp: 'foto/reunion-jefa', analytics: 'esc/cerebro', sst: 'foto/supervisa', compensacion: 'esc/carrera', teletrabajo: 'foto2/tablet-equipo', categorias: 'foto/plano-equipo', liquidacion: 'foto/mesa-papeles', sobretiempo: 'esc/alarma', prueba: 'foto/cv-mano' };
 const img = c => FOTO[c.id] ? `assets/${FOTO[c.id]}.webp` : `assets/3d/scenes/${IMG[clusterDe(c)]}-sq.webp`;
-let filtro = 'todo';
+// Primera oración; si es muy corta para orientar, también la segunda
+const resumen = h => { const uno = frase(h); if (uno.length > 60) return uno; const m = strip(h).match(/^.+?[.!?]\s+.+?[.!?](\s|$)/); return m && m[0].length <= 170 ? m[0].trim() : uno; };
+let filtro = 'todo', busca = '';
+const plano = s => strip(String(s)).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+// Todo lo que se puede encontrar con el buscador: título, explicaciones, errores y normas
+const TEXTO = new Map(concepts.map(c => [c.id, plano([c.n, c.simple, c.tech, ...(c.errors || []), ...(c.norma || [])].join(' '))]));
 
 export function listaAcademia(vistos) {
-  return `<section class="carru" aria-labelledby="carT" aria-roledescription="carrusel">
-    <div class="carru__cab"><h2 id="carT">Desliza y elige un concepto</h2><div class="tira__ctrl"><button type="button" class="tira__flecha" data-dir="-1" aria-label="Conceptos anteriores">‹</button><button type="button" class="tira__flecha" data-dir="1" aria-label="Conceptos siguientes">›</button></div></div>
+  const ya = new Set(vistos);
+  return `<section class="indice" aria-labelledby="indT">
+    <h2 id="indT">¿Qué quieres entender hoy?</h2>
+    <label class="indice__buscar"><span>Busca por tema, situación o norma</span><input type="search" id="indQ" autocomplete="off" placeholder="Ejemplo: gratificación" value="${esc(busca)}"></label>
     <div class="filtros" role="group" aria-label="Filtrar por área"><button class="chip" type="button" data-k="todo" aria-pressed="${filtro === 'todo'}">Todos</button>${clusters.map(c => `<button class="chip" type="button" data-k="${c.id}" aria-pressed="${filtro === c.id}"><i class="punto" style="background:${COL[c.id]}"></i>${esc(c.n)}</button>`).join('')}</div>
-    <ul class="carru__pista" id="carru">${concepts.map((c, i) => `<li data-cl="${clusterDe(c)}" aria-roledescription="diapositiva" aria-label="${i + 1} de ${concepts.length}"><a class="carru__c ${vistos.includes(c.id) ? 'visto' : ''}" href="#academia/${c.id}" style="--c:${COL[clusterDe(c)]}"><img src="${img(c)}" alt="" loading="lazy" width="800" height="800"><span class="carru__n">${String(i + 1).padStart(2, '0')}</span>${vistos.includes(c.id) ? '<span class="carru__ok" aria-label="Leído">✓</span>' : ''}<span class="carru__txt"><small>${esc(clusters.find(x => x.id === clusterDe(c))?.n || '')}</small><b>${esc(c.n)}</b></span></a></li>`).join('')}</ul>
-    <div class="carru__puntos" id="carruP" aria-hidden="true">${concepts.map(() => '<i></i>').join('')}</div>
-    <p class="nota">${vistos.length} de ${concepts.length} conceptos explorados.</p></section>`;
+    <p class="nota" id="indN" role="status"></p>
+    ${clusters.map(k => { const cs = concepts.filter(c => clusterDe(c) === k.id); return `<section class="indarea" data-cl="${k.id}" style="--c:${COL[k.id]}" aria-labelledby="t-${k.id}">
+      <header><img src="assets/3d/scenes/${IMG[k.id]}-sq.webp" alt="" loading="lazy" width="800" height="800"><h3 id="t-${k.id}">${esc(k.n)}</h3></header>
+      <ul>${cs.map(c => `<li data-id="${c.id}"><a href="#academia/${c.id}"><b>${esc(c.n)}</b><span>${esc(resumen(c.simple))}</span>${ya.has(c.id) ? '<em>Leído</em>' : ''}</a></li>`).join('')}</ul></section>`; }).join('')}
+    <div class="indice__vacio" id="indV" hidden><p>No hay conceptos con esa búsqueda. Prueba con una palabra más corta o mira todos los temas.</p><button type="button" class="chip" id="indR">Ver todos los conceptos</button></div></section>`;
 }
 
-export function montarLista(M, reduce) {
-  const pista = document.getElementById('carru'), puntos = [...document.querySelectorAll('#carruP i')]; if (!pista) return;
-  const visibles = () => [...pista.children].filter(li => !li.hidden);
-  const paso = () => (pista.querySelector('li:not([hidden])')?.offsetWidth || 300) + 16;
-  document.querySelectorAll('.carru .tira__flecha').forEach(b => b.addEventListener('click', () => pista.scrollBy({ left: +b.dataset.dir * paso() * 2, behavior: reduce ? 'auto' : 'smooth' })));
-  pista.tabIndex = 0;
-  pista.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pista.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * paso(), behavior: reduce ? 'auto' : 'smooth' }); } });
-  const marca = () => { const v = visibles(), i = Math.round(pista.scrollLeft / paso()); puntos.forEach((p, k) => { p.hidden = k >= v.length; p.classList.toggle('on', k === i); }); };
-  pista.addEventListener('scroll', () => requestAnimationFrame(marca), { passive: true });
-  // Arrastrar con el mouse
-  let x0 = null, s0 = 0, movio = false;
-  pista.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; x0 = e.clientX; s0 = pista.scrollLeft; movio = false; pista.classList.add('arrastra'); });
-  window.addEventListener('pointermove', e => { if (x0 === null) return; const d = e.clientX - x0; if (Math.abs(d) > 6) movio = true; pista.scrollLeft = s0 - d; });
-  window.addEventListener('pointerup', () => { x0 = null; pista.classList.remove('arrastra'); });
-  pista.addEventListener('click', e => { if (movio) { e.preventDefault(); movio = false; } }, true);
-  document.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { filtro = b.dataset.k; document.querySelectorAll('[data-k]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); [...pista.children].forEach(li => li.hidden = filtro !== 'todo' && li.dataset.cl !== filtro); pista.scrollTo({ left: 0 }); marca(); }));
-  [...pista.children].forEach(li => li.hidden = filtro !== 'todo' && li.dataset.cl !== filtro); marca();
-  if (M && !reduce) try { M.animate([...pista.querySelectorAll('.carru__c')].slice(0, 6), { opacity: [0, 1], x: [80, 0], rotate: [3, 0] }, { delay: M.stagger(.07), type: 'spring', bounce: .3, duration: .8 }); } catch {}
+export function montarLista() {
+  const q = document.getElementById('indQ'); if (!q) return;
+  const chips = [...document.querySelectorAll('.indice [data-k]')], nota = document.getElementById('indN'), leidos = document.querySelectorAll('.indarea em').length;
+  const aplica = () => {
+    const ps = plano(busca).split(/\s+/).filter(Boolean); let n = 0;
+    document.querySelectorAll('.indarea').forEach(s => {
+      let k = 0;
+      s.querySelectorAll('li').forEach(li => { const ok = (filtro === 'todo' || s.dataset.cl === filtro) && ps.every(p => TEXTO.get(li.dataset.id).includes(p)); li.hidden = !ok; k += ok; });
+      s.hidden = !k; n += k;
+    });
+    chips.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === filtro)));
+    nota.textContent = ps.length || filtro !== 'todo' ? `${n} ${n === 1 ? 'concepto encontrado' : 'conceptos encontrados'}` : `${concepts.length} conceptos. Has leído ${leidos}.`;
+    document.getElementById('indV').hidden = n > 0;
+  };
+  q.addEventListener('input', () => { busca = q.value; aplica(); });
+  chips.forEach(b => b.addEventListener('click', () => { filtro = b.dataset.k; aplica(); }));
+  document.getElementById('indR').addEventListener('click', () => { busca = q.value = ''; filtro = 'todo'; aplica(); q.focus(); });
+  aplica();
 }
 
 // ---------- Diagramas interactivos ----------
 function diagrama(v) {
   if (!v) return '';
   const it = v.items;
-  if (v.t === 'flow') return `<div class="dx dx--flow" role="group" aria-label="${esc(v.label)}">${it.map(([k, d], i) => `<button type="button" class="dx__n" data-d="${esc(d)}" style="--c:${PAL[i % PAL.length]};--i:${i}" aria-pressed="${i === 0}"><span>${i + 1}</span><b>${esc(k)}</b></button>`).join('')}</div><p class="dx__cap" aria-live="polite">${esc(it[0][1])}</p>`;
+  if (v.t === 'flow') return `<ol class="secuencia" aria-label="${esc(v.label)}">${it.map(([k, d], i) => `<li style="--c:${PAL[i % PAL.length]}"><span aria-hidden="true">${i + 1}</span><b>${esc(k)}</b><p>${esc(d)}</p></li>`).join('')}</ol>`;
   if (v.t === 'cycle') { const n = it.length; return `<div class="dx dx--cycle" role="group" aria-label="${esc(v.label)}"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="140" class="dx__aro"/></svg><span class="dx__centro">${esc(v.center || '')}</span>${it.map(([k, d], i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return `<button type="button" class="dx__n" data-d="${esc(d)}" style="--c:${PAL[i % PAL.length]};left:${50 + 35 * Math.cos(a)}%;top:${50 + 35 * Math.sin(a)}%" aria-pressed="${i === 0}"><b>${esc(k)}</b></button>`; }).join('')}</div><p class="dx__cap" aria-live="polite">${esc(it[0][1])}</p>`; }
   if (v.t === 'pyramid') return `<div class="dx dx--pyr" role="group" aria-label="${esc(v.label)}">${it.map(([k, d], i) => `<button type="button" class="dx__n" data-d="${esc(d)}" style="--c:${PAL[i % PAL.length]};--w:${40 + i * (60 / Math.max(1, it.length - 1))}%" aria-pressed="${i === 0}"><b>${esc(k)}</b></button>`).join('')}</div><p class="dx__cap" aria-live="polite">${esc(it[0][1])}</p>`;
   return `<div class="dx dx--boxes" role="group" aria-label="${esc(v.label)}" style="--cols:${Math.min(v.cols || 4, it.length)}">${it.map(([k, d, big], i) => `<div class="dx__fija" style="--c:${PAL[i % PAL.length]}"><em>${esc(big || String(i + 1))}</em><b>${esc(k)}</b><p>${esc(d)}</p></div>`).join('')}</div>`;
@@ -63,7 +72,7 @@ export function vistaConcepto(c) {
     <div class="recorrido__cont">
       <section id="p-idea" class="rc rc--idea"><img src="${img(c)}" alt="" width="800" height="800"><div><h1>${esc(c.n)}</h1><p class="rc__frase">${esc(frase(c.simple))}</p></div></section>
       <section id="p-explica" class="rc"><div class="explica"><div><h2>Explicado simple</h2><div class="texto">${c.simple}</div></div><div><h2>Versión técnica</h2><div class="texto">${c.tech}</div></div></div></section>
-      ${v ? `<section id="p-diag" class="rc"><h2>${esc(v.label)}</h2>${v.t === 'boxes' ? '' : '<p class="rc__ayuda">Toca cada parte del diagrama.</p>'}${diagrama(v)}</section>` : ''}
+      ${v ? `<section id="p-diag" class="rc"><h2>${esc(v.label)}</h2>${['boxes', 'flow'].includes(v.t) ? '' : '<p class="rc__ayuda">Toca cada parte del diagrama.</p>'}${diagrama(v)}</section>` : ''}
       ${c.check ? `<section id="p-prueba" class="rc"><h2>Ponte a prueba</h2><p class="pregunta pregunta--s">${esc(c.check.q)}</p><div class="fichas" id="chk">${c.check.o.map((o, k) => `<button type="button" class="ficha f${k % 4}" data-k="${k}"><span>${esc(o)}</span></button>`).join('')}</div><div id="chkV" aria-live="polite"></div></section>` : ''}
       ${c.bad && c.good ? `<section id="p-asi" class="rc"><h2>¿Cuál suena a profesional?</h2><div class="asi" id="asi">${(Math.random() < .5 ? [['b', c.bad], ['g', c.good]] : [['g', c.good], ['b', c.bad]]).map(([k, t]) => `<button type="button" class="asi__c" data-a="${k}"><span>${esc(strip(t))}</span></button>`).join('')}</div><p id="asiV" class="rc__ayuda" aria-live="polite"></p></section>` : ''}
       ${c.caso?.length ? `<section id="p-caso" class="rc"><h2>Situación típica</h2><div class="medidores">${c.caso.map(k => `<div class="veredicto"><h3>${esc(k.t)}</h3><p>${esc(strip(k.d))}</p>${k.u ? `<a href="${esc(k.u)}" target="_blank" rel="noopener">Fuente ↗</a>` : ''}</div>`).join('')}</div></section>` : ''}

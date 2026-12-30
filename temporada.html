@@ -7,12 +7,12 @@
 <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icono-180.png">
 <meta name="theme-color" content="#0F2A3D">
-<meta name="description" content="Conoce el puesto, su empresa y su gente, y vive sus diez días de trabajo. El primero es gratis.">
+<meta name="description" content="Conoce el puesto, su empresa y su gente, y vive su trabajo día por día. El primero es gratis.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VÍVELO RH">
 <meta property="og:locale" content="es_PE">
 <meta property="og:title" content="Puestos de RR.HH. · VÍVELO RH">
-<meta property="og:description" content="Conoce el puesto, su empresa y su gente, y vive sus diez días de trabajo. El primero es gratis.">
+<meta property="og:description" content="Conoce el puesto, su empresa y su gente, y vive su trabajo día por día. El primero es gratis.">
 <meta property="og:url" content="https://a20255004-hash.github.io/vivelo-rh/temporada.html">
 <meta property="og:image" content="https://a20255004-hash.github.io/vivelo-rh/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -125,7 +125,7 @@ h2{font-size:clamp(36px,5vw,72px);line-height:.95}
 .ficha{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:center;margin-top:28px;padding:24px;border-radius:24px;background:var(--surface);border:1px solid var(--line);min-height:170px}
 .ficha h3{font-size:30px}
 .ficha p{margin:4px 0 0}
-.ficha dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0 0}
+.ficha dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px;margin:16px 0 0}
 .ficha dt{font-weight:600;font-size:14px;color:var(--accent)}
 .ficha dd{margin:4px 0 0;font:400 16.5px/1.45 var(--f-body)}
 .gente__nota{font-size:14px;color:var(--ink-2);margin:14px 0 0}
@@ -215,7 +215,7 @@ try { const t = localStorage.getItem('vivelo-tema'); if (t) document.documentEle
     <p class="hero__sub" id="sub"></p>
     <p class="hero__txt" id="sinopsis"></p>
     <p class="hero__dur" id="duracion"></p>
-    <div class="hero__acts"><a class="btn btn--go" id="cta1" href="#trimestre">Empezar el día 1</a><a class="btn btn--ghost" href="#trimestre">Ver los diez días</a></div><p class="hero__dur" id="pronto" hidden></p>
+    <div class="hero__acts"><a class="btn btn--go" id="cta1" href="#trimestre">Empezar el día 1</a><a class="btn btn--ghost" href="#trimestre">Ver todos los días</a></div><p class="hero__dur" id="pronto" hidden></p>
   </div>
   <figure class="foto" style="margin:0">
     <div class="foto__img"><img id="foto" alt=""></div>
@@ -252,8 +252,8 @@ try { const t = localStorage.getItem('vivelo-tema'); if (t) document.documentEle
 <section class="trim" id="trimestre" aria-labelledby="tt">
   <div class="trim__pin">
     <div class="trim__head">
-      <div><h2 id="tt">Tus <span class="v">dos semanas</span></h2></div>
-      <p>Diez días hábiles, de lunes a viernes. Cada día se abre cuando terminas el anterior.</p>
+      <div><h2 id="tt">Tus <span class="v" id="tiempoT">dos semanas</span></h2></div>
+      <p id="tiempoTxt">Diez días hábiles, de lunes a viernes. Cada día se abre cuando terminas el anterior.</p>
     </div>
     <div class="trim__rail"><div class="trim__track" id="track"></div></div>
     <div class="regla" id="regla" aria-hidden="true"><div class="regla__linea"></div><div class="regla__fill" id="reglaFill"></div></div>
@@ -263,7 +263,7 @@ try { const t = localStorage.getItem('vivelo-tema'); if (t) document.documentEle
 <section class="docs" id="documentos" aria-labelledby="dt" hidden>
   <div class="docs__head">
     <h2 id="dt">Documentos que <span class="v">tienes que conocer</span></h2>
-    <p>Los formatos, registros y manuales que vas a usar en estos diez días. Si un término te suena raro durante el juego, búscalo aquí.</p>
+    <p>Los formatos, registros y manuales que vas a usar en esta historia. Si un término te suena raro durante el juego, búscalo aquí.</p>
   </div>
   <div class="docs__lista" id="docsLista"></div>
 </section>
@@ -327,10 +327,10 @@ $('ft').textContent = P.fin.titulo;
 $('finTxt').textContent = P.fin.txt;
 const listos = P.listos || 0;
 if (listos >= 1) { $('cta1').href = linkCap(1); $('cta2').href = linkCap(1); }
-else { [$('cta1'), $('cta2')].forEach(a => { a.textContent = 'Ver los diez días'; a.href = '#trimestre'; }); $('pronto').hidden = false; $('pronto').textContent = 'Estamos escribiendo esta temporada día por día. Ya puedes conocer el puesto y su gente.'; }
+else { [$('cta1'), $('cta2')].forEach(a => { a.textContent = 'Ver todos los días'; a.href = '#trimestre'; }); $('pronto').hidden = false; $('pronto').textContent = 'Estamos escribiendo esta temporada día por día. Ya puedes conocer el puesto y su gente.'; }
 $('sub').textContent = P.temporada;
 $('sinopsis').textContent = P.sinopsis;
-$('duracion').textContent = P.duracion;
+$('duracion').textContent = P.duracion; if (P.tiempo) { $('tiempoT').textContent = P.tiempo.titulo; $('tiempoTxt').textContent = P.tiempo.txt; }
 $('foto').src = P.foto;
 $('verdades').innerHTML = P.piel.map(([b, t]) => `<li><b>${esc(b)}</b><span>${esc(t)}</span></li>`).join('');
 $('fuente').textContent = P.fuentesPiel;
@@ -357,7 +357,7 @@ const verFicha = id => {
   const p = PERSONAS[id];
   if (oculto(id)) { document.querySelectorAll('.ret').forEach(x => x.setAttribute('aria-expanded', String(x.dataset.id === id))); $('ficha').innerHTML = `${SILUETA}<div><h3>Alguien nuevo llegará</h3><p>Esta persona entra a la historia el día ${p.desde}. Sigue avanzando para conocerla.</p></div>`; return; }
   document.querySelectorAll('.ret').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.id === id)));
-  $('ficha').innerHTML = `${avatar(p, 120)}<div><h3>${esc(p.n)}</h3><p>${esc(p.r)}</p><dl><div><dt>Quiere</dt><dd>${esc(p.quiere)}</dd></div><div><dt>Le preocupa</dt><dd>${esc(p.preocupa)}</dd></div><div><dt>Cómo habla</dt><dd>${esc(p.habla)}</dd></div></dl></div>`;
+  $('ficha').innerHTML = `${avatar(p, 120)}<div><h3>${esc(p.n)}</h3><p>${esc(p.r)}</p><dl><div><dt>Quiere</dt><dd>${esc(p.quiere)}</dd></div><div><dt>Le preocupa</dt><dd>${esc(p.preocupa)}</dd></div><div><dt>Cómo habla</dt><dd>${esc(p.habla)}</dd></div>${p.contra ? `<div><dt>Se contradice</dt><dd>${esc(p.contra)}</dd></div>` : ''}</dl></div>`;
 };
 document.querySelectorAll('.ret').forEach(b => b.addEventListener('click', () => verFicha(b.dataset.id)));
 verFicha(P.primero || ids[0]);
@@ -382,8 +382,8 @@ $('track').innerHTML = P.capitulos.map(c => `
     <p>${esc(c.resumen)}</p>
     ${estado(c)}
   </article>`).join('');
-const semanasCap = new Set(P.capitulos.map(c => c.semana));
-$('regla').insertAdjacentHTML('beforeend', Array.from({ length: 2 }, (_, i) => `<span class="regla__s ${semanasCap.has(i + 1) ? 'cap-en' : ''}" style="left:${i * 100}%">Semana ${i + 1}</span>`).join(''));
+const semanas = [...new Set(P.capitulos.map(c => c.semana))].sort((a, b) => a - b);
+$('regla').insertAdjacentHTML('beforeend', semanas.map((s, i) => `<span class="regla__s cap-en" style="left:${semanas.length > 1 ? i / (semanas.length - 1) * 100 : 0}%">Semana ${s}</span>`).join(''));
 
 // Matriz de competencias
 $('matriz').innerHTML = `<thead><tr><th scope="col">Competencia</th>${P.capitulos.map(c => `<th scope="col" title="${esc(c.titulo)}">${c.n}</th>`).join('')}</tr></thead><tbody>${P.competencias.map(([nombre, caps]) => `<tr><th scope="row" style="font-weight:500">${esc(nombre)}</th>${P.capitulos.map(c => { const i = caps.indexOf(c.n); return `<td>${i === 0 ? '<i class="punto punto--nueva" title="La aprendes aquí"></i>' : i > 0 ? '<i class="punto" title="La vuelves a usar"></i>' : ''}</td>`; }).join('')}</tr>`).join('')}</tbody>`;
