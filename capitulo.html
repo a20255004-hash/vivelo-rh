@@ -325,6 +325,9 @@ dialog.glo::backdrop{background:rgba(15,42,61,.5)}
 .gcard__in{padding:14px 16px 16px;display:grid;gap:8px}
 .gcard h3{font:800 21px/1.1 var(--f-display);letter-spacing:-.02em;margin:0}
 .gcard p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.gdoc{display:inline-flex;align-items:center;gap:6px;justify-self:start;min-height:40px;padding:0 14px;border-radius:999px;background:var(--azafran,#F2A900);color:#0F2A3D;font:700 13px/1 var(--f-body);text-decoration:none;box-shadow:0 1px 2px rgba(15,42,61,.25),0 6px 14px rgba(15,42,61,.2);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.gdoc:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgba(15,42,61,.22),0 10px 20px rgba(15,42,61,.22)}
+.gdoc:focus-visible{outline:3px solid var(--azafran,#F2A900);outline-offset:2px}
 .gcard__ver{display:flex;flex-wrap:wrap;gap:6px}
 .gcard__ver button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:4px 10px;font:500 12.5px/1.2 var(--f-body);cursor:pointer}
 .glo__vacio{color:var(--ink-2)}
@@ -457,6 +460,21 @@ dialog.glo::backdrop{background:rgba(15,42,61,.5)}
 .inicio h1{font:800 clamp(40px,7.2vw,104px)/.95 var(--f-display);letter-spacing:-.045em;margin:16px auto 14px;max-width:14ch;text-wrap:balance}
 .inicio__reloj{font:500 clamp(30px,4.6vw,56px)/1 var(--f-mono);color:var(--azafran);letter-spacing:-.04em}
 .inicio p{font:400 clamp(19px,2.2vw,26px)/1.4 var(--f-voice);margin:18px auto 26px;max-width:36ch}
+.nube{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:18px auto 0;font:500 14px/1.35 var(--f-body)}
+.nube[hidden]{display:none}
+.nube__t{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(238,247,252,.14);backdrop-filter:blur(6px);box-shadow:0 1px 2px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.14)}
+.nube__t i{width:8px;height:8px;border-radius:50%;background:#F2A900;flex:none}
+.nube--ok .nube__t i{background:#5FD38D}
+.nube__b{min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:#EEF7FC;color:#173B2A;font:700 14px/1.2 var(--f-body);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.2),0 8px 20px rgba(0,0,0,.16);transition:transform .2s,box-shadow .2s}
+.nube__b:hover{transform:translateY(-1px)}
+.nube__b:focus-visible{outline:3px solid var(--azafran);outline-offset:3px}
+.cierre .nube{justify-content:flex-start;color:var(--ink-2)}
+.cierre .nube__t{background:var(--card,#fff);box-shadow:0 1px 2px rgba(15,40,25,.1),0 8px 24px rgba(15,40,25,.08)}
+.cierre .nube__b{background:var(--accent,#1E4A2B);color:#fff}
+.inicio__otro{display:block;margin:16px auto 0;min-height:44px;padding:8px 18px;border:1px solid rgba(238,247,252,.45);border-radius:999px;background:rgba(238,247,252,.1);color:#EEF7FC;font:600 15px/1.2 var(--f-body);cursor:pointer;backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
+.inicio__otro:hover{background:rgba(238,247,252,.2);border-color:#EEF7FC}
+.inicio__otro:focus-visible{outline:3px solid var(--azafran);outline-offset:3px}
+.inicio__otro[hidden]{display:none}
 .inicio .aviso{font:400 15px/1.45 var(--f-body);font-style:normal;max-width:52ch;background:rgba(238,247,252,.12);border-radius:14px;padding:10px 14px;margin-top:-8px}
 .no-cap{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:var(--bg)}
 .no-cap h1{font:800 clamp(32px,5vw,56px)/1 var(--f-display);letter-spacing:-.03em;margin:0 0 12px}
@@ -568,6 +586,7 @@ dialog.glo::backdrop{background:rgba(15,42,61,.5)}
 </style>
 <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');
 try { const t = localStorage.getItem('vivelo-tema'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+<script src="assets/i18n.js"></script>
 </head>
 <body>
 <div class="inicio" id="inicio" role="dialog" aria-modal="true" aria-labelledby="iniT">
@@ -579,6 +598,8 @@ try { const t = localStorage.getItem('vivelo-tema'); if (t) document.documentEle
     <p id="iniTxt"></p>
     <p class="aviso" id="iniAviso" hidden></p>
     <button class="btn" id="entrar" type="button">Empezar</button>
+    <button class="inicio__otro" id="reiniciar" type="button" hidden>Empezar este día de nuevo</button>
+    <div class="nube" data-nube hidden></div>
   </div>
 </div>
 
@@ -649,9 +670,12 @@ try { const t = localStorage.getItem('vivelo-tema'); if (t) document.documentEle
 
 <script type="module">
 import { avatar } from './assets/seleccion.js';
-import { TERMINOS, ENTRADA, CATS } from './assets/glosario.js';
+import { TERMINOS, ENTRADA, CATS, DOC_DE } from './assets/glosario.js';
+const enlDoc = e => DOC_DE[e.t] ? `<a class="gdoc" href="documentos.html#${DOC_DE[e.t]}">Ver ejemplo y plantilla <span aria-hidden="true">→</span></a>` : '';
 import { PUESTOS, cargarPuesto, AREA, TAREAS, CLUSTERS } from './assets/puestos.js';
-import('./assets/cuenta.js').then(m => m.iniciar()).catch(() => {});
+const CUENTA = import('./assets/cuenta.js').catch(() => null);
+// Si al iniciar sesión llega desde la nube un día a medias y todavía no empezaste, recargamos para retomarlo.
+CUENTA.then(m => m?.iniciar({ alEntrar: ({ primera }) => { try { if (primera && !PARCIAL && document.getElementById('inicio') && leerParcial()) location.reload(); } catch {} } })).catch(() => {});
 
 const $ = id => document.getElementById(id);
 const reduced = document.documentElement.classList.contains('rm');
@@ -663,6 +687,8 @@ addEventListener('hashchange', () => location.reload());
 
 // ---------- Qué puesto y qué capítulo ----------
 // #c1 (Selección) · #practicante-c1 · sufijos de revisión: -d5 -m -w -q
+// Tras iniciar sesión con Google volvemos a este mismo día (el proveedor descarta el #).
+try { const v = localStorage.getItem('vl-volver'); if (v) { localStorage.removeItem('vl-volver'); if (!location.hash && v.includes('capitulo.html#')) history.replaceState(null, '', location.pathname + location.search + v.slice(v.indexOf('#'))); } } catch {}
 const hash = location.hash.replace('#', '');
 const mh = hash.match(/^(?:(.+?)-)?c(\d+)(.*)$/) || [];
 const pid = mh[1] && PUESTOS[mh[1]] ? mh[1] : 'analista-seleccion';
@@ -826,7 +852,7 @@ document.addEventListener('click', ev => {
   marcarVisto(e.t);
   pop = document.createElement('div'); pop.className = 'gpop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', e.t);
   pop.style.setProperty('--gc', c.c); pop.style.setProperty('--gi', c.ink);
-  pop.innerHTML = `<div class="gpop__cab">${catIco(e.cat)}${esc(e.cat)}</div><div class="gpop__in"><b>${esc(e.t)}</b><p>${esc(e.d)}</p>${e.ej ? `<p class="ej"><small>En esta historia</small>${esc(e.ej)}</p>` : ''}<div class="gpop__pie"><span>${nuevo ? `¡Término descubierto! ${vistos.size} de ${TERMINOS.length}` : ''}</span><button type="button">Abrir el glosario</button></div></div>`;
+  pop.innerHTML = `<div class="gpop__cab">${catIco(e.cat)}${esc(e.cat)}</div><div class="gpop__in"><b>${esc(e.t)}</b><p>${esc(e.d)}</p>${e.ej ? `<p class="ej"><small>En esta historia</small>${esc(e.ej)}</p>` : ''}${enlDoc(e)}<div class="gpop__pie"><span>${nuevo ? `¡Término descubierto! ${vistos.size} de ${TERMINOS.length}` : ''}</span><button type="button">Abrir el glosario</button></div></div>`;
   document.body.append(pop);
   const r = g.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
   let x = Math.min(Math.max(12, r.left + r.width / 2 - pw / 2), innerWidth - pw - 12), y = r.bottom + 10;
@@ -844,7 +870,7 @@ const pintarGlo = (q = '') => {
   $('gloCats').innerHTML = ['Todas', ...Object.keys(CATS)].map(c => `<button class="glo__cat" type="button" data-c="${c}" aria-pressed="${c === gloCat}" style="--gc:${CATS[c]?.c || 'var(--ink-2)'}">${c === 'Todas' ? '' : '<i></i>'}${c}</button>`).join('');
   const letras = [...new Set(lista.map(e => e.t[0].toUpperCase()))];
   $('gloLetras').innerHTML = letras.map(l => `<button type="button" data-l="${l}">${l}</button>`).join('');
-  $('gloL').innerHTML = lista.map(e => { const c = CATS[e.cat]; return `<article class="gcard ${vistos.has(e.t) ? '' : 'nuevo'}" id="g-${e.t.replace(/\W+/g, '-')}" data-l="${e.t[0].toUpperCase()}" style="--gc:${c.c};--gi:${c.ink}"><div class="gcard__cab">${catIco(e.cat)}${esc(e.cat)}<em>${vistos.has(e.t) ? 'Descubierto' : 'Por descubrir'}</em></div><div class="gcard__in"><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p>${e.ej ? `<p class="ej"><small>En esta historia</small>${esc(e.ej)}</p>` : ''}${e.ver?.length ? `<div class="gcard__ver">${e.ver.map(v => `<button type="button" data-ver="${esc(v)}">${esc(v)}</button>`).join('')}</div>` : ''}</div></article>`; }).join('') || '<p class="glo__vacio">No hay términos con esa búsqueda.</p>';
+  $('gloL').innerHTML = lista.map(e => { const c = CATS[e.cat]; return `<article class="gcard ${vistos.has(e.t) ? '' : 'nuevo'}" id="g-${e.t.replace(/\W+/g, '-')}" data-l="${e.t[0].toUpperCase()}" style="--gc:${c.c};--gi:${c.ink}"><div class="gcard__cab">${catIco(e.cat)}${esc(e.cat)}<em>${vistos.has(e.t) ? 'Descubierto' : 'Por descubrir'}</em></div><div class="gcard__in"><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p>${e.ej ? `<p class="ej"><small>En esta historia</small>${esc(e.ej)}</p>` : ''}${enlDoc(e)}${e.ver?.length ? `<div class="gcard__ver">${e.ver.map(v => `<button type="button" data-ver="${esc(v)}">${esc(v)}</button>`).join('')}</div>` : ''}</div></article>`; }).join('') || '<p class="glo__vacio">No hay términos con esa búsqueda.</p>';
 };
 const irTermino = t => { const el = document.getElementById('g-' + t.replace(/\W+/g, '-')); if (!el) return; el.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); };
 const abrirGlo = (t = '') => { gloCat = 'Todas'; $('gloQ').value = ''; pintarGlo(); $('glo').showModal(); if (t) { marcarVisto(t); pintarGlo(); requestAnimationFrame(() => irTermino(t)); } else $('gloQ').focus(); };
@@ -1238,6 +1264,7 @@ function resolver(e, res, resumen, extra = '') {
   enviar(res, e);
   pintarFb(e, res, extra);
   entregar();
+  guardarParcial();
   $('fb').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 }
 function pase(e) {
@@ -1260,6 +1287,7 @@ async function siguiente() {
   S.visitas.push(prox); S.actual = S.visitas.length - 1; S.viendo = S.actual;
   await pase(e);
   irHora(e.t); pintarMeds(e.show); pintarBandeja(S.actual); pintarEscena(); llegaEscena(e);
+  guardarParcial();
 }
 
 // ---------- Ponte a prueba ----------
@@ -1321,6 +1349,50 @@ function pintarPrueba() { const el = $('pruebaRec'); if (el) el.textContent = SE
 function guardar() { try { localStorage.setItem(KEY, JSON.stringify(SEL)); } catch {} }
 const limpiar = l => l.map(({ viejo, _ok, ...m }) => m);
 
+// ---------- Progreso a mitad de día ----------
+// Se guarda después de cada decisión y cada vez que llega una escena nueva, para retomar donde lo dejaste.
+// La clave empieza con "vivelo-", así que también viaja a tu cuenta si iniciaste sesión.
+const PKEY = `${KEY}-c${n}-parcial`;
+let cerrado = false;
+function guardarParcial() {
+  if (cerrado || (demo && !/-s/.test(extra))) return;
+  try {
+    const mailIds = {}; S.visitas.forEach(i => { if (ESCENAS[i].mailId) mailIds[i] = ESCENAS[i].mailId; });
+    localStorage.setItem(PKEY, JSON.stringify({
+      v: 1, at: Date.now(), med: S.med, rel: S.rel, flags: [...S.flags],
+      cartera: S.cartera.map(({ id, e }) => ({ id, e })), cambiados,
+      visitas: S.visitas, actual: S.actual, hechos: S.hechos.map(h => h || null),
+      wsp: BUZON, mail: MAILS, chats: CHATS, leidos, mailIds, mid, ahora,
+      okW: WSP.flatMap((m, i) => (m._ok ? [i] : [])), okC: CORREOS.flatMap((m, i) => (m._ok ? [i] : [])),
+    }));
+  } catch {}
+}
+// Aviso de dónde vive tu progreso: en tu cuenta, o solo en este navegador (con invitación a guardarlo).
+async function pintarNube() {
+  const cajas = [...document.querySelectorAll('[data-nube]')]; if (!cajas.length) return;
+  const m = await CUENTA; if (!m || !m.DISPONIBLE) return;
+  let sesion = null; try { sesion = await m.sesionActual(); } catch {}
+  cajas.forEach(c => {
+    c.hidden = false; c.classList.toggle('nube--ok', !!sesion);
+    c.innerHTML = sesion
+      ? '<span class="nube__t"><i aria-hidden="true"></i>Progreso guardado en tu cuenta</span>'
+      : '<span class="nube__t"><i aria-hidden="true"></i>Solo en este dispositivo</span><button class="nube__b" type="button">Guardar también con Google</button>';
+    c.querySelector('.nube__b')?.addEventListener('click', async ev => {
+      const b = ev.currentTarget; b.disabled = true; b.textContent = 'Abriendo Google…';
+      try { guardarParcial(); localStorage.setItem('vl-volver', location.href); await m.entrarGoogle(); }
+      catch { b.disabled = false; b.textContent = 'No se pudo conectar. Reintentar'; }
+    });
+  });
+}
+const leerParcial = () => {
+  try {
+    const p = JSON.parse(localStorage.getItem(PKEY) || 'null');
+    if (!p || p.v !== 1 || p.fin || !Array.isArray(p.visitas) || !p.visitas.length) return null;
+    if (p.visitas.some(i => !ESCENAS[i]) || !p.hechos.some(Boolean)) return null;
+    return p;
+  } catch { return null; }
+};
+
 // ---------- Cierre del día ----------
 const BRU = { all: {}, e: {} };
 function cargarBru() {
@@ -1358,6 +1430,8 @@ function cierre() {
   SEL.hecho = Math.max(SEL.hecho || 0, n);
   SEL.caps[n] = { med: S.med, rel: S.rel, flags: [...S.flags], cartera: S.cartera.map(({ id, e }) => ({ id, e })), wsp: limpiar(BUZON), mail: limpiar(MAILS).map(m => ({ ...m, leido: true })), chats: CHATS };
   guardar();
+  cerrado = true;
+  try { localStorage.setItem(PKEY, JSON.stringify({ v: 1, fin: true, at: Date.now() })); } catch {}
   const lectura = { confianza: 'Cómo te ven tu jefa y los jefes', calidad: 'Qué tan bien quedó tu trabajo', tiempo: 'Tu agenda y la de los demás', cumplimiento: 'Ley y políticas', personas: 'Cómo viven el proceso los demás', etica: 'Justicia de tus decisiones' };
   const vuelve = [...S.flags].filter(f => FUTURO[f]).map((f, k) => `<article style="--r:${(k % 2 ? 1 : -1) * 1.2}deg"><p>${esc(FUTURO[f][0])}</p>${FUTURO[f][1] ? `<small>${esc(FUTURO[f][1])}</small>` : ''}</article>`).join('');
   const rels = relVisibles.map(id => { const a = S.rel0[id], b = S.rel[id]; return `<li>${avatar(PERSONAS[id], 52)}<div><b>${esc(PERSONAS[id].n.replace('Ing. ', ''))}</b><small>${REL[a + 2]}${a !== b ? ` → <strong>${REL[b + 2]}</strong>` : ', sin cambios'}</small></div></li>`; }).join('');
@@ -1369,6 +1443,7 @@ function cierre() {
     <h1 id="cierreT">Fin del día <em>«${esc(CAP.titulo)}»</em></h1>
     <p class="cierre__lead">${nombre ? esc(nombre) + ': ' : ''}${esc(CAP.lead || '')}</p></div>
     <figure class="recorte" style="margin:0"><img src="${S.med.etica >= 50 && S.med.personas >= 50 ? azar(CELEBRA) : 'assets/esc/escalera.webp'}" alt=""></figure></div>
+    <div class="nube" data-nube hidden></div>
     ${QUIZ.length ? `<div class="prueba"><img src="assets/esc/logro.webp" alt=""><div><h2>Ponte a prueba</h2><p>${QUIZ.length} preguntas rápidas sobre lo que viviste hoy. ${SEG} segundos cada una: mientras más rápido, más puntos.</p><span class="record" id="pruebaRec"></span></div><button class="btn" type="button" id="abrirReto">Empezar el reto</button></div>` : ''}
     <h2>Cómo terminó tu día</h2>
     <div class="seis">${Object.keys(S.med).map(k => `<div class="med"><b>${MED[k][0]}<span>${S.med[k]}</span></b><i style="--s:${S.med[k] / 100};--c:${MED[k][1]}"></i><small>${lectura[k]}</small></div>`).join('')}</div>
@@ -1391,6 +1466,7 @@ function cierre() {
   kusi(S.med.etica >= 50 && S.med.personas >= 50 ? 'celebra' : 'animo', `${CAP.titulo}: listo. ¿Te animas a ponerte a prueba?`);
   $('abrirReto')?.addEventListener('click', reto);
   conectarBru();
+  pintarNube();
   $('guardar').addEventListener('click', () => { try { localStorage.setItem(kRef, $('refl').value); } catch {} $('reflOk').textContent = 'Guardado en este dispositivo.'; });
   $('refl').addEventListener('input', () => ($('reflOk').textContent = ''));
   $('repetir')?.addEventListener('click', () => location.reload());
@@ -1412,15 +1488,42 @@ $('entrar').textContent = CAP.boton || 'Empezar el día';
 if (n > 1 && !prev) { $('iniAviso').hidden = false; $('iniAviso').textContent = `No encontramos tus decisiones del día ${n - 1} en este dispositivo. Empezarás desde un punto neutral.`; }
 else if (prev) { $('iniAviso').hidden = false; $('iniAviso').textContent = `Tus decisiones del día ${n - 1} vienen contigo: medidores, relaciones, chats y correos.`; }
 S.visitas = [ESCENAS.findIndex(cumple)];
-pintarCielo(M0); pintarCartera(); pintarPersonas(); pintarMeds(escenaDe(0).show); pintarBandeja(0); pintarEscena(); pintarBadges();
+// ¿Quedó un día a medias en este navegador (o en tu cuenta)? Lo retomamos donde lo dejaste.
+const PARCIAL = leerParcial();
+if (PARCIAL) {
+  Object.assign(S.med, PARCIAL.med); Object.assign(S.rel, PARCIAL.rel);
+  S.flags = new Set(PARCIAL.flags);
+  PARCIAL.cartera.forEach(({ id, e }) => { const c = S.cartera.find(x => x.id === id); if (c) c.e = e; });
+  cambiados = PARCIAL.cambiados || [];
+  S.visitas = PARCIAL.visitas; S.actual = S.viendo = Math.min(PARCIAL.actual, S.visitas.length - 1);
+  S.hechos = PARCIAL.hechos.map(h => h || undefined);
+  BUZON.splice(0, BUZON.length, ...PARCIAL.wsp); MAILS.splice(0, MAILS.length, ...PARCIAL.mail);
+  Object.assign(CHATS, PARCIAL.chats); Object.assign(leidos, PARCIAL.leidos);
+  WSP.forEach((m, i) => { if (PARCIAL.okW.includes(i)) m._ok = true; });
+  CORREOS.forEach((m, i) => { if (PARCIAL.okC.includes(i)) m._ok = true; });
+  Object.entries(PARCIAL.mailIds || {}).forEach(([i, id]) => { ESCENAS[i].mailId = id; });
+  mid = PARCIAL.mid || 0; ahora = Math.max(M0, PARCIAL.ahora || M0);
+  const dec = S.hechos.filter(Boolean).length;
+  $('iniAviso').hidden = false;
+  $('iniAviso').textContent = `Retomas donde lo dejaste: ${dec} ${dec === 1 ? 'decisión tomada' : 'decisiones tomadas'} en este día. Tus medidores, chats y correos siguen como estaban.`;
+  $('entrar').textContent = 'Retomar el día';
+  $('reiniciar').hidden = false;
+  $('reiniciar').addEventListener('click', () => { try { localStorage.setItem(PKEY, JSON.stringify({ v: 1, fin: true, at: Date.now() })); } catch {} location.reload(); });
+}
+const escenaAct = escenaDe(S.actual);
+pintarNube();
+pintarCielo(PARCIAL ? ahora : M0); pintarCartera(); pintarPersonas(); pintarMeds(escenaAct.show); pintarBandeja(PARCIAL ? -1 : 0); pintarEscena(); pintarBadges();
 const ini = $('inicio');
-if (!reduced) { let m = M0; const iv = setInterval(() => { m++; if (!$('iniReloj')) return clearInterval(iv); $('iniReloj').textContent = fmt(m); if (m >= mins(escenaDe(0).t)) clearInterval(iv); }, 60); }
-else $('iniReloj').textContent = escenaDe(0).t;
+const horaIni = PARCIAL ? fmt(ahora) : escenaDe(0).t;
+if (!reduced) { let m = M0; const iv = setInterval(() => { m++; if (!$('iniReloj')) return clearInterval(iv); $('iniReloj').textContent = fmt(m); if (m >= mins(horaIni)) clearInterval(iv); }, 60); }
+else $('iniReloj').textContent = horaIni;
 $('entrar').focus();
 $('entrar').addEventListener('click', () => {
   ac(); ini.classList.add('fuera'); setTimeout(() => ini.remove(), reduced ? 0 : 1000);
+  if (PARCIAL) { irHora(fmt(ahora)); kusi('animo', `${nombre ? '¡' + nombre + ', c' : '¡C'}ontinuamos! Sigues justo donde lo dejaste.`); return; }
   irHora(escenaDe(0).t); llegaEscena(escenaDe(0));
   kusi('animo', CAP.kusi || `${nombre ? '¡' + nombre + ', h' : '¡H'}oy empiezas! Te acompaño todo el día.`);
+  guardarParcial();
 });
 
 // Revisión interna: #c1-d5 avanza 5 escenas (-m abre el análisis, -w el WhatsApp, -e el correo, -q el cierre, -qq el reto).

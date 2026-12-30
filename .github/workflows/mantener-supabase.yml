@@ -11,6 +11,6 @@ jobs:
     steps:
       - name: Consultar la tabla config
         run: |
-          curl -fsS "https://klrwjnrrmyeflhtmxule.supabase.co/rest/v1/config?select=clave&limit=1" \
-            -H "apikey: sb_publishable_luxgr3u7n4XXjtNBRz14jA_YDbgljQc" \
-            -H "Authorization: Bearer sb_publishable_luxgr3u7n4XXjtNBRz14jA_YDbgljQc" > /dev/null
+          curl -fsS "https://hjqrxcimnugazhsbxnfs.supabase.co/rest/v1/config?select=clave&limit=1" \
+            -H "apikey: sb_publishable_-O0659xQALC4JRwGQsFQNw_q1c-PAax" \
+            -H "Authorization: Bearer sb_publishable_-O0659xQALC4JRwGQsFQNw_q1c-PAax" > /dev/null

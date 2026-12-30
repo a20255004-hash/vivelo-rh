@@ -2,8 +2,8 @@
 // Sin cuenta, todo sigue funcionando en el navegador. Con cuenta, el progreso se sincroniza entre dispositivos.
 // La clave publicable es pública por diseño: la seguridad la dan las políticas RLS de la base de datos.
 
-const SUPABASE_URL = 'https://klrwjnrrmyeflhtmxule.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_luxgr3u7n4XXjtNBRz14jA_YDbgljQc';
+const SUPABASE_URL = 'https://hjqrxcimnugazhsbxnfs.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_-O0659xQALC4JRwGQsFQNw_q1c-PAax';
 const SOLO_LOCAL = ['vivelo-tema', 'vivelo-sonido', 'vivelo-sesion'];
 const esNube = k => k.startsWith('vivelo-') && !SOLO_LOCAL.includes(k);
 
