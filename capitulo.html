@@ -41,7 +41,7 @@ button{font:inherit;color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* Barra superior */
-.bar{height:68px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:18px;align-items:center;padding:0 20px;color:var(--sky-ink)}
+.bar{height:68px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:18px;align-items:center;padding:0 20px;color:var(--sky-ink)}
 .bar__izq{display:flex;align-items:center;gap:14px;min-width:0}
 .salir{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;font-weight:500;opacity:.85}
 .bar__cap{font:800 18px/1 var(--f-display);letter-spacing:-.02em;white-space:nowrap;margin:0}
@@ -550,11 +550,12 @@ dialog.glo::backdrop{background:rgba(15,42,61,.5)}
 /* Responsive */
 .movil{display:none}
 @media (max-width:1180px){.med{width:92px}.bar{gap:12px}.bar__cap span{display:none}}
+@media (max-width:1320px){.bar .vl-lang{padding:3px}.bar .vl-lang button[aria-pressed="true"]{display:none}}
 @media (max-width:1100px){.mesa{grid-template-columns:250px minmax(0,1fr)}.lado{display:none}.lado.abierto{display:block;position:fixed;right:12px;top:80px;bottom:80px;width:min(340px,92vw);z-index:30}.movil{display:flex}}
 @media (max-width:760px){
   body{overflow:auto}
-  .bar{position:sticky;top:0;z-index:15;height:auto;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;row-gap:10px;column-gap:10px;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"izq izq tools" "reloj meds meds";background:var(--sky);transition:background 1.4s ease}
-  .bar__izq{grid-area:izq}.tools{grid-area:tools}.reloj{grid-area:reloj}.meds{grid-area:meds;gap:8px}
+  .bar{position:sticky;top:0;z-index:15;height:auto;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;row-gap:10px;column-gap:10px;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"izq izq lang tools" "reloj meds meds meds";background:var(--sky);transition:background 1.4s ease}
+  .bar__izq{grid-area:izq}.bar .vl-lang{grid-area:lang}.tools{grid-area:tools}.reloj{grid-area:reloj}.meds{grid-area:meds;gap:8px}
   .reloj__pista,.reloj__fin{display:none}.reloj time{font-size:18px;min-width:0}
   .med{flex:1;width:auto}.med b{font-size:11.5px}
   .tool{width:40px;height:40px}

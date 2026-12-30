@@ -60,7 +60,7 @@ export const DOCS = [
       ['D.S. 005-2012-TR', L('Reglamento de la Ley 29783.', 'Regulations of Law 29783.')],
       ['R.M. 050-2013-TR', L('Formatos referenciales de los registros obligatorios del sistema de gestión de SST; su guía referencial define exposición y severidad.', 'Reference formats for the mandatory records of the OSH management system; its reference guide defines exposure and severity.')],
     ],
-    xlsx: { archivo: 'assets/plantillas/matriz-iperc.xlsx', n: L('Matriz IPERC en Excel', 'IPERC matrix in Excel'), d: L('6 tareas de una constructora ficticia, nivel de riesgo y prioridad con colores, criterios de puntuación y gráfico. Cambias los índices amarillos y todo se recalcula.', '6 tasks of a fictional construction company, risk level and priority with colors, scoring criteria and a chart. Change the yellow indexes and everything recalculates.'), hojas: ['IPERC', 'Criterios'] },
+    xlsx: { archivo: 'assets/plantillas/matriz-iperc.xlsx', n: L('Matriz IPERC en Excel', 'IPERC matrix in Excel'), d: L('Catorce tareas evaluadas, mapa de riesgos, plan de acción y criterios de puntuación. Cambias las celdas amarillas y todo se recalcula.', 'Fourteen assessed tasks, a risk map, an action plan and scoring criteria. Change the yellow cells and everything recalculates.'), hojas: ['Empieza aquí', 'Matriz', 'Mapa de riesgos', 'Plan de acción', 'Criterios', 'Errores frecuentes'] },
     puestos: ['asistente-sst', 'supervisor-sst', 'generalista-campo'],
   },
 
@@ -110,7 +110,7 @@ export const DOCS = [
       ['Ley 25129', L('Asignación familiar: 10 % de la remuneración mínima vital.', 'Family allowance: 10% of the minimum wage.')],
       ['Ley 26790, art. 6', L('EsSalud: 9 % a cargo del empleador.', 'EsSalud: 9% paid by the employer.')],
     ],
-    xlsx: { archivo: 'assets/plantillas/boleta-de-pago.xlsx', n: L('Boleta y cálculo de remuneración', 'Payslip and pay calculation'), d: L('Sueldo, asignación familiar, horas extra, bonificación, AFP u ONP, neto y EsSalud, con gráfico.', 'Salary, family allowance, overtime, bonus, AFP or ONP, net pay and EsSalud, with a chart.'), hojas: ['Boleta', 'Gráfico'] },
+    xlsx: { archivo: 'assets/plantillas/boleta-de-pago.xlsx', n: L('Boleta y cálculo de remuneración', 'Payslip and pay calculation'), d: L('Calculadora de neto y EsSalud, planilla de 10 trabajadores con casos distintos y una boleta que cambia al elegir el nombre.', 'Net pay and EsSalud calculator, a 10-person payroll with different cases and a payslip that changes with the name you pick.'), hojas: ['Empieza aquí', 'Calculadora', 'Planilla', 'Boleta', 'Errores frecuentes'] },
     puestos: ['asistente-personal', 'asistente-planillas', 'analista-planillas'],
   },
 
@@ -167,7 +167,7 @@ export const DOCS = [
       ['Ley 30334', L('Bonificación extraordinaria (9 %, o 6.75 % con EPS).', 'Extraordinary bonus (9%, or 6.75% with a private health plan).')],
       ['D.Leg. 713', L('Vacaciones: art. 22 (truncas) y art. 23 (vencidas e indemnización).', 'Vacation: art. 22 (pro-rata) and art. 23 (unused and indemnity).')],
     ],
-    xlsx: { archivo: 'assets/plantillas/liquidacion.xlsx', n: L('Liquidación en Excel', 'Final settlement in Excel'), d: L('Caso completo al cese con CTS, gratificación, vacaciones, indemnización y descuentos.', 'Full separation case with CTS, bonus, vacation, indemnity and deductions.'), hojas: ['Liquidación'] },
+    xlsx: { archivo: 'assets/plantillas/liquidacion.xlsx', n: L('Liquidación en Excel', 'Final settlement in Excel'), d: L('CTS, gratificación y vacaciones truncas, cinco salidas comparadas y la lista de lo que se entrega el último día.', 'Pro-rata CTS, bonus and vacation, five exits compared and a list of what is handed over on the last day.'), hojas: ['Empieza aquí', 'Calculadora', 'Cinco salidas', 'Lista de salida', 'Errores frecuentes'] },
     puestos: ['analista-relaciones', 'jefe-relaciones-laborales', 'analista-planillas'],
   },
 
@@ -219,7 +219,7 @@ export const DOCS = [
       ['Ley 30334', L('Bonificación extraordinaria y reglas de la CTS.', 'Extraordinary bonus and CTS rules.')],
       ['D.S. 001-97-TR', L('TUO de la Ley de CTS: arts. 18 y 21.', 'Consolidated CTS Law: arts. 18 and 21.')],
     ],
-    xlsx: { archivo: 'assets/plantillas/gratificacion-y-cts.xlsx', n: L('Gratificación y CTS en Excel', 'Bonus and CTS in Excel'), d: L('Cálculo semestral con meses trabajados y gráfico de beneficios.', 'Half-year calculation with months worked and a benefits chart.'), hojas: ['Gratificación y CTS', 'Datos'] },
+    xlsx: { archivo: 'assets/plantillas/gratificacion-y-cts.xlsx', n: L('Gratificación y CTS en Excel', 'Bonus and CTS in Excel'), d: L('Calculadora con bonificación extraordinaria, ocho casos resueltos y calendario de pagos.', 'Calculator with the extraordinary bonus, eight solved cases and a payment calendar.'), hojas: ['Empieza aquí', 'Calculadora', 'Ocho casos', 'Calendario', 'Errores frecuentes'] },
     puestos: ['asistente-planillas', 'analista-compensaciones', 'generalista'],
   },
 
@@ -272,7 +272,7 @@ export const DOCS = [
       ['Ley 26772', L('Prohíbe ofertas de empleo con requisitos que alteren la igualdad de oportunidades.', 'Prohibits job offers with requirements that alter equal opportunity.')],
       ['Ley 30709', L('Prohíbe la discriminación remunerativa entre mujeres y hombres.', 'Prohibits pay discrimination between women and men.')],
     ],
-    xlsx: { archivo: 'assets/plantillas/perfil-del-puesto.xlsx', n: L('Perfil del puesto en Excel', 'Job profile in Excel'), d: L('Un ejemplo completo (supervisor de almacén) y una hoja en blanco; revisa que tenga de 5 a 7 funciones y que no discrimine.', 'A complete example (warehouse supervisor) and a blank sheet; it checks for 5 to 7 duties and for non-discrimination.'), hojas: ['Ejemplo', 'En blanco'] },
+    xlsx: { archivo: 'assets/plantillas/perfil-del-puesto.xlsx', n: L('Perfil del puesto en Excel', 'Job profile in Excel'), d: L('Dos ejemplos completos (almacén y clínica), una hoja en blanco y ocho preguntas para no discriminar.', 'Two full examples (warehouse and clinic), a blank sheet and eight questions to avoid discrimination.'), hojas: ['Empieza aquí', 'Almacén', 'Clínica', 'En blanco', 'Revisión', 'Errores frecuentes'] },
     puestos: ['analista-seleccion', 'generalista', 'analista-compensaciones'],
   },
 
@@ -321,7 +321,7 @@ export const DOCS = [
       ['Ley 29733', L('Protección de datos personales: custodia y acceso restringido.', 'Personal data protection: custody and restricted access.')],
       ['Ley 29783', L('SST: inducción y examen médico ocupacional.', 'OSH: induction and occupational medical exam.')],
     ],
-    xlsx: { archivo: 'assets/plantillas/legajo-del-trabajador.xlsx', n: L('Lista de control del legajo', 'File checklist'), d: L('20 documentos por etapa con estado, vencimientos, avance y mensaje de alerta.', '20 documents by stage with status, expirations, progress and an alert message.'), hojas: ['Legajo'] },
+    xlsx: { archivo: 'assets/plantillas/legajo-del-trabajador.xlsx', n: L('Lista de control del legajo', 'File checklist'), d: L('Veinte documentos por etapa con alertas de vencimiento, un tablero de diez personas y lo que no se debe guardar.', 'Twenty documents by stage with expiry alerts, a ten-person dashboard and what should not be kept.'), hojas: ['Empieza aquí', 'Legajo', 'Tablero', 'Qué no guardar', 'Errores frecuentes'] },
     puestos: ['asistente-personal', 'asistente-rrhh', 'generalista'],
   },
 
@@ -368,7 +368,7 @@ export const DOCS = [
       ['D.S. 018-2007-TR', L('Planilla Electrónica: T-Registro y PLAME.', 'Electronic Payroll: T-Registro and PLAME.')],
       ['SUNAT', L('Cronograma de vencimientos mensuales según el último dígito del RUC.', 'Monthly due-date schedule by last RUC digit.')],
     ],
-    xlsx: { archivo: 'assets/plantillas/cierre-de-planilla.xlsx', n: L('Lista de cierre y conciliación', 'Close checklist and reconciliation'), d: L('12 verificaciones con avance y semáforo, más una hoja que compara planilla y PLAME.', '12 checks with progress and traffic lights, plus a sheet comparing payroll and PLAME.'), hojas: ['Lista de cierre', 'Conciliación'] },
+    xlsx: { archivo: 'assets/plantillas/cierre-de-planilla.xlsx', n: L('Lista de cierre y conciliación', 'Close checklist and reconciliation'), d: L('Catorce pasos con responsable, variaciones de sueldo de un mes a otro y conciliación con la PLAME.', 'Fourteen steps with an owner, month-to-month pay changes and a PLAME reconciliation.'), hojas: ['Empieza aquí', 'Lista de cierre', 'Variaciones', 'Conciliación', 'Errores frecuentes'] },
     puestos: ['asistente-personal', 'asistente-planillas', 'analista-planillas'],
   },
 
@@ -416,7 +416,7 @@ export const DOCS = [
     base: [
       ['D.S. 010-2003-TR', L('TUO de la Ley de Relaciones Colectivas de Trabajo.', 'Consolidated Collective Labor Relations Law.')],
     ],
-    xlsx: { archivo: 'assets/plantillas/pliego-de-reclamos.xlsx', n: L('Cuadro de peticiones y costeo', 'Request and costing table'), d: L('Costo anual por petición, porcentaje del total, postura, prioridad y gráfico.', 'Annual cost per request, share of total, position, priority and a chart.'), hojas: ['Pliego'] },
+    xlsx: { archivo: 'assets/plantillas/pliego-de-reclamos.xlsx', n: L('Cuadro de peticiones y costeo', 'Request and costing table'), d: L('Costeo de diez pedidos, tres escenarios comparados y bitácora de reuniones.', 'Costing of ten requests, three scenarios compared and a meeting log.'), hojas: ['Empieza aquí', 'Costeo', 'Escenarios', 'Bitácora', 'Errores frecuentes'] },
     puestos: ['analista-relaciones', 'jefe-relaciones-laborales', 'abogado-laboralista'],
   },
 

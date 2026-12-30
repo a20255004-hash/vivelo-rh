@@ -13,7 +13,7 @@ foreach ($f in 'foto\mesa-papeles', 'foto\cv-mano', 'foto\supervisa', 'foto2\acu
 $xl = New-Object -ComObject Excel.Application; $xl.Visible = $false; $xl.DisplayAlerts = $false; $xl.ScreenUpdating = $false
 try {
   $SEP = $xl.International(5) # Range('A1:A3,C1:C3') exige el separador de listas de este Windows
-  foreach ($a in 'base', 'planillas', 'otras') {
+  foreach ($a in 'base', 'planillas', 'otras', 'biblioteca') {
     $src = [IO.File]::ReadAllText("$RAIZ\scripts\plantillas\$a.ps1", [Text.Encoding]::UTF8)
     $src = [regex]::Replace($src, '(?<=Range\([''"])[^''"]*:[^''"]*,[^''"]*(?=[''"]\))', { param($m) $m.Value.Replace(',', $SEP) })
     . ([ScriptBlock]::Create($src))
