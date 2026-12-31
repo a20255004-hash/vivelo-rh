@@ -283,7 +283,7 @@ export const ESCENAS = [
       { id: 'b', label: 'Hacer lo que pide: son solo 31, las personas igual recibirán su boleta, y es mejor no darle a SUNAFIL otro motivo.',
         res: { q: 'riesgosa', fx: { etica: -8, cumplimiento: -6, confianza: 2 }, flags: ['constancias_falsas'], cartera: { constancias: '900 de 900 · 31 con firma de caporales', carpeta: 'Constancias con firma ajena' },
           responde: 'Ricardo: listo, hablo con los caporales. Mañana queda al 100 %.',
-          out: 'Teresa firma tres mirándote fija. «¿Segura, señorita?» Fidel se niega a firmar por nadie: «El ingeniero Ángel me dijo que no arregle lo que no pueda probar».',
+          out: 'Teresa firma tres mirándote fija. «¿Segura, señorita?» Fidel se niega a firmar por nadie: «Don Ángel me dijo que no arregle lo que no pueda probar».',
           pro: { ok: 'El número se ve perfecto.', risk: 'La inspectora ya entrevistó gente y tiene el padrón. Una firma ajena en una constancia es un documento falso, y arrastra a Teresa y a ti.' },
           kusi: ['triste', 'Esa firma no es de ellas…'] } },
     ],

@@ -113,7 +113,7 @@ export const ESCENAS = [
       { id: 'a', label: 'Recomendar exonerar el preaviso con un plan: lunes y martes Ángel enseña a Fidel en la 12, y el miércoles entrega todo con cargo.',
         res: { q: 'buena', fx: { personas: 4, cumplimiento: 3, confianza: 2 }, rel: { raul: 1, monica: 1 }, flags: ['exonerado_plan', 'fidel_supervisor'], cartera: { preaviso: 'Exonerado con traspaso de dos días', cuadrilla12: 'Fidel a cargo desde el miércoles' },
           responde: 'Mónica: recomiendo exonerar el preaviso de Ángel con dos días de traspaso a Fidel Choque, que conoce la cuadrilla. Retenerlo 30 días a la fuerza en pleno pico nos da un supervisor desmotivado; soltarlo sin plan nos deja sin nadie. Le respondemos hoy por escrito.',
-          out: 'Mónica lo lleva a Ricardo. Él refunfuña: «¿Un cosechador de supervisor?». Raúl lo interrumpe: «Fidel sabe más que muchos ingenieros». Se aprueba.',
+          out: 'Mónica lo lleva a Ricardo. Él refunfuña: «¿Un cosechador de supervisor?». Raúl lo interrumpe: «Fidel sabe más que muchos ingenieros». Se aprueba. Dos de los cosechadores más antiguos dejan de saludar a Fidel esa misma tarde.',
           pro: { ok: 'Conviertes una salida en un traspaso y respondes por escrito, sin dejar que el silencio decida.', risk: 'Fidel asume en dos días un puesto que Ángel aprendió en años. Tendrás que acompañarlo.', info: 'Si Fidel asume más responsabilidad, revisa su categoría y su remuneración.' },
           kusi: ['feliz', '¡Se va bien y la 12 no queda sola!'] } },
       { id: 'b', label: 'Hacerle caso a Ricardo y rechazar por escrito la exoneración: la empresa tiene derecho a los 30 días y hoy los necesita.',

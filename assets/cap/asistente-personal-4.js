@@ -156,7 +156,7 @@ export const ESCENAS = [
           kusi: ['pensando', 'Generoso… pero ¿lo decidió alguien?'] } },
       { id: 'c', label: 'Dejar el turno noche para la siguiente quincena: no llegó antes del corte de incidencias y la regla del corte es para todos.',
         res: { q: 'riesgosa', fx: { cumplimiento: -5, personas: -4, tiempo: 3 }, flags: ['nocturno_pendiente'], cartera: { nocturno: 'Pendiente para la quincena 2' },
-          out: 'El corte se respeta. El jueves, 23 personas cobrarán menos que el mínimo nocturno. Lucía se encoge de hombros: «Yo avisé».',
+          out: 'El corte se respeta. Mañana, 23 personas cobrarán menos que el mínimo nocturno. Lucía se encoge de hombros: «Yo avisé».',
           pro: { ok: 'Respetas el calendario.', risk: 'El corte ordena el trabajo de Planillas, pero no está por encima de un mínimo legal. Pagar menos que el mínimo, aunque sea una quincena, es pagar menos que el mínimo.' },
           kusi: ['preocupado', 'El corte no puede ganarle a la ley.'] } },
     ],
@@ -234,7 +234,7 @@ export const ESCENAS = [
   },
   {
     id: 'e6', t: '16:15', ch: 'documento', who: null, titulo: 'El resumen para aprobar', banner: 'assets/foto/mesa-papeles.webp', show: ['calidad', 'cumplimiento', 'etica'],
-    body: () => `<p>Antes de llevar el resumen de la planilla a firma, lo revisas una última vez con un resaltador. <mark class="clave">Lo que se firme aquí es lo que cobrarán 900 personas el jueves</mark>.</p>`,
+    body: () => `<p>Antes de llevar el resumen de la planilla a firma, lo revisas una última vez con un resaltador. <mark class="clave">Lo que se firme aquí es lo que cobrarán 900 personas mañana</mark>.</p>`,
     type: 'flag', prompt: 'Marca lo que no debería aprobarse así.',
     doc: { t: 'Resumen de planilla · 1.ª quincena de campaña', sub: 'Agrícola Valle Verde S.A.C. · 900 trabajadores' },
     lines: [

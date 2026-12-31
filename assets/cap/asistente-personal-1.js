@@ -191,7 +191,7 @@ export const ESCENAS = [
     body: () => `<p>A la hora del almuerzo se forma una fila en la ventanilla. Yolanda Quispe, en su tercera campaña, pone sobre el mostrador una boleta doblada en cuatro.</p><p>«Señorita, en la campaña pasada <mark class="clave">no me pagaron mis vacaciones truncas</mark>. Ya vine tres veces. Si esta vez reclamo, ¿me van a volver a llamar el próximo año?»</p>`,
     type: 'choice', dilema: true,
     choices: [
-      { id: 'a', label: 'Anotar su caso con su DNI, buscar su liquidación y comprometerte a darle una respuesta el viernes.',
+      { id: 'a', label: 'Anotar su caso con su DNI, buscar su liquidación y comprometerte a darle una respuesta el miércoles.',
         res: { q: 'buena', fx: { personas: 5, etica: 3, tiempo: -2 }, rel: { yolanda: 1 }, flags: ['yolanda_escuchada'], cartera: { reclamos: '15 reclamos registrados con fecha de respuesta' },
           out: 'Buscas en el sistema: su liquidación de marzo no incluye vacaciones truncas. Le dices que lo revisarás con Mónica y le darás respuesta el miércoles. Yolanda dobla su boleta otra vez, ahora más despacio.',
           pro: { ok: 'Registras, verificas y das una fecha. Y le dejas claro que reclamar no afecta su próxima contratación.', risk: 'Ahora tienes que cumplir el miércoles.', info: 'Si una liquidación falló, revisa si es un caso aislado o un error de todas las liquidaciones de marzo.' },
