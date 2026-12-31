@@ -197,7 +197,7 @@ export const ESCENAS = [
   },
   {
     id: 's5', t: '14:10', ch: 'whatsapp', who: null, titulo: 'La meta de mañana', banner: 'assets/foto2/pasillo.webp', lugar: 'Pasillo de la sede, con un plátano de almuerzo', show: ['personas', 'confianza', 'tiempo'],
-    body: (n, F) => `<p>El almuerzo se redujo a un plátano en el pasillo: la reunión con Mario se alargó y Legal te esperaba. Sandra te pregunta otra vez por su meta.${F.has('sandra_dudosa') ? ' Ayer no supiste qué decirle.' : ''}</p><p>Si mañana los asesores pierden tres horas de calle y la meta sigue igual, <mark class="clave">van a estar en el taller mirando el reloj</mark>.</p>`,
+    body: (n, F) => `<p>El almuerzo se redujo a un plátano en el pasillo: la reunión con Mario se alargó y Legal te esperaba. Sandra te pregunta otra vez por su meta.${F.has('sandra_dudosa') ? ' Ayer no supiste qué decirle.' : ''}</p><p>Si mañana los asesores pierden media mañana de calle y la meta sigue igual, <mark class="clave">van a estar en el taller mirando el reloj</mark>.</p>`,
     type: 'compose', enviaA: 'victor', para: 'Para: Víctor Alvarado · Gerente regional', boton: 'Enviar el WhatsApp',
     prompt: 'Arma tu mensaje eligiendo una frase de cada parte.',
     slots: [

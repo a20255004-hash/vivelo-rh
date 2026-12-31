@@ -143,7 +143,7 @@ export const ESCENAS = [
     choices: [
       { id: 'a', label: 'Proponerle un trato: que acompañen dentro de sus propias visitas, solo dos mañanas, y que los créditos que coloque el asesor acompañado también cuenten para la meta de Sandra y de Don Aurelio.',
         res: { q: 'buena', fx: { confianza: 4, personas: 3, calidad: 2 }, rel: { victor: 1, sandra: 1 }, flags: ['victor_trato'], cartera: { victor: 'Trato: 2 mañanas, colocaciones compartidas', acompanamiento: 'Aprobado por Víctor' },
-          out: 'Víctor saca la calculadora del celular. «Si el nuevo coloca acompañado, Sandra no pierde. Ya. Dos mañanas. Pero si la colocación baja, se acaba.»',
+          out: 'Víctor saca la calculadora del celular. «Si el nuevo coloca acompañado, Sandra no pierde. Ya. Dos mañanas. Pero si la colocación baja, se acaba.» Lo apunta en su calendario con la fecha. No se le va a olvidar.',
           pro: { ok: 'Diseñas un acuerdo que protege su indicador y premia a quien enseña.', risk: 'Te comprometes a que la colocación no baje, y eso no depende solo de ti.', info: 'Pide que el trato quede por correo, con copia a Lorena.' },
           kusi: ['celebra', 'Ganaron todos. ¡Qué bacán!'] } },
       { id: 'b', label: 'Decirle que lo vas a escalar: Lorena hablará con la Gerencia General para que lo ordene.',

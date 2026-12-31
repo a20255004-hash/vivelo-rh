@@ -114,7 +114,7 @@ export const ESCENAS = [
     choices: [
       { id: 'a', label: 'Agradecerle y devolverle el sobre: mientras evalúas su propuesta no puedes aceptar beneficios. Contárselo a Lorena.',
         res: { q: 'buena', fx: { etica: 5, confianza: 2 }, rel: { ronald: -1, lorena: 1 }, flags: ['regalo_rechazado'],
-          out: 'Ronald sonríe sin incomodarse: «Te entiendo, te entiendo». Guarda el sobre. Le escribes a Lorena apenas sales; ella responde que hiciste bien.',
+          out: 'Ronald sonríe, pero ya no termina su alfajor: «Te entiendo, te entiendo». Guarda el sobre. Le escribes a Lorena apenas sales; ella responde que hiciste bien.',
           pro: { ok: 'Rechazar a tiempo y avisar protege tu decisión, aunque al final elijas a Ronald.', risk: 'Ronald puede enfriarse, y es un proveedor útil para otras cosas.', info: 'Revisa el código de ética de tu empresa: casi todos regulan los regalos de proveedores.' },
           kusi: ['celebra', 'Elegir con las manos libres. ¡Así!'] } },
       { id: 'b', label: 'Aceptarlo: es formación, te hará mejor profesional y eso también beneficia a Chimú.',
