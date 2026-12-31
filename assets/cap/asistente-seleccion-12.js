@@ -16,6 +16,7 @@ export const CAP = {
   apertura: 'Han pasado tres semanas. El piso 4 está abierto y huele a pintura y a caldo. De las sesenta que entraron, siete ya no están. A las seis y diez alguien te espera sentado en la puerta de tu oficina.', boton: 'Abrir la oficina',
   kusi: 'Hoy hay cosas que no pueden esperar a que tomes café.',
   lead: 'Corriste cuando había que correr, hiciste tarde una pregunta que debiste hacer en la segunda semana y aprendiste que saber algo y poder decirlo son cosas distintas.',
+  fotoFin: 'assets/foto/mentora.webp',
   reflexion: '¿Qué dejaste pendiente alguna vez porque nadie te lo reclamó?',
   siguiente: { n: 13, titulo: 'Las que se quedaron', dia: 'Semana 15, viernes' },
   rel: { elvira: 0, rosario: 0, maritza: -1 },

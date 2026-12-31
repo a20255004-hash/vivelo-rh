@@ -19,6 +19,7 @@ export const CAP = {
   apertura: 'Tres meses. Llueve en Arequipa, que no sabe muy bien qué hacer con la lluvia. El lunes el primer grupo termina su periodo de prueba, y a ti te toca mirar la lista con otros ojos.', boton: 'Abrir la lista del primer día',
   kusi: 'Hoy se ve qué elegiste. Y qué no podías saber. ¡Dale!',
   lead: 'Separaste un prejuicio de un hecho, repartiste algo que no alcanzaba, dejaste ir al mejor de los 96 y no buscaste reemplazo para alguien que no se había ido.',
+  fotoFin: 'assets/foto2/caminan.webp',
   reflexion: '¿Qué persona de esta historia te hizo cambiar de opinión?',
   siguiente: { n: 14, titulo: 'La silla de Milena', dia: 'Semana 16, lunes' },
   rel: { rosario: 0, maritza: 0 },

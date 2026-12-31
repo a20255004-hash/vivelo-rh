@@ -202,7 +202,7 @@ export const ESCENAS = [
           out: 'Lo borran, pero varios ya lo descargaron. El supervisor responde: «¿Y quién es la practicante para decirnos qué hacer?». Carla se entera por Don Teófilo.',
           pro: { ok: 'Actúas rápido.', risk: 'Usar el celular de otro y discutir en un grupo ajeno no resuelve el acceso ni la falta del supervisor.' },
           kusi: ['pensando', 'Rápido, pero no por el canal correcto.'] } },
-      { id: 'c', label: 'No hacer nada: no es tu grupo y hoy ya tienes bastante con el cierre.',
+      { id: 'c', label: 'Agradecerle a Hugo, pedirle que no lo reenvíe y verlo el lunes con Carla: hoy hay sueldos en juego.',
         res: { q: 'riesgosa', fx: { etica: -5, cumplimiento: -4 }, flags: ['filtracion_ignorada'],
           out: 'El archivo sigue en el grupo. Yesenia Condori, que tuvo un descanso por una cirugía, se entera por una compañera de que todos los supervisores lo saben.',
           pro: { ok: 'Te concentras en el cierre.', risk: 'Saber de una filtración de datos de salud y callar también es una decisión.' },

@@ -145,7 +145,7 @@ export const ESCENAS = [
     choices: [
       { id: 'a', label: 'Explicarle que la elección será al azar desde la planilla, en privado y sin supervisores, y que eso también lo protege a él.',
         res: { q: 'buena', fx: { etica: 5, cumplimiento: 4, personas: 2 }, rel: { teofilo: 0 }, flags: ['entrevistas_libres'], cartera: { entrevistas: '10 al azar, sala 2, sin supervisores' },
-          out: 'Don Teófilo guarda su lista, incómodo. La licenciada Salas sortea diez nombres de la planilla delante de ti. Salen Rosa, Faustina, Yesenia, Javier y seis más.',
+          out: 'Don Teófilo guarda su lista y no te vuelve a hablar en toda la mañana. La licenciada Salas sortea diez nombres de la planilla delante de ti. Salen Rosa, Faustina, Yesenia, Javier y seis más.',
           pro: { ok: 'Proteges la credibilidad de la auditoría y la libertad de las trabajadoras.', risk: 'Don Teófilo teme lo que puedan decir. Explícale que una queja escuchada hoy es un problema que se puede resolver.', info: 'Ofrécele recibir él también los resultados generales, sin nombres.' },
           kusi: ['animo', 'Al azar y sin miedo. ¡Así sí vale!'] } },
       { id: 'b', label: 'Aceptar su lista: conoce a su gente y no quieres otro conflicto con él hoy.',
@@ -211,7 +211,7 @@ export const ESCENAS = [
           out: 'Explicas lo que pasó, muestras lo que ya cambió y propones una fecha para lo que falta. La licenciada Salas anota: «Hallazgo con acción correctiva en curso». Carla te aprieta el brazo bajo la mesa.',
           pro: { ok: 'Un hallazgo reconocido con un plan creíble se cierra; uno negado se vuelve una segunda auditoría.', risk: 'Las fechas que prometes ahora tienen que cumplirse.', info: 'Separa lo que ya se corrigió de lo que falta: así se ve que el control existe.' },
           kusi: ['celebra', 'La verdad con un plan. ¡Qué bacán!'] } },
-      { id: 'b', label: 'Decir que fue un caso aislado de antes, que ya no pasa y que no hace falta anotarlo.',
+      { id: 'b', label: 'Explicar que la prueba ya no se pide, que fue un caso aislado, y pedirle que lo considere antes de anotarlo.',
         res: { q: 'riesgosa', fx: { confianza: -6, etica: -5 }, rel: { carla: -1 }, flags: ['hallazgo_negado'],
           out: 'La licenciada Salas cruza el dato con otros dos legajos y con una entrevista. No era aislado. Anota: «Respuesta de la empresa no coincide con la evidencia».',
           pro: { ok: 'Intentas proteger a la empresa.', risk: 'Negar ante un auditor algo que puede verificar destruye la credibilidad de todo lo demás.' },

@@ -1443,7 +1443,7 @@ function cierre() {
     <div class="cierre__top"><div><p class="cierre__dia">${esc(CAP.dia)} · ${horaC}</p>
     <h1 id="cierreT">Fin del día <em>«${esc(CAP.titulo)}»</em></h1>
     <p class="cierre__lead">${nombre ? esc(nombre) + ': ' : ''}${esc(CAP.lead || '')}</p></div>
-    <figure class="recorte" style="margin:0"><img src="${S.med.etica >= 50 && S.med.personas >= 50 ? azar(CELEBRA) : 'assets/esc/escalera.webp'}" alt=""></figure></div>
+    <figure class="recorte" style="margin:0"><img src="${CAP.fotoFin ? CAP.fotoFin : S.med.etica >= 50 && S.med.personas >= 50 ? azar(CELEBRA) : 'assets/esc/escalera.webp'}" alt=""></figure></div>
     <div class="nube" data-nube hidden></div>
     ${QUIZ.length ? `<div class="prueba"><img src="assets/esc/logro.webp" alt=""><div><h2>Ponte a prueba</h2><p>${QUIZ.length} preguntas rápidas sobre lo que viviste hoy. ${SEG} segundos cada una: mientras más rápido, más puntos.</p><span class="record" id="pruebaRec"></span></div><button class="btn" type="button" id="abrirReto">Empezar el reto</button></div>` : ''}
     <h2>Cómo terminó tu día</h2>
@@ -1464,7 +1464,7 @@ function cierre() {
   </div>`;
   $('cierre').classList.add('on'); $('cierre').scrollTop = 0; $('avisos').hidden = true; cerrarToast(); cerrarApp();
   pintarPrueba();
-  kusi(S.med.etica >= 50 && S.med.personas >= 50 ? 'celebra' : 'animo', `${CAP.titulo}: listo. ¿Te animas a ponerte a prueba?`);
+  kusi(!CAP.fotoFin && S.med.etica >= 50 && S.med.personas >= 50 ? 'celebra' : 'animo', `${CAP.titulo}: listo. ¿Te animas a ponerte a prueba?`);
   $('abrirReto')?.addEventListener('click', reto);
   conectarBru();
   pintarNube();
