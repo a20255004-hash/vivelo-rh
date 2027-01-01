@@ -149,7 +149,7 @@ export const ESCENAS = [
           kusi: ['celebra', '¡Prueba limpia y mirada amplia!'] } },
       { id: 'b', label: 'Pedir solo las marcaciones de Marcos: es su caso, no el de la línea. El video ya circuló; pedir que lo borren ahora no cambia nada.',
         res: { q: 'aceptable', fx: { calidad: 2, etica: -2 }, flags: ['marcaciones_vistas', 'video_circula'], cartera: { prueba: 'Marcaciones de Marcos; video sin resguardar' },
-          out: 'Milagros te manda el reporte en diez minutos: Marcos llevaba casi 24 horas en planta. El video, mientras tanto, sigue pasando de celular en celular.',
+          out: 'Milagros te manda el reporte en diez minutos: Marcos llevaba más de 21 horas en planta. El video, mientras tanto, sigue pasando de celular en celular.',
           pro: { ok: 'Confirmas un dato clave del caso.', risk: 'El video circulando expone a Marcos y le da al sindicato un argumento: «lo humillaron antes de escucharlo».' },
           kusi: ['pensando', 'Un dato clave… y un video suelto.'] } },
       { id: 'c', label: 'No pedir nada más: hay video y testigo. Buscar más datos solo demora el caso y le da argumentos al sindicato.',
@@ -217,7 +217,7 @@ export const ESCENAS = [
         q, fx: { calidad: q === 'buena' ? 5 : 1, etica: malas ? -5 : 2, tiempo: -1 }, rel: { arturo: q === 'buena' ? 1 : 0 },
         flags: picks.includes('rol') ? ['rol_pedido'] : [],
         cartera: { plan: q === 'buena' ? 'Plan: testigo, turnos y antecedentes' : 'Plan con vacíos' },
-        out: malas ? 'El doctor tacha una línea con el lapicero: «Esto no. Si el sindicato se entera de que averiguamos quiénes son sus amigos, nos comemos una denuncia».' : picks.includes('rol') ? 'El doctor asiente despacio: «Si resulta que lo hicimos quedarse 24 horas, el problema no es solo de Marcos». Se queda pensando.' : 'El doctor firma el plan: «Ordenado. Que mañana no nos falte nada».',
+        out: malas ? 'El doctor tacha una línea con el lapicero: «Esto no. Si el sindicato se entera de que averiguamos quiénes son sus amigos, nos comemos una denuncia».' : picks.includes('rol') ? 'El doctor asiente despacio: «Si resulta que lo hicimos quedarse 21 horas, el problema no es solo de Marcos». Se queda pensando.' : 'El doctor firma el plan: «Ordenado. Que mañana no nos falte nada».',
         pro: { ok: 'Un buen plan confirma los hechos y busca su contexto, sin espiar la vida privada ni la actividad sindical.', risk: 'Revisar redes o «quién es amigo de quién» convierte la investigación en persecución.', info: 'Lo que encuentres en el rol de turnos puede ser más importante que el video.' },
         kusi: [q === 'buena' ? 'feliz' : 'pensando', q === 'buena' ? '¡Plan con cabeza!' : '¿Eso investiga el hecho o a la persona?'],
       };
