@@ -121,7 +121,7 @@ export default {
    {id:"jor",text:"Jornada: 48 horas semanales en turnos rotativos, con un día de descanso semanal.",bad:false,why:"Correcto: dentro de la jornada máxima."},
    {id:"ren",text:"Por tratarse de un contrato temporal, el trabajador no percibirá gratificaciones, vacaciones ni CTS.",bad:true,why:"Falso e inválido: con contrato modal se tienen los mismos derechos y beneficios que con contrato indeterminado, en proporción al tiempo trabajado. Los derechos laborales no se renuncian."},
    {id:"emb",text:"El contrato se resolverá automáticamente si la trabajadora queda embarazada.",bad:true,why:"Cláusula discriminatoria y nula. Terminar el vínculo por embarazo está prohibido."},
-   {id:"reg",text:"El contrato se registrará ante la Autoridad Administrativa de Trabajo en el plazo de ley.",bad:false,why:"Correcto: los contratos modales se registran ante la autoridad de trabajo."},
+   {id:"reg",text:"El trabajador recibe una copia de su contrato firmado.",bad:false,why:"Correcto: el contrato temporal va por escrito y el trabajador se queda con su copia."},
    {id:"firm",text:"Se firma en dos ejemplares: uno para la empresa y otro para el trabajador.",bad:false,why:"Correcto: el trabajador debe recibir su copia."}]},
   fxBy:{buena:{cumplimiento:12,calidad:6},aceptable:{cumplimiento:3},riesgosa:{cumplimiento:-12,personas:-6}},
   sig:{nor:3,pro:2}, tags:["documentos","normativa"],

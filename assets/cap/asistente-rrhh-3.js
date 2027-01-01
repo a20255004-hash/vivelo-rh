@@ -7,7 +7,7 @@
 //   https://lpderecho.pe/jurisprudencia-articulo-57-tuo-decreto-legislativo-728-contrato-inicio-incremento-actividad/
 //   Modelo oficial en gob.pe: https://cdn.www.gob.pe/uploads/document/file/7780081/6570990-contrato_de_trabajo_por_inicio_de_nueva_actividad.pdf
 // - D.S. 003-97-TR, art. 72: los contratos sujetos a modalidad constan por escrito y por triplicado, con su duración
-//   y la causa objetiva. Art. 73: se presentan a la Autoridad Administrativa de Trabajo para su conocimiento y registro.
+//   y la causa objetiva. Desde noviembre de 2016 ya no es obligatorio presentarlos al Ministerio de Trabajo (D. Leg. 1246): https://noticierocontable.com/?p=5735
 // - Ley 29783, art. 35 c): adjuntar al contrato las recomendaciones de seguridad y salud en el trabajo.
 //   https://www.ugel02.gob.pe/sites/default/files/PRCCSST/ley29783.pdf
 // - RMV: S/ 1,230 desde el 1 de octubre de 2026 (D.S. 015-2026-TR), según la guía del proyecto.
@@ -236,7 +236,7 @@ export const ESCENAS = [
         { id: 'd3', t: 'Mandarle a Wilmer una foto de cada contrato firmado por WhatsApp.', ok: false, por: 'El contrato tiene datos personales y el sueldo: no viaja por WhatsApp.' },
       ] },
       { id: 'despues', t: 'Después de la firma', n: 2, ops: [
-        { id: 'p1', t: 'Preparar la presentación de los contratos a la Autoridad Administrativa de Trabajo para su registro.', ok: true, por: 'El art. 73 del D.S. 003-97-TR lo exige para los contratos sujetos a modalidad.' },
+        { id: 'p1', t: 'Anotar la fecha de vencimiento de cada contrato y una alerta 30 días antes.', ok: true, por: 'Si alguien sigue trabajando después del vencimiento sin renovación, el contrato pasa a ser indeterminado (D.S. 003-97-TR, art. 77 a).' },
         { id: 'p2', t: 'Dejar la copia de la empresa en el legajo y avisar a César que puede preparar el alta.', ok: true },
         { id: 'p3', t: 'Guardar todas las copias en RR.HH. «por si acaso».', ok: false, por: 'Una copia es de la persona.' },
       ] },
@@ -247,14 +247,14 @@ export const ESCENAS = [
         q, fx: { calidad: q === 'buena' ? 5 : q === 'aceptable' ? 2 : -3, cumplimiento: q === 'buena' ? 4 : -2 },
         flags: q === 'riesgosa' ? [] : ['checklist_contratos'], cartera: { contratos: q === 'buena' ? 'Checklist de contratos listo' : 'Checklist con huecos' },
         out: q === 'buena' ? 'Pegas el checklist en tu escritorio, al lado del de ingreso. César pasa, lo lee y te pide una copia «para cuando me toque a mí».' : 'Tu checklist ayuda, pero incluye pasos que traerán problemas con los 30 contratos que faltan.',
-        pro: { ok: 'Un checklist convierte lo que aprendiste hoy en algo que no depende de tu memoria.', risk: 'Fechas en blanco y contratos por WhatsApp son los dos atajos que más problemas traen.', info: 'Pregúntale a Betty cómo hace la empresa la presentación de contratos ante la Autoridad de Trabajo.' },
+        pro: { ok: 'Un checklist convierte lo que aprendiste hoy en algo que no depende de tu memoria.', risk: 'Fechas en blanco y contratos por WhatsApp son los dos atajos que más problemas traen.', info: 'Ya no hace falta presentar estos contratos al Ministerio de Trabajo, pero una inspección puede pedirlos: tenlos a la mano.' },
         kusi: [q === 'buena' ? 'celebra' : 'pensando', q === 'buena' ? 'Antes, durante y después. ¡Qué divino!' : 'Algunas piezas sobraban…'],
       };
     },
-    rules: [[LEY, 'Los contratos sujetos a modalidad se presentan a la Autoridad Administrativa de Trabajo para su registro (D.S. 003-97-TR, art. 73).'], [LEY, 'Al contrato se adjuntan las recomendaciones de seguridad y salud del puesto (Ley 29783, art. 35 c).']],
+    rules: [[LEY, 'El contrato temporal consta por escrito, con su causa y su duración (D.S. 003-97-TR, art. 72). Desde noviembre de 2016 ya no es obligatorio presentarlo al Ministerio de Trabajo (D. Leg. 1246).'], [LEY, 'Al contrato se adjuntan las recomendaciones de seguridad y salud del puesto (Ley 29783, art. 35 c).']],
     mirada: {
-      ve: 'El contrato no termina cuando se firma: hay una copia que entregar, un legajo que armar, un alta que preparar y un registro ante la Autoridad de Trabajo. Un checklist pone en orden lo que pasa antes, durante y después.',
-      visual: { tipo: 'flujo', titulo: 'La vida de un contrato', pasos: ['Revisar contra la ficha', 'Explicar y firmar', 'Entregar su copia', 'Registro ante la Autoridad', 'Legajo y alta'] },
+      ve: 'El contrato no termina cuando se firma: hay una copia que entregar, un legajo que armar, un alta que preparar y un vencimiento que vigilar. Un checklist pone en orden lo que pasa antes, durante y después.',
+      visual: { tipo: 'flujo', titulo: 'La vida de un contrato', pasos: ['Revisar contra la ficha', 'Explicar y firmar', 'Entregar su copia', 'Anotar el vencimiento', 'Legajo y alta'] },
     },
   },
   {

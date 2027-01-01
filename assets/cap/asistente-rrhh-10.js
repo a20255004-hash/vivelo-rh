@@ -5,7 +5,7 @@
 //   actuación inspectiva está el requerimiento de comparecencia para presentar documentos.
 //   https://lpderecho.pe/inspector-puede-exigir-comparecencia-presencial-solo-para-que-empleador-entregue-documentacion-resolucion-423-2021-sunafil-tfl/
 //   https://lpderecho.pe/estrategias-legales-para-afrontar-una-inspeccion-laboral-ante-sunafil-con-exito/
-// - D.S. 003-97-TR, arts. 72 y 73 (contratos sujetos a modalidad por escrito y su registro), ya citados en el capítulo 3.
+// - D.S. 003-97-TR, arts. 72 y 73 (contratos sujetos a modalidad, por escrito; su presentación al Ministerio dejó de ser obligatoria con el D. Leg. 1246), ya citados en el capítulo 3.
 // - Ley 29783, art. 71 y Reglamento, art. 102 (confidencialidad de los resultados médicos), ya citados en el capítulo 2.
 // - Ley 29783, art. 35 a) (entrega del RISST), ya citado en el capítulo 5.
 // - Ley 29733 (datos personales), ya citada.
@@ -24,7 +24,7 @@ export const CAP = {
 export const CARTERA = [
   { id: 'ingresos', p: '45 ingresos de la tienda 13', j: 'Betty · RR.HH.', d: 0, e: 'Tienda abierta' },
   { id: 'legajos', p: 'Legajos de la tienda 13', j: 'RR.HH.', d: 0, e: 'Por revisar' },
-  { id: 'contratos', p: 'Registro de contratos', j: 'Betty · Legal', d: 0, e: 'Presentación pendiente' },
+  { id: 'contratos', p: 'Contratos de la tienda 13', j: 'Betty · Legal', d: 0, e: 'Por revisar' },
   { id: 'casos', p: 'Atención de casos', j: 'Betty · RR.HH.', d: 0, e: 'Seguimiento a 30 días' },
   { id: 't14', p: 'Tienda 14 · Sullana', j: 'Gerencia', d: 0, e: 'Recién anunciada' },
 ];
@@ -67,7 +67,7 @@ export const CORREOS = [
 
 export const QUIZ = [
   { q: 'Un legajo de trabajador debe tener…', ops: ['Contrato, alta, certificado de aptitud, cargo del RISST y lo que corresponde al vínculo', 'Además, sus resultados de laboratorio', 'Además, una copia de la queja que presentó', 'Solo el contrato'], ok: 0, por: 'Los resultados médicos son confidenciales y un caso de queja se guarda aparte, con acceso restringido.' },
-  { q: 'Los contratos sujetos a modalidad, después de firmados, se…', ops: ['Guardan en un cajón', 'Presentan a la Autoridad Administrativa de Trabajo para su registro', 'Mandan por WhatsApp al jefe de tienda', 'Destruyen al terminar el contrato'], ok: 1, por: 'El art. 73 del D.S. 003-97-TR pide presentarlos para su conocimiento y registro.' },
+  { q: 'Los contratos sujetos a modalidad, después de firmados, se…', ops: ['Guardan en un cajón', 'Archivan en el legajo, con la copia entregada y su vencimiento anotado', 'Mandan por WhatsApp al jefe de tienda', 'Destruyen al terminar el contrato'], ok: 1, por: 'Desde 2016 ya no es obligatorio presentarlos al Ministerio de Trabajo, pero una inspección puede pedirlos en cualquier momento.' },
   { q: 'SUNAFIL envía un requerimiento de comparecencia. Lo primero es…', ops: ['Ignorarlo hasta el lunes', 'Avisar a la jefatura y empezar a reunir la documentación pedida', 'Llamar al jefe de tienda para que no diga nada', 'Inventar los registros que faltan'], ok: 1, por: 'Es una actuación de inspección: no comparecer o no presentar lo pedido puede ser una infracción.' },
   { q: 'Para la próxima apertura, ¿qué paso conviene adelantar, según lo vivido?', ops: ['Comprar los uniformes con las tallas de otra tienda', 'Pedir las tallas reales y empezar los exámenes médicos desde el primer día', 'Hacer la inducción después de abrir', 'Dejar el turno noche para el final'], ok: 1, por: 'Las tallas y los cupos de la clínica fueron los cuellos de botella de la tienda 13.' },
   { q: 'Lo que más define el trabajo de una asistente de RR.HH. en una apertura es…', ops: ['Que nadie la note', 'Que los detalles pequeños estén bien hechos antes de que alguien los necesite', 'Que haga todo sola', 'Que diga que sí a todo'], ok: 1, por: 'Nadie ve el trabajo… hasta que algo falla. Por eso los detalles importan.' },
@@ -82,7 +82,7 @@ export const ESCENAS = [
     type: 'pick', n: 3, prompt: 'Elige los tres pendientes que cierras hoy.', boton: 'Cerrar estos', resumen: 'Cerraste',
     cols: ['Pendiente', 'Lo que sabes'],
     rows: [
-      { id: 'reg', cells: ['Preparar la presentación de los contratos de la tienda 13 a la Autoridad de Trabajo', 'Firmados, pero todavía no presentados para su registro'] },
+      { id: 'reg', cells: ['Revisar los contratos de la tienda 13: causa, firmas, copia entregada y fecha de vencimiento', 'Firmados, pero nadie los ha vuelto a mirar juntos'] },
       { id: 'risst', cells: ['Juntar los cargos del RISST que faltan', 'Faltan los de Rosa y los rezagados del lunes'] },
       { id: 'seg', cells: ['Agendar el seguimiento a 30 días del caso de Karina', 'Lo acordado con Betty'] },
       { id: 'caja', cells: ['Rendir la caja chica de las sillas de la señora Maritza', 'Tienes la boleta en la mochila'] },
@@ -95,16 +95,16 @@ export const ESCENAS = [
       const legales = picks.includes('reg') && picks.includes('risst');
       return {
         q, fx: { cumplimiento: legales ? 6 : -3, calidad: q === 'buena' ? 3 : 0, tiempo: -1 },
-        flags: [legales ? 'pendientes_legales' : 'pendientes_cosmeticos'], cartera: { contratos: picks.includes('reg') ? 'Presentación de contratos preparada' : 'Presentación pendiente' },
-        out: q === 'buena' ? 'A las 11, los contratos están listos para presentarse, los cargos del RISST completos y la revisión de Karina agendada. Rotulas una caja: «Tienda 13 · lo que la ley pide».' : 'Cierras pendientes, aunque algunos de los que la ley pide se quedan para la próxima semana.',
-        pro: { ok: 'Lo que pide la ley se cierra antes que lo que se ve bonito.', risk: 'Un contrato sin presentar o un cargo sin firmar no se nota… hasta que alguien lo pide.', info: 'Deja la caja chica rendida hoy: Finanzas cierra el viernes.' },
+        flags: [legales ? 'pendientes_legales' : 'pendientes_cosmeticos'], cartera: { contratos: picks.includes('reg') ? 'Contratos revisados y con vencimiento' : 'Contratos por revisar' },
+        out: q === 'buena' ? 'A las 11, los contratos están revisados y con su vencimiento anotado, los cargos del RISST completos y la revisión de Karina agendada. Rotulas una caja: «Tienda 13 · lo que la ley pide».' : 'Cierras pendientes, aunque algunos de los que la ley pide se quedan para la próxima semana.',
+        pro: { ok: 'Lo que pide la ley se cierra antes que lo que se ve bonito.', risk: 'Un contrato sin copia entregada o un cargo sin firmar no se nota… hasta que alguien lo pide.', info: 'Deja la caja chica rendida hoy: Finanzas cierra el viernes.' },
         kusi: [q === 'buena' ? 'celebra' : 'pensando', q === 'buena' ? '¡Caja rotulada, conciencia tranquila!' : 'Algo con fecha quedó abierto.'],
       };
     },
-    rules: [[LEY, 'Los contratos sujetos a modalidad se presentan a la Autoridad Administrativa de Trabajo para su registro (D.S. 003-97-TR, art. 73).'], [LEY, 'El RISST se entrega a cada trabajador bajo cargo (Ley 29783, art. 35 a).']],
+    rules: [[LEY, 'El contrato temporal consta por escrito, con su causa y su duración (D.S. 003-97-TR, art. 72). Desde noviembre de 2016 ya no es obligatorio presentarlo al Ministerio de Trabajo (D. Leg. 1246).'], [LEY, 'El RISST se entrega a cada trabajador bajo cargo (Ley 29783, art. 35 a).']],
     mirada: {
       ve: 'Una apertura no termina cuando se abren las puertas: termina cuando el último papel está donde debe estar. Los pendientes legales son invisibles hasta el día en que alguien los pide.',
-      visual: { tipo: 'matriz', x: 'Esfuerzo', y: 'Lo que pide la ley', cuadrantes: ['Hazlo hoy', 'Empieza hoy', 'Si sobra tiempo', 'Para nunca'], items: [['Registro de contratos', .6, .9], ['Cargos del RISST', .35, .85], ['Seguimiento de Karina', .2, .6], ['Caja chica', .15, .4], ['Fotos', .3, .1], ['Colores del Excel', .5, .05]] },
+      visual: { tipo: 'matriz', x: 'Esfuerzo', y: 'Lo que pide la ley', cuadrantes: ['Hazlo hoy', 'Empieza hoy', 'Si sobra tiempo', 'Para nunca'], items: [['Contratos', .6, .9], ['Cargos del RISST', .35, .85], ['Seguimiento de Karina', .2, .6], ['Caja chica', .15, .4], ['Fotos', .3, .1], ['Colores del Excel', .5, .05]] },
     },
   },
   {

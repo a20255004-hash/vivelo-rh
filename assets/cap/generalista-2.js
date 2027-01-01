@@ -207,7 +207,7 @@ export const ESCENAS = [
       { id: 'firma', t: 'Firmar el contrato por escrito, con la causa y la duración, antes del primer día', por: 'Nadie empieza sin contrato firmado.' },
       { id: 'alta', t: 'Registrar el alta en el T-Registro el mismo día de ingreso', por: 'Desde el primer día, con seguro.' },
       { id: 'induccion', t: 'Inducción: recorrido del hotel, uniforme, credencial y normas de seguridad', por: 'La cocina y la lavandería tienen riesgos desde la primera hora.' },
-      { id: 'registro', t: 'Presentar el contrato ante la Autoridad de Trabajo para su registro', por: 'Los contratos modales se registran; anótalo en tu calendario.' },
+      { id: 'registro', t: 'Archivar el contrato con el cargo de la copia entregada y anotar su vencimiento', por: 'Ya no es obligatorio presentarlo al Ministerio de Trabajo, pero una inspección puede pedirlo.' },
       { id: 'boleta', t: 'Entregar la primera boleta de pago', por: 'El cierre del ciclo: el trabajador ve lo que se le pagó y por qué.' },
     ],
     res: (bien, total) => {

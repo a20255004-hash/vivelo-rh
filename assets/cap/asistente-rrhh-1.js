@@ -66,7 +66,7 @@ const LEY = 'ley', POL = 'politica', BP = 'bp';
 export const ESCENAS = [
   {
     id: 'h1', t: '08:15', ch: 'presencial', who: 'betty', titulo: 'El cronograma en la pared', banner: 'assets/foto2/reunion-circulos.webp', show: ['confianza', 'tiempo'],
-    body: (n) => `<p>En la pared hay un cronograma de dos semanas pegado con cinta: cada casilla es una tarea y cada tarea tiene un color. Betty te recibe con una sonrisa y un termo de café.</p><p>«Bienvenida${n ? ', ' + n : ''}. Tengo diez minutos antes de la reunión con gerencia. <mark class="clave">Pregúntame lo que necesites</mark>.»</p>`,
+    body: (n) => `<p>En la pared hay un cronograma de dos semanas pegado con cinta: cada casilla es una tarea y cada tarea tiene un color. Betty te recibe con una sonrisa y un termo de café.</p><p>«Bienvenida${n ? ', ' + n : ''}. Tengo diez minutos antes de la reunión con gerencia. Tu contrato lo vemos mañana, ¿ya? <mark class="clave">Pregúntame lo que necesites</mark>.»</p>`,
     type: 'ask', max: 2, prompt: 'Elige dos preguntas. Decide qué información te sirve más hoy.',
     opts: [
       { id: 'fallo', label: '¿Qué falló en la última apertura?', info: '«En la tienda 12 abrimos con cinco personas sin examen médico y dos sin alta. Una cajera se desmayó el tercer día y no sabíamos si tenía seguro. No quiero repetir eso.»' },
